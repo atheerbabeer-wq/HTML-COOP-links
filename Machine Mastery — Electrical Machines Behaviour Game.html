@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/ababeer.contractor/Downloads/machine-mastery.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Mastery — Electrical Machines Behaviour Game</title>
+<style>
+  :root{
+    --mango:#FFC324; --mango-d:#FF9F1C; --mango-l:#FFF1C2;
+    --grass:#4CBB17; --grass-d:#2F8A0C; --grass-l:#E3F7D6;
+    --ink:#1E2A12; --cream:#FFFBEA; --red:#E5484D; --red-l:#FDE2E3;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, var(--mango-l) 0 18%, transparent 19%),
+      radial-gradient(circle at 92% 85%, var(--grass-l) 0 20%, transparent 21%),
+      linear-gradient(160deg, var(--cream), #F4FBE9);
+    display:flex; justify-content:center; padding:24px 14px;
+  }
+  .app{width:100%; max-width:860px}
+  header{display:flex; align-items:center; gap:14px; margin-bottom:18px}
+  .logo{width:54px; height:54px; flex:none}
+  h1{margin:0; font-size:clamp(1.5rem,4vw,2.2rem); letter-spacing:.5px}
+  h1 span{color:var(--grass-d)}
+  .tag{margin:2px 0 0; font-size:.95rem; opacity:.75}
+  .card{
+    background:#fff; border-radius:22px; padding:24px;
+    box-shadow:0 8px 0 var(--grass-d), 0 14px 30px rgba(47,138,12,.18);
+    border:3px solid var(--grass);
+  }
+  .hidden{display:none !important}
+  h2{margin:0 0 12px}
+  .label{font-weight:700; margin:18px 0 8px; font-size:.95rem; text-transform:uppercase; letter-spacing:1px; color:var(--grass-d)}
+  .chips{display:flex; flex-wrap:wrap; gap:10px}
+  .chip{
+    border:3px solid var(--mango-d); background:var(--mango-l); color:var(--ink);
+    padding:10px 16px; border-radius:999px; font-weight:700; cursor:pointer; font-size:.95rem;
+    transition:transform .12s, background .12s;
+  }
+  .chip:hover{transform:translateY(-2px)}
+  .chip.on{background:var(--mango); box-shadow:0 4px 0 var(--mango-d)}
+  .btn{
+    border:none; cursor:pointer; font-weight:800; font-size:1.05rem; letter-spacing:.5px;
+    padding:14px 26px; border-radius:16px; color:#fff; background:var(--grass);
+    box-shadow:0 6px 0 var(--grass-d); transition:transform .1s, box-shadow .1s;
+  }
+  .btn:active{transform:translateY(4px); box-shadow:0 2px 0 var(--grass-d)}
+  .btn.mango{background:var(--mango); color:var(--ink); box-shadow:0 6px 0 var(--mango-d)}
+  .btn.mango:active{box-shadow:0 2px 0 var(--mango-d)}
+  .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:22px}
+  .best{font-weight:700; color:var(--grass-d)}
+
+  /* HUD */
+  .hud{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px}
+  .stat{background:var(--mango); border-radius:16px; padding:10px; text-align:center; box-shadow:0 5px 0 var(--mango-d)}
+  .stat b{display:block; font-size:1.35rem}
+  .stat small{font-weight:700; text-transform:uppercase; font-size:.7rem; letter-spacing:1px}
+  .stat.g{background:var(--grass); color:#fff; box-shadow:0 5px 0 var(--grass-d)}
+  .timerbar{height:12px; background:var(--grass-l); border-radius:99px; overflow:hidden; margin-bottom:16px; border:2px solid var(--grass)}
+  .timerbar i{display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--grass),var(--mango)); transition:width .25s linear}
+
+  .play{display:grid; grid-template-columns:170px 1fr; gap:20px; align-items:start}
+  .machine{text-align:center}
+  .machine svg{width:100%; max-width:170px}
+  .rotor{transform-box:fill-box; transform-origin:center; animation:spin var(--spd,3s) linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .machine.shake svg{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .rpm{font-weight:800; color:var(--grass-d); font-size:.9rem}
+
+  .cat{display:inline-block; background:var(--grass-l); color:var(--grass-d); border:2px solid var(--grass); font-weight:800; font-size:.78rem; padding:4px 10px; border-radius:99px; text-transform:uppercase; letter-spacing:1px}
+  .q{font-size:1.2rem; font-weight:700; line-height:1.45; margin:12px 0 16px}
+  .ask{color:var(--grass-d)}
+  .opts{display:grid; gap:10px}
+  .opt{
+    text-align:left; border:3px solid var(--mango); background:#fff; border-radius:14px;
+    padding:12px 14px; font-size:1rem; cursor:pointer; color:var(--ink); font-weight:600;
+    display:flex; gap:12px; align-items:center; transition:background .12s, transform .12s;
+  }
+  .opt:hover:not(:disabled){background:var(--mango-l); transform:translateX(4px)}
+  .opt .k{flex:none; width:28px; height:28px; border-radius:8px; background:var(--mango); display:grid; place-items:center; font-weight:900}
+  .opt.ok{border-color:var(--grass); background:var(--grass-l)}
+  .opt.ok .k{background:var(--grass); color:#fff}
+  .opt.bad{border-color:var(--red); background:var(--red-l)}
+  .opt.bad .k{background:var(--red); color:#fff}
+  .opt:disabled{cursor:default}
+  .arrows .opts{grid-template-columns:repeat(3,1fr)}
+  .arrows .opt{flex-direction:column; text-align:center; font-size:.95rem}
+  .arrows .opt .k{width:auto; height:auto; background:none; font-size:2rem}
+  .arrows .opt.ok .k,.arrows .opt.bad .k{background:none; color:inherit}
+
+  .why{margin-top:16px; padding:14px 16px; border-radius:14px; background:var(--grass-l); border-left:6px solid var(--grass); line-height:1.5}
+  .why.wrong{background:var(--mango-l); border-left-color:var(--mango-d)}
+  .why b{display:block; margin-bottom:4px}
+  .pop{position:fixed; top:22%; left:50%; transform:translateX(-50%); font-weight:900; font-size:2rem; color:var(--grass-d); pointer-events:none; animation:pop 1s forwards; text-shadow:0 3px 0 var(--mango)}
+  @keyframes pop{0%{opacity:0; transform:translate(-50%,10px) scale(.6)}25%{opacity:1; transform:translate(-50%,0) scale(1.1)}100%{opacity:0; transform:translate(-50%,-50px) scale(1)}}
+
+  /* results */
+  .big{font-size:3rem; font-weight:900; color:var(--grass-d); margin:4px 0}
+  .rank{display:inline-block; background:var(--mango); padding:8px 16px; border-radius:99px; font-weight:800; box-shadow:0 4px 0 var(--mango-d)}
+  .bars{margin-top:18px; display:grid; gap:10px}
+  .bar{display:grid; grid-template-columns:170px 1fr 60px; gap:10px; align-items:center; font-weight:700; font-size:.92rem}
+  .bar .t{height:16px; background:var(--mango-l); border-radius:99px; overflow:hidden; border:2px solid var(--mango)}
+  .bar .t i{display:block; height:100%; background:var(--grass)}
+  .review{margin-top:18px}
+  .review details{border:2px solid var(--mango); border-radius:12px; padding:10px 14px; margin-bottom:8px; background:#fff}
+  .review summary{cursor:pointer; font-weight:700}
+  .review p{margin:8px 0 0; line-height:1.45}
+  .keys{font-size:.82rem; opacity:.7; margin-top:14px}
+
+  @media (max-width:640px){
+    .play{grid-template-columns:1fr}
+    .machine svg{max-width:120px}
+    .hud{grid-template-columns:repeat(2,1fr)}
+    .arrows .opts{grid-template-columns:1fr}
+    .bar{grid-template-columns:110px 1fr 50px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <svg class="logo" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="28" fill="#4CBB17"></circle>
+      <circle cx="30" cy="30" r="18" fill="#FFC324"></circle>
+      <path d="M33 14 L22 32 H30 L27 46 L39 27 H31 Z" fill="#1E2A12"></path>
+    </svg>
+    <div>
+      <h1>Machine <span>Mastery</span></h1>
+      <p class="tag">Predict how DC &amp; AC motors and generators behave</p>
+    </div>
+  </header>
+
+  <!-- START -->
+  <section id="start" class="card">
+    <h2>Set up your round ⚙️</h2>
+    <div class="label">Machines</div>
+    <div class="chips" id="catChips"><button class="chip on" data-cat="dcm">🔋 DC Motors</button><button class="chip on" data-cat="dcg">⚡ DC Generators</button><button class="chip on" data-cat="ind">🌀 Induction Machines</button><button class="chip on" data-cat="syn">🎯 Synchronous Machines</button></div>
+    <div class="label">Mode</div>
+    <div class="chips" id="modeChips">
+      <button class="chip on" data-mode="practice">🌱 Practice — no timer, no lives</button>
+      <button class="chip" data-mode="challenge">⚡ Challenge — 25 s timer, 3 lives</button>
+    </div>
+    <div class="label">Questions</div>
+    <div class="chips" id="lenChips">
+      <button class="chip on" data-len="10">10</button>
+      <button class="chip" data-len="15">15</button>
+      <button class="chip" data-len="999">All available</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="goBtn">Start the machine ▶</button>
+      <span class="best" id="bestTxt">🏆 Best score: 1200</span>
+    </div>
+    <p class="keys">Tip: use keys 1–4 to answer and Enter for the next question.</p>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="card hidden">
+    <div class="hud">
+      <div class="stat"><small>Score</small><b id="hScore">100</b></div>
+      <div class="stat g"><small>Streak</small><b id="hStreak">0</b></div>
+      <div class="stat"><small>Question</small><b id="hQ">10/10</b></div>
+      <div class="stat g"><small id="hLivesLbl">Correct</small><b id="hLives">1</b></div>
+    </div>
+    <div class="timerbar hidden" id="timerWrap"><i id="timerFill"></i></div>
+    <div class="play">
+      <div class="machine shake" id="machine">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="#4CBB17"></circle>
+          <circle cx="60" cy="60" r="46" fill="#2F8A0C"></circle>
+          <g fill="#4CBB17">
+            <rect x="55" y="12" width="10" height="12" rx="2"></rect>
+            <rect x="55" y="96" width="10" height="12" rx="2"></rect>
+            <rect x="12" y="55" width="12" height="10" rx="2"></rect>
+            <rect x="96" y="55" width="12" height="10" rx="2"></rect>
+          </g>
+          <g class="rotor" id="rotor" style="--spd: 3s;">
+            <circle cx="60" cy="60" r="32" fill="#FFC324"></circle>
+            <g fill="#FF9F1C">
+              <rect x="57" y="30" width="6" height="14" rx="2"></rect>
+              <rect x="57" y="76" width="6" height="14" rx="2"></rect>
+              <rect x="30" y="57" width="14" height="6" rx="2"></rect>
+              <rect x="76" y="57" width="14" height="6" rx="2"></rect>
+              <rect x="57" y="30" width="6" height="14" rx="2" transform="rotate(45 60 60)"></rect>
+              <rect x="57" y="76" width="6" height="14" rx="2" transform="rotate(45 60 60)"></rect>
+              <rect x="30" y="57" width="14" height="6" rx="2" transform="rotate(45 60 60)"></rect>
+              <rect x="76" y="57" width="14" height="6" rx="2" transform="rotate(45 60 60)"></rect>
+            </g>
+            <circle cx="60" cy="60" r="8" fill="#1E2A12"></circle>
+          </g>
+        </svg>
+        <div class="rpm" id="rpm">100 rpm</div>
+      </div>
+      <div id="qBox" class="arrows">
+        <span class="cat" id="qCat">⚡ DC Generators</span>
+        <div class="q" id="qText">A DC series generator operates in the unsaturated region. The load current is increased.<br><span class="ask">What happens to the terminal voltage?</span></div>
+        <div class="opts" id="opts"><button class="opt ok" data-ok="1" disabled=""><span class="k">⬆</span><span>Increases</span></button><button class="opt bad" data-ok="0" disabled=""><span class="k">⬇</span><span>Decreases</span></button><button class="opt" data-ok="0" disabled=""><span class="k">➡</span><span>Stays (almost) the same</span></button></div>
+        <div class="why wrong" id="why"><b>❌ Not quite.</b>The load current flows through the series field, so more load means more flux and more EMF. The rising characteristic is why series generators were used as boosters.</div>
+        <div class="row" id="nextRow"><button class="btn mango" id="nextBtn">See results 🏁</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card hidden">
+    <h2 id="endTitle">Round complete! 🏁</h2>
+    <div class="big" id="endScore">100</div>
+    <span class="rank" id="endRank">🔋 Residual Magnetism — keep building up!</span>
+    <p id="endLine">1 of 10 correct (10 %) · best streak 1</p>
+    <div class="bars" id="bars"><div class="bar"><span>🔋 DC Motors</span><div class="t"><i style="width:0%"></i></div><span>0/2</span></div><div class="bar"><span>⚡ DC Generators</span><div class="t"><i style="width:20%"></i></div><span>1/5</span></div><div class="bar"><span>🌀 Induction Machines</span><div class="t"><i style="width:0%"></i></div><span>0/3</span></div></div>
+    <div class="review" id="review"><div class="label">Review your misses</div><details><summary>An induction machine connected to the grid is driven above synchronous speed. It now…</summary>
+       <p><b>Your answer:</b> Generates both active and reactive power<br><b>Correct:</b> Generates active power (negative slip) but still draws reactive power from the grid</p><p>With s &lt; 0 the torque reverses and the machine generates. It has no field winding, so it still needs magnetizing (reactive) power from the grid or from capacitors.</p></details><details><summary>A separately excited DC generator has constant field current. Its prime mover speed is doubled. What happens to the generated EMF?</summary>
+       <p><b>Your answer:</b> Decreases<br><b>Correct:</b> Increases</p><p>E = kΦn. With Φ fixed, doubling n doubles E.</p></details><details><summary>What is the main purpose of interpoles (commutating poles) in a DC machine?</summary>
+       <p><b>Your answer:</b> Reduce copper losses in the field<br><b>Correct:</b> Neutralize reactance voltage and improve commutation (less sparking)</p><p>Interpoles carry armature current and induce a voltage in the coil being commuted. That voltage cancels the reactance voltage, which reduces sparking at the brushes under any load.</p></details><details><summary>The field circuit of a lightly loaded DC shunt motor opens accidentally while it is running. What is the most likely result?</summary>
+       <p><b>Your answer:</b> Speed drops to half<br><b>Correct:</b> Speed rises dangerously because only residual flux is left</p><p>Φ collapses to the small residual value. To produce enough back EMF, the motor speeds up a lot (n ∝ E<sub>b</sub>/Φ), and armature current also rises sharply. Field-failure protection exists for this case.</p></details><details><summary>Two identical induction motors are compared. One is built with a larger air gap. What happens to its power factor?</summary>
+       <p><b>Your answer:</b> Increases<br><b>Correct:</b> Decreases</p><p>A larger air gap has more reluctance, so more magnetizing current is needed for the same flux. Reactive current rises and PF falls, which is why induction motor air gaps are made as small as mechanically possible.</p></details><details><summary>A self-excited shunt generator fails to build up voltage. Which of these can cause it?</summary>
+       <p><b>Your answer:</b> Field connected so that it opposes the residual flux<br><b>Correct:</b> Any of these</p><p>Build-up needs residual flux, a field connection that aids it, field resistance below critical (R<sub>f</sub> &lt; R<sub>crit</sub>), and speed above critical speed. If any one condition is missing, voltage won't build up.</p></details><details><summary>One supply fuse of a loaded 3-phase induction motor blows while it is running (single phasing). What happens?</summary>
+       <p><b>Your answer:</b> It reverses<br><b>Correct:</b> It keeps running but draws much higher current and overheats</p><p>A running motor keeps turning on single phase. To deliver the same power through two lines, those lines carry a lot more current and the windings overheat. Phase-failure relays and overload protection guard against this.</p></details><details><summary>Why does a DC motor need a starter (series resistance) when it is switched on?</summary>
+       <p><b>Your answer:</b> The field needs time to build up residual magnetism<br><b>Correct:</b> Back EMF is zero at standstill, so I<sub>a</sub> = V/R<sub>a</sub> would be huge</p><p>At rest E<sub>b</sub> = 0. R<sub>a</sub> is very small, so the inrush could be 10–20 times rated current. The starter limits it until speed and back EMF build up.</p></details><details><summary>A DC series generator operates in the unsaturated region. The load current is increased. What happens to the terminal voltage?</summary>
+       <p><b>Your answer:</b> Decreases<br><b>Correct:</b> Increases</p><p>The load current flows through the series field, so more load means more flux and more EMF. The rising characteristic is why series generators were used as boosters.</p></details></div>
+    <div class="row">
+      <button class="btn" id="againBtn">Play again ↻</button>
+      <button class="btn mango" id="menuBtn">Change setup</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const CATS = {
+  dcm:{name:"DC Motors", icon:"🔋"},
+  dcg:{name:"DC Generators", icon:"⚡"},
+  ind:{name:"Induction Machines", icon:"🌀"},
+  syn:{name:"Synchronous Machines", icon:"🎯"}
+};
+const ARROWS = [["⬆","Increases"],["⬇","Decreases"],["➡","Stays (almost) the same"]];
+const UP=0, DOWN=1, SAME=2;
+
+/* type "a" = predict the change (↑ ↓ →), type "m" = multiple choice.
+   For "m", answer is the index of the correct option before shuffling. */
+const BANK = [
+  // ---------- DC MOTORS ----------
+  {c:"dcm",t:"a",q:"A DC shunt motor runs at constant supply voltage. The mechanical load on its shaft is increased.",ask:"What happens to the speed?",a:DOWN,
+   w:"Armature current rises, so the I<sub>a</sub>R<sub>a</sub> drop rises and back EMF E<sub>b</sub> falls. With flux almost constant, n ∝ E<sub>b</sub>/Φ drops slightly (about 5–10 % from no load to full load). This is why shunt motors are called 'constant-speed' motors."},
+  {c:"dcm",t:"a",q:"In a running DC shunt motor, the resistance of the field rheostat is increased.",ask:"What happens to the speed?",a:UP,
+   w:"More field resistance → less field current → less flux Φ. Since n ∝ E<sub>b</sub>/Φ, speed rises. This is field-weakening speed control (above base speed)."},
+  {c:"dcm",t:"a",q:"A separately excited DC motor has constant field current. The armature voltage is raised.",ask:"What happens to the speed?",a:UP,
+   w:"E<sub>b</sub> = V − I<sub>a</sub>R<sub>a</sub> rises with V, and n ∝ E<sub>b</sub>/Φ with Φ fixed, so speed rises roughly in proportion. This is armature-voltage control (below base speed, at constant torque)."},
+  {c:"dcm",t:"m",q:"A DC series motor running on load suddenly loses its entire mechanical load (e.g. a broken belt). What happens?",
+   o:["It runs away to a dangerously high speed","It stops because there is no torque demand","It settles at the same speed","It reverses direction"],a:0,
+   w:"In a series motor the field current is the armature current. At no load, I<sub>a</sub> and so Φ become very small, and n ∝ E<sub>b</sub>/Φ shoots up. That is why series motors are never belt-coupled or started without load."},
+  {c:"dcm",t:"m",q:"Below magnetic saturation, how does the torque of a DC series motor vary with armature current?",
+   o:["T ∝ I<sub>a</sub>²","T ∝ I<sub>a</sub>","T ∝ 1/I<sub>a</sub>","T is independent of I<sub>a</sub>"],a:0,
+   w:"T ∝ ΦI<sub>a</sub>, and in a series motor Φ ∝ I<sub>a</sub> (unsaturated), so T ∝ I<sub>a</sub>². This gives the series motor its very high starting torque, which suits traction and cranes."},
+  {c:"dcm",t:"m",q:"Why does a DC motor need a starter (series resistance) when it is switched on?",
+   o:["Back EMF is zero at standstill, so I<sub>a</sub> = V/R<sub>a</sub> would be huge","The field needs time to build up residual magnetism","To raise the starting torque","To keep the commutator from reversing"],a:0,
+   w:"At rest E<sub>b</sub> = 0. R<sub>a</sub> is very small, so the inrush could be 10–20 times rated current. The starter limits it until speed and back EMF build up."},
+  {c:"dcm",t:"m",q:"How do you reverse the direction of rotation of a DC shunt motor?",
+   o:["Reverse either the armature or the field connections, not both","Reverse the supply polarity","Reverse both armature and field","Swap any two brushes"],a:0,
+   w:"Torque ∝ ΦI<sub>a</sub>. Reversing one of them reverses torque. Reversing the supply flips both Φ and I<sub>a</sub>, so the direction stays the same."},
+  {c:"dcm",t:"m",q:"The field circuit of a lightly loaded DC shunt motor opens accidentally while it is running. What is the most likely result?",
+   o:["Speed rises dangerously because only residual flux is left","The motor stops immediately","Speed drops to half","Nothing, because the armature carries the load"],a:0,
+   w:"Φ collapses to the small residual value. To produce enough back EMF, the motor speeds up a lot (n ∝ E<sub>b</sub>/Φ), and armature current also rises sharply. Field-failure protection exists for this case."},
+  {c:"dcm",t:"a",q:"A DC motor accelerates from standstill to rated speed at constant supply voltage.",ask:"What happens to the armature current during acceleration?",a:DOWN,
+   w:"I<sub>a</sub> = (V − E<sub>b</sub>)/R<sub>a</sub>. As speed builds, E<sub>b</sub> = kΦn rises, so armature current falls from its starting peak to the value the load needs."},
+  {c:"dcm",t:"m",q:"Compared with a pure shunt motor, a cumulatively compounded DC motor has…",
+   o:["Higher starting torque and more speed drop with load, but a safe no-load speed","Perfectly constant speed","Lower starting torque","A risk of running away at no load"],a:0,
+   w:"The series field adds flux as load rises. This gives more torque and a drooping speed curve, while the shunt field keeps no-load speed limited. It sits between the shunt and series motor."},
+
+  // ---------- DC GENERATORS ----------
+  {c:"dcg",t:"a",q:"A separately excited DC generator has constant field current. Its prime mover speed is doubled.",ask:"What happens to the generated EMF?",a:UP,
+   w:"E = kΦn. With Φ fixed, doubling n doubles E."},
+  {c:"dcg",t:"a",q:"A DC shunt generator supplies a load. The load current is increased.",ask:"What happens to the terminal voltage?",a:DOWN,
+   w:"Three effects combine: a bigger I<sub>a</sub>R<sub>a</sub> drop, armature reaction weakening the flux, and a lower terminal voltage that reduces the shunt field current itself. The voltage drooping with load is typical of a shunt generator."},
+  {c:"dcg",t:"a",q:"A DC series generator operates in the unsaturated region. The load current is increased.",ask:"What happens to the terminal voltage?",a:UP,
+   w:"The load current flows through the series field, so more load means more flux and more EMF. The rising characteristic is why series generators were used as boosters."},
+  {c:"dcg",t:"m",q:"A self-excited shunt generator fails to build up voltage. Which of these can cause it?",
+   o:["Any of these","No residual magnetism in the poles","Field circuit resistance above the critical resistance","Field connected so that it opposes the residual flux"],a:0,
+   w:"Build-up needs residual flux, a field connection that aids it, field resistance below critical (R<sub>f</sub> < R<sub>crit</sub>), and speed above critical speed. If any one condition is missing, voltage won't build up."},
+  {c:"dcg",t:"m",q:"In an over-compounded DC generator, the full-load terminal voltage is…",
+   o:["Higher than the no-load voltage","Equal to the no-load voltage","Lower than the no-load voltage","Zero"],a:0,
+   w:"The series field more than makes up for the I<sub>a</sub>R<sub>a</sub> and armature-reaction drops. It is used to make up for voltage drop along long feeders."},
+  {c:"dcg",t:"m",q:"What is the main purpose of interpoles (commutating poles) in a DC machine?",
+   o:["Neutralize reactance voltage and improve commutation (less sparking)","Increase the main field flux","Raise the generated EMF","Reduce copper losses in the field"],a:0,
+   w:"Interpoles carry armature current and induce a voltage in the coil being commuted. That voltage cancels the reactance voltage, which reduces sparking at the brushes under any load."},
+  {c:"dcg",t:"a",q:"A separately excited DC generator runs at constant speed below saturation. The field current is increased.",ask:"What happens to the generated EMF?",a:UP,
+   w:"More field current means more flux Φ, and E = kΦn rises. Near saturation the gain gets smaller and smaller."},
+
+  // ---------- INDUCTION ----------
+  {c:"ind",t:"a",q:"A 3-phase induction motor's shaft load is increased (still within rating).",ask:"What happens to the slip?",a:UP,
+   w:"The rotor must cut more flux to induce more rotor current and torque, so it slows slightly. Slip s = (n<sub>s</sub> − n)/n<sub>s</sub> rises, typically from about 1 % to 3–5 % at full load."},
+  {c:"ind",t:"m",q:"Any two supply phases of a running 3-phase induction motor are swapped. What happens?",
+   o:["The rotating field reverses, so the motor reverses direction","Nothing changes","The motor runs at half speed","The motor stops and cannot restart"],a:0,
+   w:"Swapping two phases reverses the phase sequence, which reverses the rotating field. The motor brakes hard (plugging) and then runs the other way."},
+  {c:"ind",t:"m",q:"External resistance is added to the rotor of a wound-rotor (slip-ring) induction motor. Within limits, what happens?",
+   o:["Starting torque increases while maximum torque stays the same","Maximum torque increases","Starting torque decreases","Synchronous speed increases"],a:0,
+   w:"T<sub>max</sub> doesn't depend on R<sub>2</sub>, but the slip at which it occurs (s ≈ R<sub>2</sub>/X<sub>2</sub>) moves up. More rotor resistance shifts peak torque toward standstill, raising starting torque and lowering starting current."},
+  {c:"ind",t:"m",q:"The supply voltage to a loaded induction motor drops by 10 %. The developed torque at a given slip changes by about…",
+   o:["−19 % (T ∝ V²)","−10 % (T ∝ V)","−5 %","0 %"],a:0,
+   w:"T ∝ V², and 0.9² = 0.81, so torque falls by about 19 %. To carry the same load the motor slips more and draws more current, so it runs hotter. This is why undervoltage is harmful."},
+  {c:"ind",t:"m",q:"An induction machine connected to the grid is driven above synchronous speed. It now…",
+   o:["Generates active power (negative slip) but still draws reactive power from the grid","Generates both active and reactive power","Stops working because slip is negative","Acts as a synchronous generator"],a:0,
+   w:"With s < 0 the torque reverses and the machine generates. It has no field winding, so it still needs magnetizing (reactive) power from the grid or from capacitors."},
+  {c:"ind",t:"m",q:"Typical starting current of a squirrel-cage induction motor started direct-on-line (DOL) is…",
+   o:["About 5–8 × rated current","About equal to rated current","About 1.5 × rated current","About 20–30 × rated current"],a:0,
+   w:"At standstill s = 1, so the rotor looks like a shorted secondary of a transformer. The inrush of about 5–8 × I<sub>n</sub> causes voltage dips, which is why star-delta starters, soft starters and VFDs are used."},
+  {c:"ind",t:"m",q:"Compared with DOL starting, a star-delta starter reduces the line starting current and the starting torque to…",
+   o:["1/3 each","1/√3 each","1/2 each","Current to 1/3, torque unchanged"],a:0,
+   w:"In star, each winding sees V/√3. Phase current falls by √3 and the line current (no longer ×√3 from the delta) by 3 in total. Torque ∝ V² also falls to 1/3."},
+  {c:"ind",t:"m",q:"One supply fuse of a loaded 3-phase induction motor blows while it is running (single phasing). What happens?",
+   o:["It keeps running but draws much higher current and overheats","It stops immediately","It runs faster","It reverses"],a:0,
+   w:"A running motor keeps turning on single phase. To deliver the same power through two lines, those lines carry a lot more current and the windings overheat. Phase-failure relays and overload protection guard against this."},
+  {c:"ind",t:"a",q:"An induction motor is fed from a VFD with V/f held constant. The output frequency is increased from 40 Hz to 50 Hz.",ask:"What happens to the rotor speed?",a:UP,
+   w:"n<sub>s</sub> = 120f/P. Raising f raises synchronous speed, and the rotor follows with a similar slip. Keeping V/f constant keeps flux, and so torque capability, constant."},
+  {c:"ind",t:"m",q:"What is the power factor of an induction motor at very light load?",
+   o:["Poor (low, lagging)","Unity","Leading","The same as at full load"],a:0,
+   w:"At light load the current is mostly magnetizing (reactive) current. The PF may be 0.1–0.3 at no load. Oversized motors therefore hurt site power factor."},
+  {c:"ind",t:"m",q:"Why can't an induction motor produce torque at exactly synchronous speed?",
+   o:["No relative motion, so no induced rotor EMF and no rotor current","The stator field disappears","Friction cancels the torque","The slip becomes negative"],a:0,
+   w:"At n = n<sub>s</sub> the rotor conductors move with the field, so nothing is cut. With no EMF there is no current and no torque. That is why a motor always runs below n<sub>s</sub>."},
+  {c:"ind",t:"a",q:"Two identical induction motors are compared. One is built with a larger air gap.",ask:"What happens to its power factor?",a:DOWN,
+   w:"A larger air gap has more reluctance, so more magnetizing current is needed for the same flux. Reactive current rises and PF falls, which is why induction motor air gaps are made as small as mechanically possible."},
+
+  // ---------- SYNCHRONOUS ----------
+  {c:"syn",t:"a",q:"A synchronous motor on a 60 Hz grid has its shaft load increased (below pull-out torque).",ask:"What happens to the speed?",a:SAME,
+   w:"It stays locked at n<sub>s</sub> = 120f/P. Only the load (torque) angle δ grows to deliver more power: P = (EV/X<sub>s</sub>)·sin δ."},
+  {c:"syn",t:"a",q:"A synchronous motor's mechanical load is increased (below pull-out torque).",ask:"What happens to the load angle δ?",a:UP,
+   w:"The rotor falls further behind the stator field, so δ increases until P = (EV/X<sub>s</sub>)·sin δ matches the load."},
+  {c:"syn",t:"m",q:"An over-excited synchronous motor operates at…",
+   o:["Leading power factor (it supplies reactive power)","Lagging power factor","Unity power factor always","Zero power factor"],a:0,
+   w:"When E > V the machine exports VArs and behaves like a capacitor. Run with no load, it becomes a synchronous condenser used for PF correction."},
+  {c:"syn",t:"m",q:"A synchronous generator is connected to an infinite bus. Its field excitation is increased with the prime mover unchanged. What happens?",
+   o:["Reactive power output increases; real power stays the same","Real power output increases","Frequency increases","Bus voltage increases"],a:0,
+   w:"Excitation controls Q, and prime mover torque controls P. The infinite bus fixes V and f, so more excitation only pushes out more lagging VArs (over-excited)."},
+  {c:"syn",t:"m",q:"A synchronous generator is on an infinite bus. Its prime mover (steam/fuel) input is increased. What happens?",
+   o:["Real power output and load angle increase; frequency stays the same","Frequency increases","Reactive power increases only","Terminal voltage increases"],a:0,
+   w:"Extra input torque advances the rotor angle δ, which increases P = (EV/X<sub>s</sub>)·sin δ. The grid holds the speed."},
+  {c:"syn",t:"a",q:"An isolated (islanded) diesel generator has no governor correction. Its active load is increased.",ask:"What happens to the frequency?",a:DOWN,
+   w:"Load torque exceeds input torque, so the set slows down and frequency drops. A governor (droop) then opens fuel to recover it. This matters on standby gensets and remote sites."},
+  {c:"syn",t:"a",q:"An islanded synchronous generator has constant excitation. More lagging (inductive) load is added.",ask:"What happens to the terminal voltage?",a:DOWN,
+   w:"Lagging current causes demagnetizing armature reaction and a drop across X<sub>s</sub>, so V falls. The AVR raises field current to bring it back."},
+  {c:"syn",t:"m",q:"A synchronous generator feeds a leading (capacitive) load. The terminal voltage can…",
+   o:["Rise above the internal EMF (negative regulation)","Never exceed the EMF","Drop to zero","Stay exactly equal to the EMF"],a:0,
+   w:"Leading current magnetizes (aids) the field. This is why lightly loaded long cables or capacitor banks can cause overvoltage on generators."},
+  {c:"syn",t:"m",q:"Why is a synchronous motor not self-starting?",
+   o:["The rotor can't instantly lock onto the fast rotating field, so average torque is zero","It has no field winding","Its slip is always 1","The stator field is stationary"],a:0,
+   w:"The pulling torque reverses every half cycle, so the average is zero. Damper (amortisseur) windings start it as an induction motor near n<sub>s</sub>, and then DC is applied to pull it into step."},
+  {c:"syn",t:"m",q:"What do damper (amortisseur) windings do in a synchronous machine?",
+   o:["Provide starting torque and suppress hunting (rotor oscillation)","Increase excitation","Improve commutation","Reduce the synchronous speed"],a:0,
+   w:"At synchronous speed no current flows in them. When the rotor oscillates around δ, the induced currents produce damping torque. At start-up they act as an induction cage."},
+  {c:"syn",t:"m",q:"Before paralleling a generator with the bus, which conditions must match?",
+   o:["Voltage, frequency, phase sequence and phase angle","Only voltage","Only frequency","Power factor and current"],a:0,
+   w:"Any mismatch causes large circulating currents and torque shocks when the breaker closes. A sync-check relay supervises this."},
+  {c:"syn",t:"m",q:"A round-rotor synchronous machine is loaded until its load angle exceeds 90°. What happens?",
+   o:["It loses synchronism (pole slipping)","It produces maximum reactive power","Its speed increases smoothly","Nothing happens because 90° is normal"],a:0,
+   w:"P = P<sub>max</sub>·sin δ peaks at 90°. Beyond that, more δ gives less power, so the machine can't hold the load and slips poles. Loss-of-excitation and out-of-step protection trip it."},
+  {c:"syn",t:"m",q:"On a synchronous motor V-curve (armature current vs field current at constant load), the armature current is minimum at…",
+   o:["Unity power factor","Maximum excitation","Zero excitation","Lagging power factor"],a:0,
+   w:"At unity PF the current is purely active. Under-exciting (lagging) or over-exciting (leading) adds reactive current, so the curve looks like a V."}
+];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+
+/* ---------- setup screen ---------- */
+let selCats = new Set(Object.keys(CATS)), mode = "practice", roundLen = 15;
+const catChips = $("catChips");
+Object.entries(CATS).forEach(([k,v])=>{
+  const b=document.createElement("button");
+  b.className="chip on"; b.dataset.cat=k;
+  b.textContent=`${v.icon} ${v.name}`;
+  b.onclick=()=>{
+    if(selCats.has(k)){ if(selCats.size===1) return; selCats.delete(k); b.classList.remove("on"); }
+    else { selCats.add(k); b.classList.add("on"); }
+  };
+  catChips.appendChild(b);
+});
+function single(groupId, attr, cb){
+  $(groupId).querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+    $(groupId).querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); cb(b.dataset[attr]);
+  });
+}
+single("modeChips","mode",v=>mode=v);
+single("lenChips","len",v=>roundLen=+v);
+function showBest(){ const b=store.get("mm_best"); $("bestTxt").textContent = b ? `🏆 Best score: ${b}` : ""; }
+showBest();
+
+/* ---------- game state ---------- */
+let qs=[], idx=0, score=0, streak=0, bestStreak=0, lives=3, answered=false, timer=null, tLeft=25, results=[];
+const TIME=25;
+
+function show(id){ ["start","game","results"].forEach(s=>$(s).classList.toggle("hidden",s!==id)); }
+
+function startGame(){
+  qs = shuffle(BANK.filter(q=>selCats.has(q.c))).slice(0, roundLen);
+  idx=0; score=0; streak=0; bestStreak=0; lives=3; results=[];
+  $("timerWrap").classList.toggle("hidden", mode!=="challenge");
+  $("hLivesLbl").textContent = mode==="challenge" ? "Lives" : "Correct";
+  show("game"); renderQ();
+}
+
+function setRotor(){
+  const s = Math.max(0.35, 3 - streak*0.45);
+  $("rotor").style.setProperty("--spd", s+"s");
+  $("rpm").textContent = Math.round(60/s*5) + " rpm";
+}
+
+function hud(){
+  $("hScore").textContent=score;
+  $("hStreak").textContent=streak + (streak>=3?"🔥":"");
+  $("hQ").textContent=`${Math.min(idx+1,qs.length)}/${qs.length}`;
+  $("hLives").textContent = mode==="challenge"
+    ? "❤".repeat(lives)+"♡".repeat(3-lives)
+    : results.filter(r=>r.ok).length;
+  setRotor();
+}
+
+function renderQ(){
+  answered=false;
+  const q=qs[idx];
+  $("qCat").textContent=`${CATS[q.c].icon} ${CATS[q.c].name}`;
+  $("qText").innerHTML = q.q + (q.t==="a" ? `<br><span class="ask">${q.ask}</span>` : "");
+  $("why").classList.add("hidden"); $("nextRow").classList.add("hidden");
+  const box=$("opts"); box.innerHTML="";
+  $("qBox").classList.toggle("arrows", q.t==="a");
+  let list;
+  if(q.t==="a") list = ARROWS.map((a,i)=>({html:a[1], key:a[0], ok:i===q.a}));
+  else list = shuffle(q.o.map((o,i)=>({html:o, ok:i===q.a}))).map((o,i)=>({...o, key:i+1}));
+  list.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.dataset.ok=o.ok?"1":"0";
+    b.innerHTML=`<span class="k">${o.key}</span><span>${o.html}</span>`;
+    b.onclick=()=>answer(b);
+    box.appendChild(b);
+  });
+  hud();
+  if(mode==="challenge") startTimer();
+}
+
+function startTimer(){
+  clearInterval(timer); tLeft=TIME; $("timerFill").style.width="100%";
+  timer=setInterval(()=>{
+    tLeft-=0.25;
+    $("timerFill").style.width = Math.max(0,tLeft/TIME*100)+"%";
+    if(tLeft<=0){ clearInterval(timer); answer(null); }
+  },250);
+}
+
+function pop(txt){
+  const d=document.createElement("div"); d.className="pop"; d.textContent=txt;
+  document.body.appendChild(d); setTimeout(()=>d.remove(),1000);
+}
+
+function answer(btn){
+  if(answered) return; answered=true; clearInterval(timer);
+  const q=qs[idx], buttons=[...$("opts").children];
+  buttons.forEach(b=>{ b.disabled=true; if(b.dataset.ok==="1") b.classList.add("ok"); });
+  const ok = btn && btn.dataset.ok==="1";
+  let chosen = btn ? btn.innerText.replace(/^\S+\s*/,"").trim() : "⏰ Time ran out";
+  if(ok){
+    streak++; bestStreak=Math.max(bestStreak,streak);
+    const bonus = mode==="challenge" ? Math.round(tLeft*4) : 0;
+    const pts = Math.round((100+bonus) * (1+Math.min(streak-1,5)*0.2));
+    score+=pts; pop(`+${pts}`);
+  } else {
+    if(btn) btn.classList.add("bad");
+    streak=0;
+    if(mode==="challenge") lives--;
+    const m=$("machine"); m.classList.remove("shake"); void m.offsetWidth; m.classList.add("shake");
+  }
+  results.push({q, ok, chosen});
+  const why=$("why");
+  why.className = "why" + (ok ? "" : " wrong");
+  why.innerHTML = `<b>${ok ? "✅ Correct!" : (btn ? "❌ Not quite." : "⏰ Time's up!")}</b>${q.w}`;
+  const last = idx>=qs.length-1 || (mode==="challenge" && lives<=0);
+  $("nextBtn").textContent = last ? "See results 🏁" : "Next ➜";
+  $("nextRow").classList.remove("hidden");
+  hud();
+}
+
+function next(){
+  if(!answered) return;
+  if(idx>=qs.length-1 || (mode==="challenge" && lives<=0)) return finish();
+  idx++; renderQ();
+}
+
+function rankFor(p){
+  if(p>=95) return "🎯 Synchronous Master";
+  if(p>=80) return "🧲 Field Commander";
+  if(p>=60) return "🌀 Slip Specialist";
+  if(p>=40) return "⚙️ Commutator Cadet";
+  return "🔋 Residual Magnetism — keep building up!";
+}
+
+function finish(){
+  clearInterval(timer);
+  const n=results.length, c=results.filter(r=>r.ok).length, pct=n?Math.round(c/n*100):0;
+  $("endTitle").textContent = (mode==="challenge" && lives<=0) ? "Out of lives — breaker tripped! ⚡" : "Round complete! 🏁";
+  $("endScore").textContent = score;
+  $("endRank").textContent = rankFor(pct);
+  $("endLine").innerHTML = `${c} of ${n} correct (${pct} %) · best streak ${bestStreak}`;
+  const best=+(store.get("mm_best")||0);
+  if(score>best){ store.set("mm_best",score); $("endLine").innerHTML += " · <b>New best score! 🏆</b>"; }
+
+  const bars=$("bars"); bars.innerHTML="";
+  Object.keys(CATS).forEach(k=>{
+    const rs=results.filter(r=>r.q.c===k); if(!rs.length) return;
+    const ok=rs.filter(r=>r.ok).length, p=Math.round(ok/rs.length*100);
+    bars.insertAdjacentHTML("beforeend",
+      `<div class="bar"><span>${CATS[k].icon} ${CATS[k].name}</span><div class="t"><i style="width:${p}%"></i></div><span>${ok}/${rs.length}</span></div>`);
+  });
+
+  const wrong=results.filter(r=>!r.ok), rv=$("review");
+  rv.innerHTML = wrong.length ? `<div class="label">Review your misses</div>` : `<div class="label">Perfect round — nothing to review 🌟</div>`;
+  wrong.forEach(r=>{
+    const right = r.q.t==="a" ? ARROWS[r.q.a][1] : r.q.o[r.q.a];
+    rv.insertAdjacentHTML("beforeend",
+      `<details><summary>${r.q.q}${r.q.t==="a" ? " "+r.q.ask : ""}</summary>
+       <p><b>Your answer:</b> ${r.chosen}<br><b>Correct:</b> ${right}</p><p>${r.q.w}</p></details>`);
+  });
+  show("results"); showBest();
+}
+
+/* ---------- wiring ---------- */
+$("goBtn").onclick=startGame;
+$("nextBtn").onclick=next;
+$("againBtn").onclick=startGame;
+$("menuBtn").onclick=()=>show("start");
+document.addEventListener("keydown",e=>{
+  if($("game").classList.contains("hidden")) return;
+  if(e.key==="Enter"){ next(); return; }
+  const n=parseInt(e.key,10);
+  const opts=$("opts").children;
+  if(!answered && n>=1 && n<=opts.length) answer(opts[n-1]);
+});
+</script>
+
+
+</body></html>

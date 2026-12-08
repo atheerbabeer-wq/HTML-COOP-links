@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%271.5%27 y=%271.5%27 width=%2761%27 height=%2761%27 rx=%2714%27 fill=%27%230f766e%27/%3E%3Ctext x=%2732%27 y=%2742%27 text-anchor=%27middle%27 font-family=%27Arial,Helvetica,sans-serif%27 font-weight=%27700%27 font-size=%2726%27 fill=%27%23ffffff%27 letter-spacing=%271%27%3EAB%3C/text%3E%3Crect x=%2716%27 y=%2748%27 width=%2732%27 height=%274%27 rx=%272%27 fill=%27%2399f6e4%27/%3E%3C/svg%3E">
+<title>Co-op Training Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: summary strip on top, then the journey swimlanes (threads x periods), then the filterable task log and the course map side by side. */
+:root{
+  --bg:#f3f7ff; --panel:#ffffff; --ink:#14233d; --mute:#5b6b88; --line:#dce5f4;
+  --navy:#2f5bd0; --teal:#0bada7; --teal-soft:#d3f6f3;
+  --done:#12a150; --done-soft:#d8f7e3; --prog:#d97706; --prog-soft:#fdeed2; --carry:#7c3aed; --carry-soft:#ebe4fe; --hold:#e11d48; --hold-soft:#ffe1e8; --plan:#64748b; --plan-soft:#e8eefa;
+  --display:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d151c; --panel:#15212b; --ink:#e3ebf1; --mute:#93a4b2; --line:#283845;
+  --navy:#7fb0ff; --teal:#45cfc8; --teal-soft:#113b3a;
+  --done:#4ccf87; --done-soft:#123323; --prog:#f0b24a; --prog-soft:#3a2b0e; --carry:#a9a3f2; --carry-soft:#26244a; --hold:#ff8a80; --hold-soft:#421a19; --plan:#9aa9b5; --plan-soft:#202d38;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0d151c; --panel:#15212b; --ink:#e3ebf1; --mute:#93a4b2; --line:#283845;
+  --navy:#7fb0ff; --teal:#45cfc8; --teal-soft:#113b3a;
+  --done:#4ccf87; --done-soft:#123323; --prog:#f0b24a; --prog-soft:#3a2b0e; --carry:#a9a3f2; --carry-soft:#26244a; --hold:#ff8a80; --hold-soft:#421a19; --plan:#9aa9b5; --plan-soft:#202d38;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(900px 420px at 12% -8%,rgba(56,189,248,.16),transparent 62%),radial-gradient(760px 380px at 92% -4%,rgba(99,102,241,.14),transparent 60%);background-attachment:fixed;color:var(--ink);font:15px/1.5 var(--body);padding:24px 16px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:36px;font-weight:700;letter-spacing:.01em}
+h2{font-size:24px;font-weight:600}
+h3{font-size:17px;font-weight:600;letter-spacing:.02em}
+p{margin:0}
+.sub{color:var(--mute);max-width:70ch}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+
+/* header */
+header{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:end}
+header .meta{display:flex;flex-direction:column;gap:6px}
+.who{font:500 14px var(--body);color:var(--mute)}
+.who b{color:var(--ink);font-weight:600}
+.weeks{display:flex;flex-direction:column;gap:8px}
+.weeks .lbl{display:flex;justify-content:space-between;font:600 13px var(--mono);font-variant-numeric:tabular-nums}
+.track{display:grid;grid-template-columns:repeat(24,1fr);gap:3px}
+.track i{height:16px;border-radius:2px;background:var(--plan-soft);border:1px solid var(--line)}
+.track i.d{background:var(--teal);border-color:var(--teal)}
+.track i.p4{background:transparent;border-style:dashed}
+.track-axis{display:grid;grid-template-columns:repeat(4,1fr);font:500 11px var(--mono);color:var(--mute);text-align:center}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font:700 32px/1 var(--display);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.k-done{border-left-color:var(--done)} .kpi.k-prog{border-left-color:var(--prog)} .kpi.k-carry{border-left-color:var(--carry)}
+
+/* journey swimlanes */
+.lanes{overflow-x:auto}
+.lanegrid{display:grid;grid-template-columns:170px repeat(4,minmax(170px,1fr));gap:8px;min-width:860px}
+.colhead{font:600 13px var(--display);letter-spacing:.03em;padding:6px 8px;border-radius:6px;background:var(--plan-soft);color:var(--ink);display:flex;flex-direction:column}
+.colhead small{font:500 11px var(--mono);color:var(--mute)}
+.colhead.cur{background:var(--teal-soft);box-shadow:inset 0 -3px 0 var(--teal)}
+.rowhead{font:600 15px var(--display);display:flex;align-items:center;padding:4px 6px;border-right:3px solid var(--line)}
+.step{border:1px solid var(--line);border-left:4px solid var(--plan);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.4;background:var(--panel);display:flex;flex-direction:column;gap:4px}
+.step.s-done{border-left-color:var(--done)} .step.s-prog{border-left-color:var(--prog)} .step.s-carry{border-left-color:var(--carry)} .step.s-hold{border-left-color:var(--hold)} .step.s-plan{border-left-style:dashed}
+.empty{border:1px dashed var(--line);border-radius:6px;opacity:.5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:5px;font:600 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap;width:fit-content}
+.c-done{background:var(--done-soft);color:var(--done)} .c-prog{background:var(--prog-soft);color:var(--prog)}
+.c-carry{background:var(--carry-soft);color:var(--carry)} .c-hold{background:var(--hold-soft);color:var(--hold)} .c-plan{background:var(--plan-soft);color:var(--plan)}
+
+/* lower grid */
+.lower{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:12px}
+.fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fgroup > span{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:2px}
+.fbtn{font:500 13px var(--body);padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.fbtn:hover{border-color:var(--teal)}
+.fbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--panel)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--panel);background:var(--navy);padding:8px 10px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.per{font:600 12px var(--mono);white-space:nowrap;color:var(--mute)}
+td.cat{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.count{font:500 13px var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* category chart */
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:128px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:13px}
+.bar .t{height:14px;border-radius:3px;background:var(--plan-soft);overflow:hidden;display:flex}
+.bar .t i{display:block;height:100%}
+.bar .n{font:600 13px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.pkey{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.pkey span{display:flex;gap:5px;align-items:center}
+.pkey i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* course map */
+.cmap{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,34px);gap:6px 4px;align-items:center;font-size:13px}
+.cmap .h{font:600 11px var(--mono);color:var(--mute);text-align:center}
+.cmap .c b{font:600 13px var(--mono);display:block}
+.cmap .c span{color:var(--mute);font-size:12.5px;line-height:1.35;display:block}
+.dot{width:14px;height:14px;border-radius:50%;margin:0 auto;border:1.5px solid var(--line)}
+.dot.on{background:var(--teal);border-color:var(--teal)}
+.side{display:flex;flex-direction:column;gap:22px}
+.foot{font-size:12.5px;color:var(--mute)}
+
+@media (max-width:900px){ header,.lower{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:480px){ h1{font-size:30px} .bar{grid-template-columns:96px minmax(0,1fr) 26px} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+
+/* interactivity */
+.clk{cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
+.clk:hover{border-color:var(--teal)}
+.step.clk:hover,.kpi.clk:hover{transform:translateY(-1px);box-shadow:0 4px 14px -8px rgba(0,0,0,.35)}
+.sel{outline:2px solid var(--teal);outline-offset:1px}
+tr.clk:hover td{background:var(--teal-soft)}
+tr.sel td{background:var(--teal-soft)}
+tr.sel{outline:none}
+.colhead.clk:hover{background:var(--teal-soft)}
+.bar.clk{padding:2px 4px;margin:-2px -4px;border-radius:5px}
+.bar.clk:hover{background:var(--teal-soft)}
+.bar.sel{background:var(--teal-soft);outline:none}
+.c.clk{padding:3px 5px;margin:-3px -5px;border-radius:5px}
+.c.clk:hover,.c.sel{background:var(--teal-soft);outline:none}
+.track i{cursor:pointer}
+.track i:hover{outline:2px solid var(--teal)}
+.hint{font-size:12.5px;color:var(--mute)}
+.active-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 10px}
+.af{font:500 12.5px var(--body);display:inline-flex;gap:6px;align-items:center;padding:3px 6px 3px 10px;border-radius:999px;background:var(--navy);color:var(--panel);border:0;cursor:pointer}
+.af b{font-weight:400;opacity:.8}
+/* detail drawer */
+#scrim{position:fixed;inset:0;background:rgba(10,18,25,.35);opacity:0;visibility:hidden;transition:opacity .2s;z-index:30}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 40px -18px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .25s ease;z-index:31;display:flex;flex-direction:column}
+body.open #scrim{opacity:1;visibility:visible} body.open #drawer{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:24px}
+.dclose{flex:none;font:400 26px/1 var(--body);background:none;border:1px solid var(--line);border-radius:6px;color:var(--ink);width:34px;height:34px;cursor:pointer}
+.dclose:hover{border-color:var(--teal)}
+.dbody{padding:16px 18px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.dmeta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tag{font:600 11px var(--mono);letter-spacing:.04em;padding:2px 8px;border-radius:4px;background:var(--plan-soft);color:var(--ink)}
+.dtext{font-size:15px;line-height:1.6}
+.dsec{display:flex;flex-direction:column;gap:8px}
+.dsec h3{font-size:13px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.dlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dlink{width:100%;text-align:left;font:14px/1.4 var(--body);display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--plan);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.dlink:hover{border-color:var(--teal)}
+.dlink.s-done{border-left-color:var(--done)} .dlink.s-prog{border-left-color:var(--prog)} .dlink.s-carry{border-left-color:var(--carry)} .dlink.s-hold{border-left-color:var(--hold)} .dlink.s-plan{border-left-style:dashed}
+.dlink small{font:600 11px var(--mono);color:var(--mute);white-space:nowrap}
+.dstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.dstats div{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column}
+.dstats b{font:700 24px/1 var(--display);font-variant-numeric:tabular-nums}
+.dstats span{font-size:12px;color:var(--mute)}
+.dpath{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.dpath .pp{position:relative;padding:4px 0 10px}
+.dpath .pp::before{content:"";position:absolute;left:-21px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--plan)}
+.dpath .pp.s-done::before{border-color:var(--done);background:var(--done)} .dpath .pp.s-prog::before{border-color:var(--prog);background:var(--prog)}
+.dpath .pp.s-carry::before{border-color:var(--carry);background:var(--carry)} .dpath .pp.s-hold::before{border-color:var(--hold);background:var(--hold)}
+.dpath .pp.cur{font-weight:600}
+.dpath .pp small{display:block;font:600 11px var(--mono);color:var(--mute)}
+@media (prefers-reduced-motion: reduce){ #drawer,#scrim{transition:none} }
+
+
+/* ===== professional layout ===== */
+:root{--wire:#2f5bd0}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--wire:#9fc2ea} }
+:root[data-theme="dark"]{--wire:#7fb0ff}
+body{padding-top:28px}
+header{align-items:stretch}
+header .meta{justify-content:flex-end}
+.lab{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+/* analog progress meter */
+.gauge{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px}
+.gauge svg{width:100%;max-width:320px;height:auto;display:block;overflow:visible}
+.gauge .zone{cursor:pointer;outline:none}
+.gauge .zone:hover path,.gauge .zone:focus-visible path{opacity:.75}
+.gauge .zone.sel{outline:none}.gauge .zone.sel path.el{stroke-width:22}
+.needle{transition:transform 1.4s cubic-bezier(.3,1.5,.5,1)}
+.readout{display:flex;align-items:baseline;gap:6px;background:var(--meter);border-radius:6px;padding:6px 12px;box-shadow:inset 0 2px 6px rgba(0,0,0,.55);font-family:var(--mono)}
+.readout span{font:600 11px var(--mono);color:var(--meter-ink);letter-spacing:.1em}
+.readout b{font:600 26px/1 var(--mono);color:#6ee6e0;text-shadow:0 0 8px rgba(110,230,224,.45)}
+.readout em{font:600 13px var(--mono);font-style:normal;color:#6ee6e0;margin-left:8px}
+
+
+:root{--meter:#0f1c27;--meter-ink:#7f95a8}
+.gauge{justify-content:center}
+.gauge .zone.off{opacity:.22}
+.rsub{font:500 12px var(--mono);color:var(--mute);text-align:center}
+@media (prefers-reduced-motion: reduce){ .needle{transition:none} }
+
+/* period filter: segmented control */
+.pfilter{position:sticky;top:8px;z-index:20;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 10px 8px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px -16px rgba(0,0,0,.5)}
+.pfilter .pl{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 13px var(--body);color:var(--ink);background:none;border:0;border-left:1px solid var(--line);padding:6px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-width:52px;justify-content:center}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:var(--bg)}
+.seg button i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--panel)}
+.seg button[aria-pressed="true"] i{outline:1.5px solid var(--panel)}
+.pinfo{margin-left:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font:500 12.5px var(--body);color:var(--mute)}
+.pinfo b{color:var(--ink);font-weight:600}
+.tlink{font:600 12.5px var(--body);color:var(--teal);background:none;border:0;padding:0;cursor:pointer}
+.tlink:hover{text-decoration:underline}
+.pchips{display:none}
+
+/* filter line under the meter */
+.gsel{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font:500 12.5px var(--body);color:var(--mute);min-height:18px}
+.gsel b{color:var(--ink);font-weight:600}
+.gauge .zone.on path.el,.gauge .zone.on path{filter:drop-shadow(0 0 0 transparent)}
+.gauge .zone.on text{fill:var(--ink)!important;font-weight:700}
+
+/* completed-work highlight */
+.hlband{background:var(--done-soft);border:1px solid var(--done);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.hlband[hidden]{display:none}
+.hlband .hh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.hlband h2{color:var(--done)}
+.hlband .hs{font:500 13px var(--body);color:var(--ink)}
+.hlband .hs b{font-weight:700}
+.hlgrid{display:flex;flex-wrap:wrap;gap:8px}
+.hlitem{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font:500 13px/1.3 var(--body);background:var(--panel);border:1px solid var(--done);border-radius:999px;padding:5px 12px 5px 8px}
+.hlitem:hover{background:var(--panel);box-shadow:0 0 0 2px var(--done)}
+.ck{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--done);color:#fff;font:700 11px/1 var(--body);flex:none}
+body.filtered .arow,body.filtered .mcard{background:linear-gradient(90deg,var(--done-soft),transparent 70%)}
+body.filtered .mcard{border-top-color:var(--done)}
+body.filtered #roadmap .legend span:not(:first-child){display:none}
+
+/* header: one panel, details left, meter right */
+header.hero{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:grid!important;grid-template-columns:minmax(0,1fr) 300px!important;gap:24px;align-items:center}
+header.hero .meta{grid-column:auto!important;padding:0!important;gap:4px}
+header.hero h1{font-size:34px}
+header.hero .gauge{grid-column:auto!important;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 24px!important;background:none}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.facts div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.facts small{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.facts b{font:600 14px/1.35 var(--body);color:var(--ink)}
+@media (max-width:900px){ header.hero{grid-template-columns:minmax(0,1fr)!important} header.hero .gauge{border-left:0;border-top:1px solid var(--line);padding:16px 0 0!important} .facts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* (previous header alignment rules follow; the hero rules above take priority) */
+header{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:12px;align-items:center}
+header .meta{grid-column:span 4;justify-content:center;padding:8px 0}
+header .gauge{grid-column:span 2;padding:10px 12px 12px}
+header .gauge svg{max-width:270px}
+.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:900px){ header{grid-template-columns:minmax(0,1fr)} header .meta,header .gauge{grid-column:auto} .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* KPI cards */
+.vtabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:4px 0 16px}
+.vtabs button{font:600 14px var(--body);color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;margin-bottom:-1px;cursor:pointer}
+.vtabs button:hover{color:var(--ink)}
+.vtabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--teal)}
+.vsum{font-size:14.5px;color:var(--mute);margin-bottom:14px}
+.vgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.vgroup{border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.vgroup.chips{border-left-color:var(--teal)}
+.vgroup h3{font-size:16px}
+.vchips{display:flex;flex-wrap:wrap;gap:6px}
+.vchips span{font:500 12.5px var(--body);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.vrel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.rlist{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:14px} .rlist li::marker{color:var(--teal)}
+.plink{all:unset;cursor:pointer;color:var(--ink);border-bottom:1px dotted var(--mute)} .plink:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.c-ongo{background:var(--teal-soft);color:var(--teal)} .dlink.s-ongoing{border-left-color:var(--teal)}
+.kpi.total{background:var(--navy);border-color:var(--navy)} .kpi.total .lab,.kpi.total span{color:var(--panel);opacity:.85} .kpi.total b{color:var(--panel)} .kpi.total::before{display:none}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.kpi{position:relative;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:10px;padding:15px 16px 12px;gap:6px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--acc)}
+.kpi b{font:700 34px/1 var(--display);color:var(--ink)}
+.kpi .br{font:500 11.5px var(--mono);color:var(--mute);min-height:1em}
+.kpi:hover{border-color:var(--teal)}
+
+/* project roadmap */
+.lanes{padding-top:24px}
+.lanegrid{position:relative;grid-template-columns:210px repeat(4,minmax(165px,1fr));column-gap:16px;row-gap:18px}
+.bushead{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);align-self:end;padding-bottom:6px}
+.colhead,.colhead.cur{background:none;box-shadow:none;border:0;padding:4px 2px 0;text-align:left;font:600 15px var(--display);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:1px;border-radius:6px 6px 0 0}
+.colhead .pbar{display:block;align-self:stretch;height:4px;border-radius:2px;background:var(--plan-soft);margin-top:7px;overflow:hidden}
+.colhead .pbar i{display:block;height:100%;background:var(--teal)}
+.colhead.cur span::after{content:"Current";margin-left:8px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);padding:1px 6px;border-radius:999px;vertical-align:2px}
+.rowhead{border:0;background:none;padding:2px 8px 0 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;color:inherit;cursor:pointer;font:600 15px/1.2 var(--display)}
+.rowhead small{font:500 11.5px var(--mono);color:var(--mute)}
+.rowhead.clk:hover,.rowhead.sel{color:var(--teal);outline:none}
+.cell{position:relative;z-index:1;padding-top:24px;display:flex;flex-direction:column;min-width:0}
+.cell .wl,.cell .wr{position:absolute;top:9px;border-top:2px solid var(--line)}
+.cell .wl{left:-8px;width:calc(50% + 8px)} .cell .wr{left:50%;width:calc(50% + 8px)}
+.cell .dash{border-top-style:dashed}
+.step{position:relative;flex:1;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.step .ms{position:absolute;top:-21px;left:50%;transform:translateX(-50%)}
+.ms{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--plan);background:var(--panel);flex:none;box-shadow:0 0 0 3px var(--panel)}
+.m-done{background:var(--done);border-color:var(--done)} .m-prog{background:var(--prog);border-color:var(--prog)}
+.m-carry{background:var(--carry);border-color:var(--carry)} .m-hold{background:var(--panel);border-color:var(--hold)} .m-plan{border-style:dashed}
+.today{position:absolute;top:-22px;bottom:0;width:0;border-left:2px dashed var(--teal);pointer-events:none;z-index:0}
+.today span{position:absolute;top:0;left:6px;font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+.legend .ms{width:11px;height:11px;box-shadow:none}
+.legend .tline{width:0;height:13px;border-left:2px dashed var(--teal);display:inline-block}
+
+.colhead{position:relative}
+.colhead:hover{background:var(--teal-soft)}
+.cmap .c.dim{opacity:.45}
+.empty-note{font-size:13.5px;color:var(--mute);padding:6px 0}
+.dback{align-self:flex-start;font:600 12.5px var(--body);background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:3px 12px 3px 9px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dback:hover{border-color:var(--teal)}
+.dback[hidden]{display:none}
+
+
+/* work areas */
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.areas .wide{grid-column:1/-1}
+.area{display:flex;flex-direction:column}
+.area .sechead{margin-bottom:6px}
+.area .desc{font-size:13px;color:var(--mute);margin:-2px 0 10px}
+.sbar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--plan-soft);margin-bottom:12px}
+.sbar i{display:block;height:100%}
+.alist{list-style:none;margin:0;padding:0}
+.arow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 6px;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.alist li:last-child .arow{border-bottom:0}
+.arow:hover{background:var(--teal-soft)}
+.arow .pt{font:600 11.5px var(--mono);color:var(--mute);padding-top:3px}
+.arow .tt{font-size:14px;line-height:1.4}
+.arow .tt small{display:block;color:var(--mute);font-size:12px}
+.more{align-self:flex-start;margin-top:10px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mcard{text-align:left;font:inherit;color:inherit;border:1px solid var(--line);border-top:3px solid var(--sc);border-radius:8px;padding:12px 14px;background:var(--panel);display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.mcard:hover{border-color:var(--teal);border-top-color:var(--sc)}
+.mcard .k{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.mcard h3{font-size:16.5px;line-height:1.25}
+.mcard .w{font-size:13px;color:var(--mute);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mcard .f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:4px;font:600 11.5px var(--mono);color:var(--mute)}
+
+/* status by period */
+.srows{display:flex;flex-direction:column;gap:10px}
+.srow{all:unset;cursor:pointer;display:grid;grid-template-columns:70px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:13px;border-radius:5px;padding:2px 4px;margin:-2px -4px}
+.srow:hover{background:var(--teal-soft)}
+.srow .t{display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--plan-soft)}
+.srow .t i{display:block;height:100%}
+.srow .n{font:600 13px var(--mono);text-align:right}
+.skey{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute);margin-top:12px}
+.skey span{display:flex;align-items:center;gap:5px}
+.skey i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* course matrix */
+.ctab{width:100%;border-collapse:collapse;font-size:13.5px}
+.ctab th{background:none;color:var(--mute);border-bottom:1.5px solid var(--line);padding:6px 8px}
+.ctab td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ctab td.code{font:600 13px var(--mono);white-space:nowrap}
+.ctab td.sk{color:var(--mute)}
+.ctab th.pc,.ctab td.pc{text-align:center;width:52px}
+.ctab td.nt{font:600 12.5px var(--mono);text-align:right;width:60px}
+.ctab tr.clk:hover td{background:var(--teal-soft)}
+.ctab tr.sel td{background:var(--teal-soft)}
+.ctab tr.dim td{opacity:.5}
+.sq{display:inline-block;width:18px;height:18px;border-radius:4px;background:var(--plan-soft);vertical-align:middle}
+.sq.on{background:var(--teal)}
+.sq.plan{background:transparent;border:1.5px dashed var(--teal)}
+
+.dpath{border-left:2px solid var(--line)}
+.empty-note{font-size:13.5px;color:var(--mute);padding:6px 0}
+.dback{align-self:flex-start;font:600 12.5px var(--body);background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:3px 12px 3px 9px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dback:hover{border-color:var(--teal)}
+.dback[hidden]{display:none}
+.hint{font-size:12.5px;color:var(--mute)}
+@media (max-width:900px){ .areas{grid-template-columns:minmax(0,1fr)} }
+.stsel{font:600 13px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
+.stsel:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ccards{display:flex;flex-direction:column;gap:6px}
+.ccard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:baseline;background:var(--teal-soft);border-left:3px solid var(--teal);border-radius:7px;padding:8px 12px;font:500 13px/1.35 var(--body);color:var(--ink)}
+.ccard:hover{box-shadow:0 0 0 1px var(--teal)}
+.ccard:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ccard b{font:700 12.5px var(--mono);color:var(--teal);white-space:nowrap}
+.ctab td.code{color:var(--teal);font-weight:700}
+/* ===== CSS block A: toolbar ===== */
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+.tbtn{font:600 13px var(--body);display:inline-flex;align-items:center;gap:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 2px 10px -6px rgba(20,35,61,.4)}
+.tbtn:hover{border-color:var(--navy);color:var(--navy)}
+.tbtn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tbtn.primary{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;border-color:transparent}
+.tbtn.primary:hover{color:#fff;filter:brightness(1.07)}
+.tbtn i{width:9px;height:9px;border-radius:2px;background:currentColor;display:inline-block}
+
+/* ===== CSS block B: slide view ===== */
+body.pres{padding:0;overflow:hidden}
+body.pres .wrap{max-width:none;height:100vh;gap:0;padding:90px 0 84px;display:grid;place-items:center;align-content:center}
+body.pres .areas.pon{display:grid;place-items:center;align-content:center;width:100%}
+body.pres .tbar,body.pres .hlband{display:none!important}
+body.pres .wrap>*:not(.pon){display:none!important}
+body.pres .areas>section:not(.pon){display:none!important}
+body.pres .areas{display:block;grid-template-columns:none}
+body.pres .areas .wide{grid-column:auto}
+body.pres .pon.hero{display:grid!important}
+body.pres .pon{animation:slidein .34s ease both}
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.pres .pon.panel,body.pres .pon.hero,body.pres .pon.kpis{width:min(1240px,94vw);max-height:calc(100vh - 190px);overflow:auto;box-shadow:0 30px 70px -40px rgba(20,35,61,.55)}
+body.pres .pon.kpis{background:none;border:0;box-shadow:none;padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body.pres .pon.panel,body.pres .pon.hero{padding:30px 34px}
+body.pres .pon h2{font-size:27px}
+body.pres .kpi{padding:22px 20px}
+body.pres .kpi b{font-size:46px}
+body.pres .rv{opacity:0;transform:translateY(12px);transition:opacity .34s ease,transform .34s ease}
+body.pres .rv.shown{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){body.pres .pon{animation:none}body.pres .rv{transition:none;opacity:1;transform:none}}
+
+.pbar2{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:12px;padding:0 18px;background:var(--panel);border-bottom:1px solid var(--line);z-index:60}
+.pbar2 .pt{font:700 15px var(--body);color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar2 .pe{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+.pbar2 .prvl{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.pbar2 .ptrack{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--line)}
+.pbar2 .ptrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--teal));transition:width .3s ease}
+.pchipsp{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.pchipsp button{font:600 12px var(--body);color:var(--ink);background:var(--panel);border:0;border-left:1px solid var(--line);padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pchipsp button:first-child{border-left:0}
+.pchipsp button i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.pchipsp button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.pnav{position:fixed;left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;justify-content:center;gap:16px;background:var(--panel);border-top:1px solid var(--line);z-index:60}
+.pdots{display:flex;gap:7px;flex-wrap:wrap;max-width:54vw;justify-content:center}
+.pdots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.pdots button[aria-current="true"]{background:var(--navy);transform:scale(1.35)}
+.pdots button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.pcount{font:600 12px var(--mono);color:var(--mute);min-width:62px;text-align:center}
+
+.povw{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column;padding:22px}
+body.ovw .povw{display:flex}
+.povw .ovh{display:flex;align-items:center;justify-content:space-between;font:700 18px var(--display);margin-bottom:16px}
+.ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;overflow:auto;align-content:start}
+.ovg button{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:88px}
+.ovg button:hover{border-color:var(--navy)}
+.ovg button.cur{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+.ovg .n{font:600 11px var(--mono);color:var(--teal)}
+.ovg .t{font:600 14px/1.3 var(--body);color:var(--ink)}
+
+.phelp{position:fixed;inset:0;z-index:90;background:rgba(10,20,36,.46);display:none;place-items:center;padding:20px}
+.phelp.on{display:grid}
+.phelp .hpc{background:var(--panel);border-radius:14px;padding:26px 28px;max-width:470px;width:100%;box-shadow:0 30px 70px -30px rgba(10,20,36,.6)}
+.phelp h3{font-size:19px;margin-bottom:14px}
+.phelp dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0 0 14px}
+.phelp dt{font:600 12px var(--mono);color:var(--navy);white-space:nowrap}
+.phelp dd{margin:0;font:500 13.5px var(--body);color:var(--ink)}
+
+.reportov{position:fixed;inset:0;z-index:200;background:var(--bg);display:none;flex-direction:column}
+.reportov.on{display:flex}
+.reportov .rtop{display:flex;align-items:center;gap:14px;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.reportov .rtop .pt{flex:1;min-width:0;font:500 13px var(--body);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reportov .rtop .pe{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.reportov iframe{flex:1;width:100%;border:0;background:#fff}
+body.rep{overflow:hidden}
+@media print{.tbar,.pbar2,.pnav,.povw,.phelp,#scrim,#drawer{display:none!important}}
+/* ===== CSS block C: editor, media, links ===== */
+.dpanel{position:fixed;top:0;right:0;bottom:0;width:min(420px,96vw);background:var(--panel);border-left:1px solid var(--line);box-shadow:-20px 0 60px -40px rgba(10,20,36,.6);z-index:150;transform:translateX(102%);transition:transform .26s ease;display:flex;flex-direction:column}
+body.design .dpanel{transform:none}
+.dpanel .dph{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex:none}
+.dpanel .dph h2{font-size:18px}
+.dptabs{display:flex;gap:2px;padding:10px 12px 0;border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+.dptabs button{font:600 12.5px var(--body);background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:7px 10px;cursor:pointer}
+.dptabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--teal)}
+.dpbody{flex:1;overflow:auto;padding:16px 18px 28px;display:flex;flex-direction:column;gap:16px}
+.fgrp{display:flex;flex-direction:column;gap:7px}
+.fgrp>label{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.frow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.frow span{font:500 13px var(--body);color:var(--ink)}
+.fin,.dpbody select,.dpbody textarea{font:500 13.5px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
+.dpbody textarea{min-height:92px;resize:vertical;line-height:1.5}
+.fin:focus,.dpbody select:focus,.dpbody textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+input[type="color"]{width:42px;height:28px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer;flex:none}
+input[type="range"]{width:150px;accent-color:var(--teal)}
+.dpnote{font:500 12.5px/1.5 var(--body);color:var(--mute)}
+.dpacts{display:flex;flex-wrap:wrap;gap:8px}
+.swgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.srow{display:flex;align-items:center;gap:8px;font:500 12.5px var(--body)}
+.elist{display:flex;flex-direction:column;gap:6px}
+.elist button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:500 13px var(--body);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.elist button:hover{border-color:var(--navy)}
+.elist small{font:600 10.5px var(--mono);color:var(--mute);white-space:nowrap}
+/* media + links in the drawer */
+.dmedia{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dmedia figure{margin:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}
+.dmedia img{display:block;width:100%;height:auto}
+.dmedia figcaption{font:500 12px var(--body);color:var(--mute);padding:6px 9px}
+.dlinks{display:flex;flex-wrap:wrap;gap:8px}
+.dlinks a{font:600 12.5px var(--body);text-decoration:none;display:inline-flex;align-items:center;gap:7px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:6px 13px}
+.dlinks a:hover{filter:brightness(.96)}
+.dlinks a::after{content:"↗";font-size:11px}
+.lkdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-left:6px;vertical-align:middle}
+.efields{display:flex;flex-direction:column;gap:12px;border-top:1px dashed var(--line);padding-top:14px;margin-top:4px}
+.ethumbs{display:flex;flex-wrap:wrap;gap:8px}
+.ethumbs .et{position:relative;width:74px;height:54px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.ethumbs .et img{width:100%;height:100%;object-fit:cover}
+.ethumbs .et button{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font:700 11px var(--body);cursor:pointer;line-height:1}
+.texwrap{position:fixed;inset:0;z-index:210;background:var(--bg);display:none;flex-direction:column}
+.texwrap.on{display:flex}
+.texwrap .rtop{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.texwrap .rtop .pt{flex:1;min-width:0;font:500 13px var(--body);color:var(--mute)}
+.texwrap .rtop .pe{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.texwrap textarea{flex:1;width:100%;border:0;padding:18px 22px;font:13px/1.55 var(--mono);color:var(--ink);background:var(--panel);resize:none}
+.texwrap textarea:focus{outline:0}
+@media print{.dpanel,.texwrap{display:none!important}}
+.plog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.plog li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.plog li:last-child{border-bottom:0}
+.plog .pd{font:600 11px var(--mono);color:var(--teal);white-space:nowrap}
+.plog .pt{font:500 13.5px/1.45 var(--body);color:var(--ink)}
+.plog .px{all:unset;cursor:pointer;color:var(--mute);font:600 15px/1 var(--body);padding:2px 4px;border-radius:4px}
+.plog .px:hover{color:var(--hold);background:var(--hold-soft)}
+.padd{display:grid;grid-template-columns:auto 1fr auto;gap:8px;margin-top:10px}
+.padd input[type="date"]{font:500 12.5px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+.padd input:focus{outline:2px solid var(--teal);outline-offset:1px}
+@media (max-width:520px){.padd{grid-template-columns:1fr}}
+.panel,.kpi,.acard,.mcard,header.hero{border-radius:var(--rad,10px)}
+@media (min-width:980px){ body.design #drawer{right:min(420px,96vw)} body.design #scrim{right:min(420px,96vw)} }
+@media (max-width:979px){ body.design.open .dpanel{transform:translateX(102%)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="tbar">
+  <button class="tbtn" id="btn-design" title="Change the colours, type, text, pictures and links"><i></i>Customise</button>
+  <button class="tbtn" id="btn-tex" title="The report as LaTeX source for Overleaf"><i></i>LaTeX report</button>
+  <button class="tbtn" id="btn-report" title="Build the full report in academic format, ready to print or save as PDF"><i></i>Report (PDF)</button>
+  <button class="tbtn primary" id="btn-present" title="Show the dashboard as slides"><i></i>Present</button>
+</div>
+
+<header class="hero">
+  <div class="meta">
+    <span class="eyebrow">Cooperative training dashboard</span>
+    <h1>Co-op Training Journey</h1>
+    <p class="who"><b>Atheer Mohammed Babeer</b> · Cooperative Training Trainee</p>
+    <div class="facts">
+      <div><small>Organisation</small><b>Saudi Air Navigation Services (SANS)</b></div>
+      <div><small>Department</small><b>Maintenance Excellence (ME)</b></div>
+      <div><small>University</small><b>King Abdulaziz University</b></div>
+      <div><small>Major</small><b>Electrical Power and Machines Engineering</b></div>
+      <div><small>Training period</small><b id="tperiod"></b></div>
+      <div><small>Reports</small><b>Progress reports 1 to 3</b></div>
+    </div>
+  </div>
+  <div class="gauge" aria-label="Training progress meter">
+    <svg id="gauge" viewBox="0 0 300 158" role="group" aria-label="Training progress"></svg>
+    <div class="readout"><span>WEEK</span><b id="wk"></b><span id="wtot"></span><em id="pct"></em></div>
+    <div class="rsub" id="dleft"></div>
+    <div class="gsel" id="pinfo"></div>
+  </div>
+</header>
+
+
+<section class="kpis" id="kpis" aria-label="Summary figures"></section>
+
+<section class="hlband" id="hlband" aria-live="polite" hidden></section>
+
+<section class="panel" id="roadmap" aria-labelledby="h-journey">
+  <div class="sechead">
+    <h2 id="h-journey">Project roadmap</h2>
+    <div class="legend">
+      <span><i class="ms m-done"></i>Completed</span>
+      <span><i class="ms m-prog"></i>In progress</span>
+      <span><i class="ms m-carry"></i>Carried to next period</span>
+      <span><i class="ms m-hold"></i>On hold</span>
+      <span><i class="ms m-plan"></i>Planned</span>
+      <span><i class="tline"></i>Today</span>
+    </div>
+  </div>
+  <div class="lanes"><div class="lanegrid" id="lanes"></div></div>
+</section>
+
+<div class="areas" id="areas"></div>
+
+</div>
+
+<div id="scrim"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+  <div class="dhead"><div class="dmeta" style="flex-direction:column;align-items:flex-start;gap:6px;min-width:0"><button class="dback" id="d-back" hidden></button><span class="eyebrow" id="d-kind"></span><h2 id="d-title"></h2></div>
+  <button class="dclose" id="d-close" aria-label="Close details">×</button></div>
+  <div class="dbody" id="d-body"></div>
+</aside>
+
+<script>
+const DATA={"STATUS": {"done": ["Completed", "c-done"], "prog": ["In progress", "c-prog"], "ongoing": ["Ongoing", "c-ongo"], "carry": ["Carried over", "c-carry"], "hold": ["On hold", "c-hold"], "plan": ["Planned", "c-plan"]}, "PERIODS": [{"id": 1, "start": "2026-06-28", "end": "2026-08-06", "name": "Period 1", "w": "Weeks 1–6", "d": "28 Jun – 6 Aug", "theme": "Orientation and power infrastructure", "summary": "Introduction to SANS, the Maintenance Engineering Directorate and the Maintenance Excellence department, followed by the power infrastructure behind CNS-ATM services, field visits, and first planning and reliability tasks."}, {"id": 2, "start": "2026-08-09", "end": "2026-09-17", "name": "Period 2", "w": "Weeks 7–12", "d": "9 Aug – 17 Sep", "theme": "Engineering studies and troubleshooting", "summary": "Deeper involvement in engineering studies, infrastructure assessment, battery lifecycle management, dashboard development and hands-on electronics troubleshooting."}, {"id": 3, "start": "2026-09-20", "end": "2026-10-29", "name": "Period 3", "w": "Weeks 13–18", "d": "20 Sep – 29 Oct", "theme": "Design, prototyping and initiatives", "summary": "A shift toward design and development: tools, prototypes and proposals built for specific needs within Maintenance Excellence, led by the BMS lighting control prototype."}, {"id": 4, "start": "2026-11-01", "end": "2026-12-17", "name": "Period 4", "w": "Weeks 19–24", "d": "1 Nov – 17 Dec", "theme": "Completing ongoing projects", "summary": "The final period, planned to complete the BMS prototype and HVAC stage, the ILS high-level design, and the HVAC efficiency analysis."}], "PCOL": {"1": "#38bdf8", "2": "#2dd4bf", "3": "#6366f1", "4": "#fbbf24"}, "TASKS": [{"period": 1, "task": "Orientation: SANS, MED, ME and the MEM platform", "type": "Orientation", "status": "done", "detail": "Introduction to SANS, the Maintenance Engineering Directorate and the Maintenance Excellence department, and to the MEM platform that tracks performance indicators, maintenance records and reliability data. Included the ME power hour sessions on new technologies.", "courses": [], "thread": "", "tool": false}, {"period": 1, "task": "Power sources, UPS architecture and the MED building SLD", "type": "Engineering study", "status": "done", "detail": "Studied the three SANS power sources (SEC utility, airport feeders and SANS standby generators) and the role of the UPS, then traced the MED building Single Line Diagram from the incoming supply to the final loads.", "courses": ["EE351 / EE451", "EE442"], "thread": "", "tool": false}, {"period": 1, "task": "Target Dependencies initiative (KPIs and Vision 2030)", "type": "Planning", "status": "done", "detail": "Classified engineering initiatives by strategic category, SANS KPIs and Vision 2030 objectives, with the Sustainability and Environmental Engineering teams.", "courses": [], "thread": "", "tool": false}, {"period": 1, "task": "ME certifications database for 2026", "type": "Data and dashboards", "status": "done", "detail": "Consolidated the professional certifications obtained by ME employees during 2026 into one database.", "courses": [], "thread": "", "tool": false}, {"period": 1, "task": "Facility Master List update for generators", "type": "Data and dashboards", "status": "done", "detail": "Updated the generator records in the Facility Master List (type, manufacturer, model, quantity and location), excluding ongoing projects.", "courses": ["EE341"], "thread": "", "tool": false}, {"period": 1, "task": "Site visits: Central Workshop, Central Electronics Workshop, Warehouse, Jeddah ACC", "type": "Field activity", "status": "done", "detail": "Started at the beginning of Period 1 as a tour and continued throughout the training. Saw how the Central Workshop supports power and environmental systems, how CNS-ATM equipment is tested and repaired, how spare parts are managed, and traced the Jeddah ACC power configuration from the sources to the equipment racks.", "courses": ["EE351 / EE451"], "thread": "", "recurring": true, "recur_start": "Tour of the sites", "recur_next": "Visits continued", "recur_now": "Visits continuing", "tool": false}, {"period": 1, "task": "Monthly generator preventive maintenance", "type": "Field activity", "status": "done", "detail": "Attended a monthly generator inspection covering performance monitoring, condition assessment and operational testing.", "courses": ["EE341", "EE441"], "thread": "", "maintenance": "Preventive maintenance", "where": "Standby generators", "tool": false}, {"period": 1, "task": "RTR UPS upgrade with static transfer switches", "type": "Field activity", "status": "done", "detail": "Static transfer switches were integrated into the UPS to improve redundancy for critical communication systems, with exposure to maintenance bypass, commissioning, functional testing and load transfer. Breaker labelling and STS configuration issues were resolved through the manuals and experienced technicians.", "courses": ["EE442", "EE454"], "thread": "", "maintenance": "Upgrade and commissioning", "where": "RTR UPS system", "tool": false}, {"period": 1, "task": "Battery lifecycle forecasting", "type": "Planning", "status": "carry", "detail": "Forecast future battery replacement needs across sectors from recent installations. Continued as the battery sector update in Period 2.", "courses": [], "thread": "", "chain": "battery", "tool": false}, {"period": 1, "task": "Recurring-fault root cause analysis", "type": "Engineering study", "status": "carry", "detail": "Analysis of recurring faults at selected facilities to understand how the power sources behave and what the root causes of the faults are. More data cleaning and analysis were needed before reliable conclusions.", "courses": [], "thread": "", "tool": false}, {"period": 1, "task": "Off-grid and on-grid solar PV studies", "type": "Initiative", "status": "hold", "detail": "Reviewed the off-grid solar PV feasibility study, then collected data with M&O engineers and environmental technicians to identify a candidate site for an on-grid initiative.", "courses": ["EE491"], "thread": "", "tool": false}, {"period": 1, "task": "Power BI self-learning: building dashboards", "type": "Data and dashboards", "status": "done", "detail": "Self-learning on how to build dashboards in general. It was first carried over, then completed through the Power BI course in Period 2.", "courses": [], "thread": "", "tool": false}, {"period": 2, "task": "CNS-ATM and Environment infrastructure assessment", "type": "Engineering study", "status": "done", "detail": "Covered the Communication and Environment domains: reviewed replacement and upgrade projects for communication systems, UPS and generators, and learned the replacement criteria (lifecycle, supportability, failure rate, maintenance cost and criticality). The report was completed and submitted.", "courses": ["EE351 / EE451"], "thread": "", "tool": false}, {"period": 2, "task": "ILS radio noise investigation", "type": "Engineering study", "status": "carry", "detail": "Joined the investigation into radio-frequency noise affecting ILS operations, covering signal propagation, electromagnetic interference and root cause methods.", "courses": ["EE302"], "thread": "ILS radio noise", "tool": false}, {"period": 2, "task": "Battery sector update for obsolete battery models", "type": "Planning", "status": "prog", "detail": "Followed up with sector supervisors on replacing obsolete battery models, and studied selection criteria, autonomy requirements and battery bank configurations.", "courses": ["EE442"], "thread": "", "chain": "battery", "tool": false}, {"period": 2, "task": "Change request for battery maintenance manuals", "type": "Maintenance planning", "status": "done", "detail": "Identified missing battery maintenance manuals and raised a change request to bring them into controlled documentation.", "courses": [], "thread": "", "achievement": true, "tool": false}, {"period": 2, "task": "Balance on Hand (BOH) spare-parts dashboard", "type": "Data and dashboards", "status": "hold", "detail": "Spare-parts dashboard for the Planning Team. Paused while waiting for updated stock data and because higher-priority tasks came first.", "courses": [], "thread": "", "tool": false}, {"period": 2, "task": "Sector profile digitalization", "type": "Data and dashboards", "status": "carry", "detail": "Started mapping SANS sectors on a digital map of the Kingdom, with their CNS-ATM systems and power configurations.", "courses": [], "thread": "", "chain": "sector", "tool": false}, {"period": 2, "task": "Smart Building initiative introduced", "type": "Initiative", "status": "carry", "detail": "Introduced to the Smart Building initiative and its objectives. Further site assessments were needed before contributing.", "courses": [], "thread": "BMS (Smart Building)", "tool": false}, {"period": 2, "task": "Radar power and control documentation review", "type": "Engineering study", "status": "done", "detail": "Reviewed documentation of the power, control and protection systems that support radar operations.", "courses": ["EE331", "EE302", "EE351 / EE451"], "thread": "", "tool": false}, {"period": 2, "task": "Rack-mounted UPS review and standards review", "type": "Engineering study", "status": "done", "detail": "Reviewed national and international standards, and rack-mounted single-phase UPS units compared with the three-phase UPS systems of major facilities.", "courses": ["EE442"], "thread": "", "tool": false}, {"period": 2, "task": "INDRA screen power supply repair (validation pending)", "type": "Field activity", "status": "prog", "detail": "Troubleshot a failed display power supply (220 VAC in, 5 and 12 VDC out) by comparing it with a healthy board, isolated the fault to the 12 VDC section, and restored damaged traces with jumper wires. Testing on a real screen remains.", "courses": ["EE442"], "thread": "", "maintenance": "Corrective repair", "where": "INDRA display power supply", "tool": false}, {"period": 2, "task": "Freezing spray diagnostic method study", "type": "Engineering study", "status": "carry", "detail": "Studied how selectively cooling components reveals temperature-dependent faults. Practical use is still pending; the work is extended to Period 4.", "courses": [], "thread": "", "chain": "freezing spray", "tool": false}, {"period": 2, "task": "Professional development courses: ATM Fundamentals, Power BI, PDCA, Self-Branding, Employee and Employer Rights", "type": "Course", "status": "done", "detail": "ATM Fundamentals (Period 1) on how CNS-ATM services support daily air traffic operations; Power BI, Effective Problem Solving Using PDCA, Self-Branding, and Employee and Employer Rights (Period 2), supporting data analysis, structured problem solving and workplace skills.", "courses": [], "thread": "", "plabel": "P1–P2", "tool": false}, {"period": 3, "task": "THALES MSSR UPS semi-annual PMI at KAIA", "type": "Field activity", "status": "done", "detail": "Semi-annual UPS inspection for the Thales MSSR radar, covering inspection, cleaning, measurements, STS verification and battery autonomy testing, with a corrective action that restored battery event recording.", "courses": ["EE442"], "thread": "", "maintenance": "Preventive maintenance", "where": "UPS of the Thales MSSR radar, KAIA", "date": "20 Sep 2026", "tool": false}, {"period": 3, "task": "Transformer maintenance within the UPS PMI", "type": "Maintenance planning", "status": "done", "detail": "A safety audit at an MSSR UPS showed the importance of including transformers in maintenance. Tests were then carried out across different sites that have transformers within the UPS system, such as the MED building shown in its SLD (a step-up transformer before the UPS at 380 V and a step-down transformer after it at 220 V). Based on these, a preventive maintenance framework and Power BI dashboard of transformer ratings, types and locations followed, and the change request was approved: visual inspection and blower cleaning are added to the UPS semi-annual PMI, while full transformer maintenance belongs in planned system downtime.", "courses": ["EE341", "EE351 / EE451"], "thread": "", "achievement": true, "plabel": "P1–P3", "stages": [[1, "Safety audit at an MSSR UPS showed the importance of including transformers in maintenance", "done"], [1, "Tests across sites with transformers within the UPS system, such as the MED building (from its SLD)", "done"], [3, "Preventive maintenance framework and Power BI dashboard of transformer ratings, types and locations", "done"], [3, "Change request approved: visual inspection and blower cleaning added to the UPS semi-annual PMI", "done"]], "tool": false}, {"period": 3, "task": "Digital map of SANS sites and systems", "type": "Data and dashboards", "status": "done", "detail": "Python platform that combines the five sector profiles into one interactive page: a Map view from sector to site to system card, and an Executive view with figures, charts and a full system table.", "courses": [], "thread": "", "achievement": true, "chain": "sector", "tool": false}, {"period": 3, "task": "Relay Training Bench", "type": "Initiative", "status": "done", "detail": "Interactive simulator for seven relay families plus coordination, with stories, adjustable settings and quizzes, built for knowledge sharing.", "courses": ["EE454"], "thread": "", "achievement": true, "tool": false}, {"period": 3, "task": "ILS Radio Noise Monitoring System: project plan", "type": "Engineering study", "status": "prog", "detail": "The investigation became a product development project. The project plan was prepared and the team is identifying materials to build the equipment from scratch.", "courses": ["EE302"], "thread": "ILS radio noise", "achievement": true, "tool": false}, {"period": 3, "task": "BMS lighting control prototype (built and tested)", "type": "Initiative", "status": "prog", "detail": "Two-zone model (room and corridor) with an ESP32-S3 controller, PIR motion sensors, MOSFET dimming and INA219 power measurement. In the simulated test, lighting energy fell by about 70%.", "courses": ["EE442"], "thread": "BMS (Smart Building)", "achievement": true, "tool": false}, {"period": 3, "task": "HVAC and power systems dashboard", "type": "Data and dashboards", "status": "prog", "detail": "HVAC specifications collected from all sectors and combined with generator and UPS data in one interactive dashboard.", "courses": [], "thread": "", "achievement": true, "tool": false}, {"period": 4, "task": "BMS: PCB board and building layout", "type": "Initiative", "status": "prog", "detail": "The PCB board is built: the breadboard circuit has been moved onto a PCB. The real building layout on the platform is still to be completed.", "courses": ["EE442"], "thread": "BMS (Smart Building)", "achievement": true, "tool": false}, {"period": 4, "task": "BMS Stage 2: HVAC simulation", "type": "Initiative", "status": "plan", "detail": "Simulate HVAC operation to compare energy use before and after BMS control.", "courses": [], "thread": "BMS (Smart Building)", "tool": false}, {"period": 4, "task": "ILS high-level design", "type": "Engineering study", "status": "plan", "detail": "Complete the high-level design: the problem, the purpose of the product, and the hardware and software required.", "courses": ["EE302"], "thread": "ILS radio noise", "tool": false}, {"period": 4, "task": "Freezing spray diagnostic method: practical use", "type": "Engineering study", "status": "plan", "detail": "Continue the freezing spray study from Period 2 and apply the method in practice.", "courses": [], "thread": "", "chain": "freezing spray", "tool": false}, {"period": 4, "task": "Research paper: BMS (Smart Building)", "type": "Initiative", "status": "prog", "detail": "Write and publish a paper on the BMS project: the lighting control prototype, the measured energy saving and the move to a PCB board. One of the three papers being written in Period 4.", "courses": ["EE442"], "thread": "BMS (Smart Building)", "achievement": true, "tool": false}, {"period": 4, "task": "Research paper: ILS Radio Noise Monitoring System", "type": "Initiative", "status": "prog", "detail": "Write and publish a paper based on the ILS Radio Noise Monitoring System project, covering the noise problem, the measurement approach and the monitoring product developed at SANS.", "courses": ["EE302"], "thread": "ILS radio noise", "achievement": true, "tool": false}, {"period": 4, "task": "Research paper: jamming and spoofing of aviation radar", "type": "Engineering study", "status": "prog", "detail": "Study and write a paper on jamming and spoofing, how they affect aviation radar operation and the signals radars depend on, and what detection and mitigation measures exist. One of the three papers being written in Period 4.", "courses": ["EE302", "EE331"], "thread": "", "achievement": true, "tool": false}, {"period": 4, "task": "Power supply scenario dashboard for the Jeddah, Riyadh and Dammam ACCs", "type": "Data and dashboards", "status": "plan", "detail": "Simulates every power source and outage scenario for the Jeddah (JED), Riyadh (RYD) and Dammam ACCs. It shows how power keeps feeding each ACC without interruption, including the worst case, and how the three ACCs align with one another.", "courses": ["EE454", "EE351 / EE451"], "thread": "", "achievement": true, "tool": false}, {"period": 4, "task": "HVAC analysis and recommendations", "type": "Engineering study", "status": "plan", "detail": "Analyse the collected data and recommend criteria for future HVAC systems with lower energy use and acceptable refrigerant emissions.", "courses": [], "thread": "", "tool": false}], "THREADS": [{"name": "BMS (Smart Building)", "summary": "A Smart Building idea that became the BMS project, starting with a lighting control prototype.", "steps": {"1": ["Smart Building idea extended to a later period", "carry"], "2": ["Smart Building initiative introduced", "carry"], "3": ["Lighting control prototype built and tested", "prog"], "4": ["PCB board built; building layout, HVAC simulation and research paper", "prog"]}}, {"name": "ILS radio noise", "summary": "An investigation into noise affecting ILS signals that became a SANS product development project.", "steps": {"2": ["Investigation of noise affecting ILS signals", "carry"], "3": ["Became a product: project plan and materials search", "prog"], "4": ["High-level design and research paper", "prog"]}}], "COURSES": [{"code": "EE351 / EE451", "skill": "Reading SLDs and tracing power paths"}, {"code": "EE442", "skill": "UPS, converters and PWM control"}, {"code": "EE341", "skill": "Transformers and electrical machines"}, {"code": "EE454", "skill": "Protection relays and coordination"}, {"code": "EE302", "skill": "Electromagnetic fields in the ILS work"}, {"code": "EE331", "skill": "Control of radar power and drives"}, {"code": "EE441", "skill": "Generators, transformers and motors"}, {"code": "EE491", "skill": "Solar PV project planning"}], "TOTAL_WEEKS": 24, "START_DATE": "2026-06-28", "END_DATE": "2026-12-17", "PRO_COURSES": [["Air Traffic Management (ATM) Fundamentals", 1], ["Power BI", 2], ["Effective Problem Solving Using PDCA", 2], ["Self-Branding", 2], ["Employee and Employer Rights", 2]], "VISITS": [{"site": "Jeddah ACC", "summary": "Power outage review and single line diagram analysis of the ACC backup power systems.", "groups": [{"title": "ACC power outage: Feeder 5 summary", "items": ["Reviewed operational downtime metrics and system availability with the performance team", "Fault categorization: general problem, facility outage, service outage and reduced facility", "Covered Feeders 5 and 6, and Umm Al-Melh 1, 2 and 3"]}, {"title": "Single line diagram analysis (JACC and RACC)", "items": ["Reviewed the as-built single line diagrams of the JACC and RACC backup power systems", "Tracked commercial power feeds, main circuit breakers (Q1, Q2, Q3), transformers and transfer switches", "Mapped the full power flow to identify failover routes and eliminate single points of failure"]}, {"title": "Protection side", "chips": ["Overcurrent relays", "Overvoltage relays", "Phase shift relays", "Surge arrestors (SPD)", "Fuses and breakers"]}, {"title": "Power and control infrastructure", "chips": ["UPS", "Main and backup diesel generators", "STS", "ATS", "MTS", "Tie breakers", "Transformers", "Power stabilizers"]}, {"title": "Conversion systems", "chips": ["AC-DC rectifiers / chargers", "DC-AC inverters", "DC-DC voltage converters", "AC-AC frequency converters"]}], "tasks": ["Recurring-fault root cause analysis", "Power sources, UPS architecture and the MED building SLD"]}, {"site": "RTR sites", "summary": "Power redundancy upgrade for the remote transmitter/receiver sites.", "groups": [{"title": "Focus area: enhancing operational reliability", "items": ["Power redundancy upgrades for critical transmitter/receiver (RTR) sites to prevent signal drops and service interruptions"]}, {"title": "Execution: physical and electrical integration", "items": ["Physical rack mounting and precise cable organizing", "DC string combiner installation and redundant power feed integration"]}, {"title": "Outcome: high uptime and resilience", "items": ["Maximum uptime and high fault tolerance for essential air-to-ground communication equipment across sector sites"]}], "tasks": ["RTR UPS upgrade with static transfer switches"]}, {"site": "Central Electronics Workshop", "summary": "Component-level fault diagnosis and repair of navigation and communication electronics.", "groups": [{"title": "PCB fault diagnosis using the freezing method", "items": ["Objective: detect temperature-sensitive and intermittent thermal faults on circuit boards used in navigation equipment", "Phase 1, screening: cool the full board with freeze spray to confirm thermal dependency on power-up", "Phase 2, isolation: target ICs, transistors and capacitors, then inspect under magnification for cracked traces, bad solder joints or semiconductor breakdown"]}, {"title": "Tools and equipment", "chips": ["Freeze spray", "Digital multimeter", "ESD-safe bench power supply", "Magnifying inspection tools", "Safety eyewear and ESD wrist strap"]}, {"title": "IC power supply board: tracing a fault", "items": ["Component-level tracing on power supply boards used in aviation communication systems", "Traced multi-layer PCB tracks to verify continuity and find open circuits or shorts", "Checked IC pin voltages against reference schematics with calibrated multimeters and oscilloscopes", "Precision desoldering and SMD replacement of failed voltage regulators and power management chips"]}], "tasks": ["Freezing spray diagnostic method study", "INDRA screen power supply repair (validation pending)"]}, {"site": "Central Workshop", "summary": "Support for power and environmental systems.", "groups": [{"title": "What the visit included", "items": ["Saw how the Central Workshop supports the power and environmental systems"]}], "tasks": []}, {"site": "Warehouse", "summary": "Spare parts management.", "groups": [{"title": "What the visit included", "items": ["Saw how spare parts are managed"]}], "tasks": ["Balance on Hand (BOH) spare-parts dashboard"]}]};
+const {STATUS,PERIODS,PCOL,TASKS,THREADS,COURSES,TOTAL_WEEKS,PRO_COURSES,START_DATE,END_DATE}=DATA, VISITS=DATA.VISITS||[];
+/* dates: everything time-related is worked out from today's date (add ?date=YYYY-MM-DD to the address to preview another day) */
+const DAY=864e5, day0=s=>new Date(s+'T00:00:00');
+const D0=day0(START_DATE), D1=new Date(day0(END_DATE).getTime()+DAY);
+const q=new URLSearchParams(location.search).get('date');
+const NOW=(q&&/^\d{4}-\d{2}-\d{2}$/.test(q))?new Date(day0(q).getTime()+12*36e5):new Date();
+const SPAN=(D1-D0)/DAY, EL=Math.min(Math.max((NOW-D0)/DAY,0),SPAN), FRAC=EL/SPAN;
+const FINISHED=NOW>=D1, STARTED=NOW>=D0;
+const WEEK=Math.min(TOTAL_WEEKS,Math.max(1,Math.floor(EL/7)+1));
+const DAYS_LEFT=Math.max(0,Math.ceil((D1-NOW)/DAY));
+const prange=p=>[(day0(p.start)-D0)/DAY,(day0(p.end)-D0)/DAY+1];
+const CUR=FINISHED?0:(PERIODS.find(p=>EL<prange(p)[1])||{id:0}).id;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], fmt=d=>d.getDate()+' '+MON[d.getMonth()];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chip=s=>`<span class="chip ${STATUS[s][1]}">${STATUS[s][0]}</span>`;
+const SC={done:'var(--done)',prog:'var(--prog)',ongoing:'var(--teal)',carry:'var(--carry)',hold:'var(--hold)',plan:'var(--plan)'};
+const per=id=>PERIODS.find(p=>p.id===id);
+TASKS.forEach((t,i)=>t.i=i);
+/* ===== overrides: every edit the user makes, kept in this browser ===== */
+const OKEY='coop-dashboard-overrides';
+let OV={theme:{},meta:{},tasks:{},added:[],deleted:[],areas:{}};
+try{ const r=localStorage.getItem(OKEY); if(r) OV=Object.assign(OV,JSON.parse(r)||{}); }catch(e){}
+['theme','meta','tasks','areas'].forEach(k=>{ if(!OV[k]||typeof OV[k]!=='object') OV[k]={}; });
+['added','deleted'].forEach(k=>{ if(!Array.isArray(OV[k])) OV[k]=[]; });
+function saveOV(){
+  try{ localStorage.setItem(OKEY,JSON.stringify(OV)); return true; }
+  catch(e){ alert('That change could not be saved in this browser: the stored edits are too large. Try a smaller picture, or remove one.'); return false; }
+}
+function applyOverrides(){
+  TASKS.forEach((t,i)=>{ if(!t.oid) t.oid='t'+i; });
+  OV.added.forEach((a,j)=>{ const t=Object.assign({period:4,task:'New item',type:'Initiative',status:'plan',detail:'',courses:[],thread:''},a); t.oid='a'+j; TASKS.push(t); });
+  TASKS.forEach(t=>{ const o=OV.tasks[t.oid]; if(o) Object.assign(t,o); });
+  const del=new Set(OV.deleted);
+  for(let i=TASKS.length-1;i>=0;i--) if(del.has(TASKS[i].oid)) TASKS.splice(i,1);
+  TASKS.forEach((t,i)=>t.i=i);
+}
+applyOverrides();
+
+
+/* ---------- status edits: the recorded status is the default; edits are kept in this browser ---------- */
+const RECORDED=Object.fromEntries(TASKS.map(t=>[t.task,t.status]));
+const RECSTEPS=Object.fromEntries(THREADS.flatMap(th=>Object.keys(th.steps).map(p=>[th.name+'|'+p,th.steps[p][1]])));
+const SKEY='coop-training-status-edits';
+function setTaskStatus(t,s){ t.status=s;
+  const th=t.thread&&THREADS.find(x=>x.name===t.thread);
+  if(th&&th.steps[t.period]) th.steps[t.period]=[th.steps[t.period][0],s]; }
+function saveEdits(){
+  const tasks={}, steps={};
+  TASKS.forEach(t=>{ if(t.status!==RECORDED[t.task]) tasks[t.task]=t.status; });
+  THREADS.forEach(th=>Object.keys(th.steps).forEach(p=>{ const k=th.name+'|'+p; if(th.steps[p][1]!==RECSTEPS[k]) steps[k]=th.steps[p][1]; }));
+  try{ localStorage.setItem(SKEY,JSON.stringify({tasks,steps})); }catch(e){}
+}
+function loadEdits(){
+  let m={}; try{ m=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}; }catch(e){}
+  TASKS.forEach(t=>{ const s=m.tasks&&m.tasks[t.task]; if(s&&STATUS[s]) setTaskStatus(t,s); });
+  Object.keys(m.steps||{}).forEach(k=>{ const [n,p]=k.split('|'), th=THREADS.find(x=>x.name===n);
+    if(th&&th.steps[p]&&STATUS[m.steps[k]]) th.steps[p]=[th.steps[p][0],m.steps[k]]; });
+}
+loadEdits();
+
+/* ---------- page-wide period filter ---------- */
+let SEL=new Set(PERIODS.map(p=>p.id));
+const ALLSEL=()=>SEL.size===PERIODS.length;
+const inSel=t=>(SEL.has(t.period)||t.recurring||(t.stages&&t.stages.some(st=>SEL.has(st[0]))))&&(ALLSEL()||t.status==='done');
+const selName=()=>ALLSEL()?'all periods':[...SEL].sort().map(i=>'P'+i).join(' & ');
+let VIS=[], REAL=[], ACH=[], MAINT=[];
+function setPeriods(ids){ SEL=new Set(ids.length?ids:PERIODS.map(p=>p.id)); renderAll(); }
+function togglePeriod(id){ const s=ALLSEL()?new Set():new Set(SEL); s.has(id)?s.delete(id):s.add(id); setPeriods([...s]); }
+function pickPeriod(id,add){ if(add) togglePeriod(id); else setPeriods(SEL.size===1&&SEL.has(id)?[]:[id]); }
+const pnames=()=>[...SEL].sort().map(i=>per(i).name).join(', ').replace(/, ([^,]*)$/,' and $1');
+
+/* ---------- work areas: every task appears in exactly one ---------- */
+const AREAS=[
+  {id:'ach',  name:'Initiatives and achievements', desc:'Tools, proposals and initiatives delivered during the training.', test:t=>t.achievement, cards:true, wide:true},
+  {id:'maint',name:'Maintenance activities attended', desc:'Preventive, corrective and upgrade activities attended on site and in the workshop.', test:t=>t.maintenance, cards:true, wide:true},
+  {id:'eng',  name:'Engineering studies and assessments', desc:'Studies, reviews and investigations of systems and infrastructure.', test:t=>t.type==='Engineering study'},
+  {id:'plan', name:'Planning, data and initiatives', desc:'Maintenance planning, forecasting, data platforms and initiatives in development.', test:t=>['Planning','Maintenance planning','Data and dashboards','Initiative'].includes(t.type)},
+  {id:'learn',name:'Orientation, visits and courses', desc:'Orientation, field visits and professional development.', test:()=>true},
+];
+TASKS.forEach(t=>{ t.area=AREAS.find(a=>a.test(t)).id; });
+const areaTasks=a=>VIS.filter(t=>t.area===a.id);
+
+/* ---------- training progress meter ---------- */
+(function(){
+  const cx=150,cy=140,R=108,n=SPAN;
+  const pt=(v,r)=>{const a=Math.PI*(1-v/n);return [(cx+r*Math.cos(a)).toFixed(1),(cy-r*Math.sin(a)).toFixed(1)]};
+  const arc=(a,b,r)=>{const p1=pt(a,r),p2=pt(b,r);return `M${p1[0]} ${p1[1]} A${r} ${r} 0 0 1 ${p2[0]} ${p2[1]}`};
+  let s='';
+  PERIODS.forEach(p=>{ const [a0,b0]=prange(p), a=a0+.5, b=b0-.5, e=Math.min(b,EL), lab=pt((a+b)/2,R+20);
+    s+=`<g class="zone" data-period="${p.id}" tabindex="0" role="button"><title>${esc(p.name)} · ${esc(p.d)} (select to filter)</title>
+      <path d="${arc(a,b,R)}" fill="none" stroke="transparent" stroke-width="44" pointer-events="stroke"/>
+      <path d="${arc(a,b,R)}" fill="none" stroke="var(--plan-soft)" stroke-width="18"/>
+      ${e>a?`<path class="el" d="${arc(a,e,R)}" fill="none" stroke="${PCOL[p.id]}" stroke-width="18"/>`:''}
+      <text x="${lab[0]}" y="${lab[1]}" text-anchor="middle" dominant-baseline="middle" style="font:600 11px var(--mono);fill:var(--mute)">P${p.id}</text></g>`; });
+  /* week scale: a tick every week, a numbered tick every 6 weeks */
+  for(let w=0;w<=TOTAL_WEEKS;w++){ const d=Math.min(w*7,n), major=w%6===0, a=pt(d,R-12), b=pt(d,R-(major?24:18));
+    s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="${major?2:1}" opacity="${major?.8:.45}"/>`;
+    if(major){ const t=pt(d,R-36); s+=`<text x="${t[0]}" y="${t[1]}" text-anchor="middle" dominant-baseline="middle" style="font:500 10px var(--mono);fill:var(--mute)">${w}</text>`; } }
+  s+=`<g class="needle" id="needle" style="transform-origin:${cx}px ${cy}px;transform:rotate(0deg)"><line x1="${cx+14}" y1="${cy}" x2="${cx-R+18}" y2="${cy}" stroke="var(--hold)" stroke-width="3" stroke-linecap="round"/></g>
+     <circle cx="${cx}" cy="${cy}" r="9" fill="var(--wire)"/><circle cx="${cx}" cy="${cy}" r="3" fill="var(--panel)"/>`;
+  $('gauge').innerHTML=s;
+  $('wk').textContent=FINISHED?TOTAL_WEEKS:WEEK; $('wtot').textContent='/ '+TOTAL_WEEKS; $('pct').textContent=Math.round(FRAC*100)+'%';
+  $('dleft').textContent=FINISHED?'Training completed on '+fmt(day0(END_DATE))+' '+END_DATE.slice(0,4)
+    :!STARTED?'Training starts on '+fmt(D0)
+    :`${DAYS_LEFT} day${DAYS_LEFT===1?'':'s'} remaining · ends ${fmt(day0(END_DATE))} ${END_DATE.slice(0,4)}`;
+  $('gauge').setAttribute('aria-label',`Training progress ${Math.round(FRAC*100)}%, week ${WEEK} of ${TOTAL_WEEKS}`);
+  if(false) $('foot').textContent=`Week, progress and the today marker are worked out from today's date (${fmt(NOW)} ${NOW.getFullYear()}); training runs ${fmt(D0)} – ${fmt(day0(END_DATE))} ${END_DATE.slice(0,4)}. Task status is as recorded at the end of each progress report; Period 4 items are the plan from report 3.`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('needle').style.transform=`rotate(${FRAC*180}deg)`; }));
+})();
+$('tperiod').textContent=`${fmt(D0)} – ${fmt(day0(END_DATE))} ${END_DATE.slice(0,4)}`;
+function renderProgress(){ document.querySelectorAll('#gauge .zone').forEach(z=>{ z.classList.toggle('off',!SEL.has(+z.dataset.period)); z.classList.toggle('on',!ALLSEL()&&SEL.has(+z.dataset.period)); }); }
+
+/* ---------- filter bar ---------- */
+function renderFilterBar(){
+  document.body.classList.toggle('filtered',!ALLSEL());
+  const one=SEL.size===1?[...SEL][0]:0;
+  $('pinfo').innerHTML=ALLSEL()?''
+    :`<span>Showing completed work in <b>${pnames()}</b></span>`+(one?`<button class="tlink" data-open="period:${one}">About Period ${one}</button>`:'')+`<button class="tlink" data-pall>Reset</button>`;
+  const hb=$('hlband'); if(ALLSEL()){ hb.hidden=true; hb.innerHTML=''; return; }
+  hb.hidden=false;
+  const ps=[...SEL].sort(), ach=VIS.filter(t=>t.achievement).length, mt=VIS.filter(t=>t.maintenance).length;
+  const pr=THREADS.filter(th=>ps.some(p=>th.steps[p]&&th.steps[p][1]==='done')).length;
+  const future=ps.filter(p=>!STARTED||day0(per(p).start)>NOW||p===CUR);
+  hb.innerHTML=VIS.length
+    ?`<div class="hh"><h2>Completed in ${pnames()}</h2><span class="hs"><b>${VIS.length}</b> task${VIS.length===1?'':'s'} completed${ach?` · <b>${ach}</b> initiative${ach===1?'':'s'} and achievement${ach===1?'':'s'}`:''}${mt?` · <b>${mt}</b> maintenance activit${mt===1?'y':'ies'}`:''}${pr?` · <b>${pr}</b> project step${pr===1?'':'s'} completed`:''}</span></div>
+      <div class="hlgrid">${VIS.map(t=>`<button class="hlitem" data-open="task:${t.i}"><span class="ck">✓</span>${esc(t.task)}</button>`).join('')}</div>`
+    :`<div class="hh"><h2 style="color:var(--ink)">${pnames()}</h2><span class="hs">${future.length?`In progress (${ps.map(p=>per(p).d).join(', ')}). Completed work will appear here once it is recorded.`:'No completed work recorded for this period.'}</span></div>`;
+}
+/* ---------- KPI cards ---------- */
+function renderKPIs(){
+  const ps=PERIODS.filter(p=>SEL.has(p.id)).map(p=>p.id);
+  const br=items=>ps.map(p=>`P${p} ${items.filter(t=>t.period===p).length}`).join(' · ');
+  const st=s=>REAL.filter(t=>t.status===s), pc=PRO_COURSES.filter(c=>SEL.has(c[1]));
+  const k=[['Total tasks',REAL,'tasks in reports 1 to 3','kpi:total','var(--navy)'],['Completed',st('done'),'tasks completed','kpi:done','var(--done)'],['In progress',REAL.filter(t=>t.status==='prog'||t.status==='ongoing'),'tasks in progress','kpi:prog','var(--prog)'],['Achievements',ACH,'initiatives and achievements','kpi:ach','var(--teal)'],
+           ['Maintenance',MAINT,'maintenance activities attended','kpi:maint','var(--navy)']];
+  if(!ALLSEL()){ k.splice(2,1); k.splice(0,1); }
+  const fk=ALLSEL()?k:k.filter(x=>x[1].length);
+  $('kpis').innerHTML=fk.map(x=>`<button class="kpi clk${x[3]==='kpi:total'?' total':''}" data-open="${x[3]}" style="--acc:${x[4]}"><span class="lab">${x[0]}</span><b>${x[1].length}</b><span>${x[2]}</span></button>`).join('')
+    +(!ALLSEL()&&!pc.length?'':`<button class="kpi clk" data-open="kpi:courses" style="--acc:var(--plan)"><span class="lab">Courses</span><b>${pc.length}</b><span>professional development courses</span></button>`);
+}
+
+/* ---------- project roadmap ---------- */
+function renderLanes(){
+  const cols=PERIODS.filter(p=>SEL.has(p.id));
+  const g=$('lanes'); g.style.gridTemplateColumns=`210px repeat(${cols.length},minmax(165px,1fr))`; g.style.minWidth=(226+cols.length*181)+'px';
+  let h='<div class="bushead">Project</div>'+cols.map(p=>{ const [a,b]=prange(p), f=Math.min(1,Math.max(0,(EL-a)/(b-a)));
+    return `<button class="colhead clk${p.id===CUR?' cur':''}" data-period="${p.id}" title="Select to show only ${esc(p.name)} (Ctrl+click to add)"><span>${p.name}</span><small>${p.w} · ${p.d}</small><i class="pbar"><i style="width:${(f*100).toFixed(1)}%"></i></i></button>`; }).join('');
+  let rows=0;
+  THREADS.forEach((th,ti)=>{
+    const vs=cols.map(p=>{ const st=th.steps[p.id]; return st&&(ALLSEL()||st[1]==='done')?st:undefined; }), idx=vs.map((x,i)=>x?i:-1).filter(i=>i>=0);
+    if(!idx.length) return; rows++;
+    const first=idx[0], last=idx[idx.length-1], all=Object.keys(th.steps), done=all.filter(p=>th.steps[p][1]==='done').length;
+    h+=`<button class="rowhead clk" data-open="thread:${ti}"><span>${esc(th.name)}</span><small>${done} of ${all.length} steps completed</small></button>`;
+    cols.forEach((p,i)=>{ const c=vs[i], nx=vs[i+1];
+      const w=(i>first&&i<=last?`<i class="wl${c&&c[1]==='plan'?' dash':''}"></i>`:'')+(i>=first&&i<last?`<i class="wr${nx&&nx[1]==='plan'?' dash':''}"></i>`:'');
+      h+=c?`<div class="cell">${w}<button class="step clk s-${c[1]}" data-open="step:${ti}:${p.id}"><span class="ms m-${c[1]}" aria-hidden="true"></span>${esc(c[0])}${chip(c[1])}</button></div>`
+          :`<div class="cell" aria-hidden="true">${w}</div>`; });
+  });
+  $('roadmap').hidden=!rows;
+  h+='<div class="today" id="today" aria-hidden="true"><span></span></div>';
+  g.innerHTML=h; placeToday();
+}
+function placeToday(){ const el=$('today'); if(!el) return;
+  const i=PERIODS.filter(p=>SEL.has(p.id)).findIndex(p=>p.id===CUR);
+  if(!STARTED||FINISHED||i<0){ el.style.display='none'; return; }
+  const p=per(CUR), [a,b]=prange(p), f=Math.min(1,Math.max(0,(EL-a)/(b-a)));
+  const col=document.querySelectorAll('#lanes .colhead')[i];
+  el.style.display=''; el.style.left=(col.offsetLeft+f*col.offsetWidth)+'px'; el.querySelector('span').textContent='Today · '+fmt(NOW); }
+addEventListener('resize',placeToday);
+
+/* ---------- work areas, status chart, courses ---------- */
+const sbar=items=>`<div class="sbar" title="${['done','prog','ongoing','carry','hold','plan'].map(s=>STATUS[s][0]+' '+items.filter(t=>t.status===s).length).join(' · ')}">${['done','prog','ongoing','carry','hold','plan'].map(s=>{const n=items.filter(t=>t.status===s).length;return n?`<i style="flex:${n};background:${SC[s]}"></i>`:''}).join('')}</div>`;
+function areaPanel(a){
+  const items=areaTasks(a), LIMIT=a.cards?99:7, shown=items.slice(0,LIMIT);
+  const head=`<div class="sechead"><h2>${esc(a.name)}${ALLSEL()?'':' · completed'}</h2><button class="fbtn" data-open="area:${a.id}">${items.length} item${items.length===1?'':'s'} · details</button></div><p class="desc">${esc(a.desc)}</p>`;
+  if(!items.length) return '';
+  const body=a.cards
+    ?`<div class="mgrid">${shown.map(t=>`<button class="mcard clk" data-open="task:${t.i}" style="--sc:${SC[t.status]}"><span class="k">${esc(t.maintenance||t.type)}</span><h3>${esc(t.task)}</h3><span class="w">${esc(t.where||t.detail)}</span><span class="f"><span>${per(t.period).name}${t.date?' · '+esc(t.date):''}</span>${chip(t.status)}</span></button>`).join('')}</div>`
+    :`<ul class="alist">${shown.map(t=>`<li><button class="arow" data-open="task:${t.i}"><span class="pt">${t.recurring?'All':esc(t.plabel||'P'+t.period)}</span><span class="tt">${esc(t.task)}<small>${esc(t.type)}${t.recurring?' · tour in Period 1, continued throughout':''}${t.thread?' · part of the '+esc(t.thread)+' project':''}</small></span>${chip(t.status)}</button></li>`).join('')}</ul>${items.length>LIMIT?`<button class="fbtn more" data-open="area:${a.id}">Show all ${items.length}</button>`:''}`;
+  return `<section class="panel area${a.wide?' wide':''}">${head}${sbar(items)}${body}</section>`;
+}
+function statusPanel(){
+  if(!ALLSEL()) return '';
+  const ps=PERIODS.filter(p=>SEL.has(p.id)), ss=['done','prog','ongoing','carry','hold','plan'];
+  const max=Math.max(1,...ps.map(p=>VIS.filter(t=>t.period===p.id).length));
+  return `<section class="panel area"><div class="sechead"><h2>Status by period</h2><span class="hint">Select a period to filter</span></div><p class="desc">Status of every task, as recorded at the end of each period.</p>
+    <div class="srows">${ps.map(p=>{ const it=VIS.filter(t=>t.period===p.id);
+      return `<button class="srow" data-period="${p.id}"><span>${p.name}</span><span class="t" style="width:${it.length/max*100}%">${ss.map(s=>{const n=it.filter(t=>t.status===s).length;return n?`<i style="flex:${n};background:${SC[s]}" title="${STATUS[s][0]} ${n}"></i>`:''}).join('')}</span><span class="n">${it.length}</span></button>`; }).join('')}</div>
+    <div class="skey">${ss.map(s=>`<span><i style="background:${SC[s]}"></i>${STATUS[s][0]}</span>`).join('')}</div></section>`;
+}
+function coursePeriods(code){ return PERIODS.map(p=>{ const ts=TASKS.filter(t=>t.period===p.id&&t.courses.includes(code)); return !ts.length?0:ts.every(t=>t.status==='plan')?2:1; }); }
+function coursePanel(){
+  const ps=PERIODS.filter(p=>SEL.has(p.id));
+  const rows=COURSES.filter(c=>ALLSEL()||VIS.some(t=>t.courses.includes(c.code)));
+  if(!rows.length) return '';
+  return `<section class="panel area wide"><div class="sechead"><h2>University courses applied</h2><span class="hint">Filled = applied · dashed = planned</span></div><p class="desc">Where each university course was put into practice during the training.</p>
+    <div class="tbl"><table class="ctab"><thead><tr><th>Course</th><th>Skill</th>${ps.map(p=>`<th class="pc">P${p.id}</th>`).join('')}<th style="text-align:right">Tasks</th></tr></thead><tbody>${rows.map(c=>{
+      const cp=ALLSEL()?coursePeriods(c.code):PERIODS.map(p=>VIS.some(t=>t.period===p.id&&t.courses.includes(c.code))?1:0), mine=ps.map(p=>cp[p.id-1]), n=VIS.filter(t=>t.courses.includes(c.code)).length;
+      return `<tr class="clk${mine.some(x=>x)?'':' dim'}" data-open="course:${esc(c.code)}" tabindex="0"><td class="code">${esc(c.code)}</td><td class="sk">${esc(c.skill)}</td>${mine.map((x,i)=>`<td class="pc"><span class="sq${x===1?' on':x===2?' plan':''}" title="Period ${ps[i].id}: ${['not applied','applied','planned'][x]}"></span></td>`).join('')}<td class="nt">${n}</td></tr>`; }).join('')}</tbody></table></div></section>`;
+}
+let VTAB=0;
+function visitBody(v){
+  const link=n=>{ const t=TASKS.find(x=>x.task===n); return t?`<button class="fbtn" data-open="task:${t.i}">${esc(t.task)}</button>`:''; };
+  return `<p class="vsum">${esc(v.summary||'')}</p><div class="vgroups">${(v.groups||[]).map(g=>`<div class="vgroup${g.chips?' chips':''}"><h3>${esc(g.title)}</h3>${g.items?`<ul class="rlist">${g.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${g.chips?`<div class="vchips">${g.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}</div>`).join('')}</div>
+    ${(v.tasks||[]).length?`<div class="vrel"><span class="lab">Related tasks</span>${v.tasks.map(link).join('')}</div>`:''}`;
+}
+function visitsPanel(){
+  if(!VISITS.length||!(ALLSEL()||SEL.has(1)||SEL.has(2))) return '';
+  if(VTAB>=VISITS.length) VTAB=0;
+  return `<section class="panel area wide" id="visits"><div class="sechead"><h2>Site visits</h2><span class="hint">Started as a tour in Period 1 and continued throughout the training</span></div>
+    <div class="vtabs" role="tablist">${VISITS.map((v,i)=>`<button role="tab" aria-selected="${i===VTAB}" data-vtab="${i}">${esc(v.site)}</button>`).join('')}</div>
+    <div class="vbody" role="tabpanel">${visitBody(VISITS[VTAB])}</div></section>`;
+}
+function applyStatus(kind,idx,v){
+  if(kind==='task') setTaskStatus(TASKS[+idx],v);
+  else { const [tn,p]=idx.split('|'), th=THREADS.find(x=>x.name===tn); th.steps[+p]=[th.steps[+p][0],v];
+    TASKS.filter(t=>t.thread===tn&&t.period===+p).forEach(t=>setTaskStatus(t,v)); }
+  saveEdits(); renderAll(); if(current) open(current,'keep'); }
+document.addEventListener('change',e=>{ const sel=e.target.closest('[data-setstatus]'); if(!sel||!STATUS[sel.value]) return;
+  applyStatus(sel.dataset.setstatus, sel.dataset.idx, sel.value); });
+document.addEventListener('click',e=>{ const r=e.target.closest('[data-restore]'); if(r){ const kind=r.dataset.restore, idx=r.dataset.idx;
+  if(kind==='task'){ const t=TASKS[+idx]; applyStatus('task',idx,RECORDED[t.task]); }
+  else { applyStatus('step',idx,RECSTEPS[idx]); } return; } });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-vtab]'); if(!b) return; VTAB=+b.dataset.vtab;
+  document.querySelectorAll('[data-vtab]').forEach(x=>x.setAttribute('aria-selected',String(+x.dataset.vtab===VTAB)));
+  document.querySelector('#visits .vbody').innerHTML=visitBody(VISITS[VTAB]); });
+function renderAreas(){
+  const A=id=>areaPanel(AREAS.find(a=>a.id===id));
+  const panels=[A('ach'),A('maint'),visitsPanel(),A('eng'),A('plan'),A('learn'),coursePanel(),planPanel()].filter(Boolean);
+  /* keep the two-column grid tidy: a lone half-width panel before a wide one spans the full row */
+  $('areas').innerHTML=panels.join('');
+  const half=[...$('areas').children].filter(el=>!el.classList.contains('wide'));
+  if(half.length%2) half[half.length-1].classList.add('wide');
+}
+
+function renderAll(){
+  VIS=TASKS.filter(inSel); REAL=VIS.filter(t=>t.status!=='plan');
+  ACH=REAL.filter(t=>t.achievement); MAINT=REAL.filter(t=>t.maintenance);
+  renderProgress(); renderFilterBar(); renderKPIs(); renderLanes(); renderAreas(); markSel();
+  if(current&&/^(kpi|type|area):/.test(current)) open(current,'keep');
+}
+
+/* ---------- detail drawer ---------- */
+let current=null, lastFocus=null, STACK=[];
+const link=t=>`<li><button class="dlink s-${t.status}" data-open="task:${t.i}"><span>${esc(t.task)}</span><small>${per(t.period).name} · ${STATUS[t.status][0]}</small></button></li>`;
+const list=(title,items)=>items.length?`<div class="dsec"><h3>${title}</h3><ul class="dlist">${items.map(link).join('')}</ul></div>`:'';
+const stats=items=>{ const c=s=>items.filter(t=>t.status===s).length; return `<div class="dstats">${['done','prog','ongoing','carry','hold','plan'].filter(s=>c(s)).map(s=>`<div><b>${c(s)}</b><span>${STATUS[s][0]}</span></div>`).join('')}</div>`; };
+/* a task's own path: its chain of related tasks, the periods of recurring work, or a single point */
+function taskPath(t){
+  const node=(p,st,txt,cur,key)=>`<div class="pp s-${st}${cur?' cur':''}"><small>${per(p).name} · ${STATUS[st][0]}</small>${key?`<button class="plink" data-open="${key}">${esc(txt)}</button>`:esc(txt)}</div>`;
+  let nodes, hint;
+  if(t.stages&&t.stages.length){ nodes=t.stages.map(st=>node(st[0],st[2],st[1],false)).join('');
+    hint='The steps this task went through, from '+per(t.stages[0][0]).name+' to '+per(t.stages[t.stages.length-1][0]).name+'.'; }
+  else if(t.chain){ const ch=TASKS.filter(x=>x.chain===t.chain).sort((a,b)=>a.period-b.period||a.i-b.i);
+    nodes=ch.map(x=>node(x.period,x.status,x.task,x===t,x===t?'':'task:'+x.i)).join('');
+    hint='How this work developed across the periods; the bold step is this task. Select another step to open it.'; }
+  else if(t.recurring){ const last=Math.max(t.period,CUR||PERIODS.length);
+    nodes=PERIODS.filter(p=>p.id>=t.period&&p.id<=last).map(p=>p.id===t.period?node(p.id,t.status,t.recur_start||'Started',true):node(p.id,p.id===CUR?'prog':'done',p.id===CUR?(t.recur_now||'Continuing'):(t.recur_next||'Continued'),false)).join('');
+    hint='This work started in '+per(t.period).name+' and continued in every period after.'; }
+  else { nodes=node(t.period,t.status,t.task,true); hint='A single task, carried out in '+per(t.period).name+'.'; }
+  return `<div class="dsec"><h3>Task path</h3><p class="hint">${hint}</p><div class="dpath">${nodes}</div></div>`;
+}
+function threadPath(ti,hl,intro){ const th=THREADS[ti];
+  return `<div class="dsec"><h3>Project path</h3>${intro?`<p class="hint">${intro}</p>`:''}<div class="dpath">${[1,2,3,4].filter(p=>th.steps[p]).map(p=>`<div class="pp s-${th.steps[p][1]}${p===hl?' cur':''}"><small>${per(p).name} · ${STATUS[th.steps[p][1]][0]}</small>${esc(th.steps[p][0])}</div>`).join('')}</div></div>`; }
+function courseBtns(codes){ return codes.length?`<div class="dsec"><h3>University courses applied</h3><div class="ccards">${codes.map(c=>{const co=COURSES.find(x=>x.code===c);return `<button class="ccard" data-open="course:${esc(c)}"><b>${esc(c)}</b><span>${esc(co?co.skill:'')}</span></button>`}).join('')}</div></div>`:''; }
+const SOPTS=s=>Object.keys(STATUS).map(k=>`<option value="${k}"${k===s?' selected':''}>${STATUS[k][0]}</option>`).join('');
+function statusBox(kind,idx,cur,recorded,note){ return `<div class="dsec"><h3>Status</h3><div class="dmeta"><select class="stsel" data-setstatus="${kind}" data-idx="${idx}" aria-label="Change status">${SOPTS(cur)}</select>${recorded!==undefined&&cur!==recorded?`<button class="fbtn" data-restore="${kind}" data-idx="${idx}">Restore recorded status</button>`:''}</div><p class="hint">${note}</p></div>`; }
+
+function view(key){
+  const [kind,a,b]=key.split(':');
+  if(kind==='task'){ const t=TASKS[+a], p=per(t.period), ti=THREADS.findIndex(x=>x.name===t.thread);
+    const same=TASKS.filter(x=>x!==t&&x.thread&&x.thread===t.thread);
+    return ['Task · '+(t.plabel?esc(t.plabel):p.name), t.task,
+      `${statusBox('task',t.i,t.status,RECORDED[t.task],'Changing the status updates the whole dashboard and is kept in this browser.')}<div class="dmeta"><span class="tag">${esc(t.type)}</span>${t.maintenance?`<span class="tag">${esc(t.maintenance)}</span>`:''}<span class="tag">${t.date?esc(t.date):t.plabel?'Periods '+esc(t.plabel.replace(/P/g,''))+' · '+per(+t.plabel[1]).d.split(' – ')[0]+' – '+p.d.split(' – ')[1]:p.w+' · '+p.d}</span></div>${t.where?`<p class="hint">${esc(t.where)}</p>`:''}
+       <p class="dtext">${esc(t.detail)}</p>${t.recurring&&VISITS.length?`<div class="dsec"><h3>Sites visited</h3><ul class="rlist">${VISITS.map(v=>`<li><b>${esc(v.site)}</b>: ${esc(v.summary||'')}</li>`).join('')}</ul></div>`:''}${courseBtns(t.courses)}${ti>=0?threadPath(ti,t.period,`This task is part of the <button class="fbtn" data-open="thread:${ti}">${esc(t.thread)}</button> project. Below is how that whole project developed; the bold step is the one in this task's period.`):taskPath(t)}${list('Related tasks in this project',same)}`]; }
+  if(kind==='step'){ const th=THREADS[+a], p=+b, s=th.steps[p];
+    const rel=TASKS.filter(t=>t.thread===th.name&&t.period===p);
+    return ['Project step · '+per(p).name, th.name,
+      `${statusBox('step',esc(th.name)+'|'+p,s[1],RECSTEPS[th.name+'|'+p],'Changing the status also updates the tasks behind this step.')}<div class="dmeta"><span class="tag">${per(p).w} · ${per(p).d}</span></div><p class="dtext">${esc(s[0])}</p>${list('Tasks behind this step',rel)}${threadPath(+a,p)}`]; }
+  if(kind==='thread'){ const th=THREADS[+a], rel=TASKS.filter(t=>t.thread===th.name);
+    return ['Project', th.name, `<p class="dtext">${esc(th.summary)}</p>${stats(rel)}${threadPath(+a,0)}${list('All tasks in this project',rel)}`]; }
+  if(kind==='period'){ const p=per(+a), rel=TASKS.filter(t=>t.period===p.id);
+    return [p.w+' · '+p.d, p.name+': '+p.theme, `<p class="dtext">${esc(p.summary)}</p>${SEL.size===1&&SEL.has(p.id)?'':`<div class="dmeta"><button class="fbtn" data-setp="${p.id}">Filter the dashboard to ${p.name}</button></div>`}${stats(rel)}${list(p.id===4?'Planned tasks':'Tasks in this period',rel)}`]; }
+  if(kind==='type'){ const rel=VIS.filter(t=>t.type===a);
+    return ['Work type', a, `${ALLSEL()?'':`<p class="hint">Filtered to ${selName()}.</p>`}${stats(rel)}${list('Tasks',rel)}`]; }
+  if(kind==='course'){ const c=COURSES.find(x=>x.code===a), rel=TASKS.filter(t=>t.courses.includes(a));
+    return ['University course', c.code, `<p class="dtext">${esc(c.skill)}.</p><div class="dmeta">${coursePeriods(a).map((x,i)=>`<span class="tag" style="${x===1?'background:var(--teal-soft)':''}">Period ${i+1}: ${['not applied','applied','planned'][x]}</span>`).join('')}</div>
+      ${list('Where it was applied',rel)}`]; }
+  if(kind==='area'){ const ar=AREAS.find(x=>x.id===a), rel=areaTasks(ar);
+    return ['Work area', ar.name, `<p class="dtext">${esc(ar.desc)}</p>${ALLSEL()?'':`<p class="hint">Completed work in ${pnames()}.</p>`}${stats(rel)}${PERIODS.filter(p=>SEL.has(p.id)).map(p=>list(p.name,rel.filter(t=>t.period===p.id))).join('')}`]; }
+  if(kind==='kpi'){ const scope=ALLSEL()?'':`<p class="hint">Filtered to ${selName()}.</p>`;
+    if(a==='total') return ['Summary','All tasks carried out',`<p class="dtext">Every task recorded in progress reports 1 to 3, grouped by period. Planned Period 4 work is not counted.</p>${stats(REAL)}${PERIODS.map(p=>list(p.name,REAL.filter(t=>t.period===p.id))).join('')}`];
+    if(a==='ach'){ const g=s=>ACH.filter(t=>t.status===s);
+      return ['Summary','Initiatives and achievements',`<p class="dtext">Tools, proposals and initiatives delivered during the training. Each row is one item, with the period it belongs to; select a row for its full details.</p>${scope}${stats(ACH)}${list('Completed',g('done'))}${list('In progress',g('prog'))}`]; }
+    if(a==='maint') return ['Summary','Maintenance activities attended',`<p class="dtext">Preventive, corrective and upgrade activities attended on site or in the workshop.</p>${scope}${stats(MAINT)}<ul class="dlist">${MAINT.map(t=>`<li><button class="dlink s-${t.status}" data-open="task:${t.i}"><span>${esc(t.task)}<br><small style="font-weight:500">${esc(t.maintenance)}${t.where?' · '+esc(t.where):''}</small></span><small>${per(t.period).name}${t.date?'<br>'+esc(t.date):''}</small></button></li>`).join('')}</ul>`];
+    if(a==='courses') return ['Summary','Professional development courses',`<p class="dtext">Courses completed through SANS alongside the engineering work.</p><ul class="dlist">${scope}${PRO_COURSES.filter(c=>SEL.has(c[1])).map(c=>`<li class="dlink s-done" style="cursor:default"><span>${esc(c[0])}</span><small>Period ${c[1]}</small></li>`).join('')}</ul>`];
+    const rel=REAL.filter(t=>t.status===a||(a==='prog'&&t.status==='ongoing'));
+    return ['Summary', rel.length+' tasks '+STATUS[a][0].toLowerCase(), `${scope}${list('Tasks',rel)}`]; }
+  return null;
+}
+/* mode: 'new' starts a fresh trail, 'push' remembers the current item for Back, 'keep' leaves the trail as it is */
+function open(key,mode='new'){ const v=view(key); if(!v) return;
+  if(mode==='push'&&current&&current!==key) STACK.push(current); else if(mode==='new') STACK=[];
+  current=key; if(!document.body.classList.contains('open')) lastFocus=document.activeElement;
+  const prev=STACK[STACK.length-1], pv=prev&&view(prev);
+  $('d-back').hidden=!pv; if(pv) $('d-back').textContent='← Back to '+pv[1];
+  $('d-kind').textContent=v[0]; $('d-title').textContent=v[1]; $('d-body').innerHTML=v[2]; $('d-body').scrollTop=0;
+  document.body.classList.add('open'); $('drawer').setAttribute('aria-hidden','false'); $('d-close').focus(); markSel(); }
+function goBack(){ const k=STACK.pop(); if(k) open(k,'keep'); }
+function close(){ current=null; STACK=[]; document.body.classList.remove('open'); $('drawer').setAttribute('aria-hidden','true'); markSel(); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+function markSel(){ document.querySelectorAll('[data-open]').forEach(el=>{ if(!el.closest('#drawer')) el.classList.toggle('sel',el.dataset.open===current); }); }
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('#d-back')){ goBack(); return; }
+  if(e.target.closest('[data-pall]')){ setPeriods([]); return; }
+  const pc=e.target.closest('[data-pchip]'); if(pc){ togglePeriod(+pc.dataset.pchip); return; }
+  const sp=e.target.closest('[data-setp]'); if(sp){ setPeriods([+sp.dataset.setp]); close(); return; }
+  const pz=e.target.closest('[data-period]'); if(pz){ pickPeriod(+pz.dataset.period,e.ctrlKey||e.metaKey||e.shiftKey); return; }
+  const o=e.target.closest('[data-open]'); if(o){ open(o.dataset.open,o.closest('#drawer')?'push':'new'); return; }
+  if(e.target.id==='scrim'||e.target.closest('#d-close')) close();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&current){ close(); return; }
+  if(current&&STACK.length&&((e.altKey&&e.key==='ArrowLeft')||(e.key==='Backspace'&&!/INPUT|TEXTAREA/.test(e.target.tagName)))){ e.preventDefault(); goBack(); return; }
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-period][tabindex]')){ e.preventDefault(); pickPeriod(+e.target.dataset.period,e.shiftKey); return; }
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open][tabindex]')){ e.preventDefault(); open(e.target.dataset.open); }
+});
+/* ===== JS block A: plan panel ===== */
+function planPanel(){
+  if(!(ALLSEL()||SEL.has(4))) return '';
+  const pl=TASKS.filter(t=>t.status==='plan');
+  if(!pl.length) return '';
+  return `<section class="panel area wide"><div class="sechead"><h2>Plan for the final period</h2><span class="hint">Period 4 &middot; ${esc(per(4).d)}</span></div><p class="desc">Work planned for the remainder of the training, as set out at the end of report 3.</p>
+    <div class="acards">${pl.map(t=>`<button class="acard" data-open="task:${t.i}"><span class="eyebrow">${esc(t.type)}</span><b>${esc(t.task)}</b><span class="ad">${esc(t.detail)}</span><span class="am">${esc(per(t.period).name)}${chip(t.status)}</span></button>`).join('')}</div></section>`;
+}
+
+/* ===== JS block B: slide view ===== */
+let PRES=false, PI=0, PSLIDES=[], PNAMES=[], PGROUPS=[], PSTEP=0, OVW=false;
+function collectSlides(){
+  PSLIDES=[]; PNAMES=[];
+  const hero=document.querySelector('header.hero'); if(hero){ PSLIDES.push(hero); PNAMES.push('Cooperative training overview'); }
+  const k=$('kpis'); if(k){ PSLIDES.push(k); PNAMES.push('Training in figures'); }
+  const rm=$('roadmap'); if(rm&&!rm.hidden){ PSLIDES.push(rm); PNAMES.push('Project roadmap'); }
+  [...$('areas').children].forEach(el=>{ const h=el.querySelector('h2');
+    PSLIDES.push(el); PNAMES.push(h?h.textContent.replace(' · completed',''):'Section'); });
+}
+function slideGroups(el){
+  let items=[...el.querySelectorAll('.acard,.kpi,.vgroup,.arow,.mcard')];
+  if(items.length<2) items=[...el.querySelectorAll('.ctab tbody tr')];
+  if(items.length<3) return [];
+  const steps=Math.min(4,items.length), size=Math.ceil(items.length/steps), g=[];
+  for(let i=0;i<items.length;i+=size) g.push(items.slice(i,i+size));
+  return g;
+}
+function applyReveal(upTo){
+  PGROUPS.forEach((grp,i)=>grp.forEach(el=>{ el.classList.add('rv'); el.classList.toggle('shown',i<=upTo); }));
+  const pb=$('prvl'); if(pb) pb.textContent=PGROUPS.length?`Build ${Math.min(upTo+1,PGROUPS.length)} / ${PGROUPS.length}`:'';
+}
+function clearReveal(){ document.querySelectorAll('.rv').forEach(el=>el.classList.remove('rv','shown')); }
+function showSlide(i,full){
+  if(!PSLIDES.length) return;
+  PI=(i+PSLIDES.length)%PSLIDES.length;
+  clearReveal();
+  PSLIDES.forEach((el,j)=>el.classList.toggle('pon',j===PI));
+  const ar=$('areas'); ar.classList.toggle('pon',PSLIDES[PI].parentElement===ar);
+  PGROUPS=slideGroups(PSLIDES[PI]); PSTEP=full?Math.max(0,PGROUPS.length-1):0;
+  applyReveal(PSTEP);
+  const bar=$('pbar2');
+  if(bar){ bar.querySelector('.pt').textContent=PNAMES[PI]; bar.querySelector('.pe').textContent='Slide '+(PI+1); }
+  const c=$('pcount'); if(c) c.textContent=(PI+1)+' / '+PSLIDES.length;
+  const pf=$('pfill'); if(pf) pf.style.width=((PI+1)/PSLIDES.length*100)+'%';
+  document.querySelectorAll('#pdots button').forEach((b,j)=>b.setAttribute('aria-current',String(j===PI)));
+  document.querySelectorAll('#povw button').forEach((b,j)=>b.classList.toggle('cur',j===PI));
+  PSLIDES[PI].scrollTop=0;
+  if(PSLIDES[PI]===$('kpis')) countUp();
+}
+function nextStep(){ if(PSTEP<PGROUPS.length-1){ PSTEP++; applyReveal(PSTEP); } else showSlide(PI+1); }
+function prevStep(){ if(PSTEP>0){ PSTEP--; applyReveal(PSTEP); } else showSlide(PI-1,true); }
+function countUp(){
+  $('kpis').querySelectorAll('.kpi b').forEach(b=>{
+    const to=parseInt(b.textContent,10); if(isNaN(to)||to<2) return;
+    let n=0; const step=Math.max(1,Math.ceil(to/18));
+    const t=setInterval(()=>{ n+=step; if(n>=to){ n=to; clearInterval(t); } b.textContent=n; },26);
+  });
+}
+function buildDots(){
+  const d=$('pdots'); if(d) d.innerHTML=PSLIDES.map((_,j)=>`<button data-slide="${j}" title="${esc(PNAMES[j])}" aria-label="${esc(PNAMES[j])}"></button>`).join('');
+  const o=$('povw'); if(o) o.innerHTML=PSLIDES.map((_,j)=>`<button data-slide="${j}"><span class="n">${j+1}</span><span class="t">${esc(PNAMES[j])}</span></button>`).join('');
+}
+function presChips(){
+  const c=$('pchipsp'); if(!c) return;
+  c.innerHTML=`<button data-pall aria-pressed="${ALLSEL()}">All</button>`+PERIODS.map(p=>
+    `<button data-pchip="${p.id}" aria-pressed="${!ALLSEL()&&SEL.has(p.id)}" title="${esc(p.name)}"><i style="background:${PCOL[p.id]}"></i>P${p.id}</button>`).join('');
+}
+function presChrome(){
+  if($('pbar2')) return;
+  const bar=document.createElement('div'); bar.className='pbar2'; bar.id='pbar2';
+  bar.innerHTML=`<span class="pe"></span><span class="pt"></span>
+    <span class="pchipsp" id="pchipsp"></span>
+    <span class="prvl" id="prvl"></span>
+    <button class="tbtn" id="btn-ovw" title="All slides (O)">All slides</button>
+    <button class="tbtn" id="btn-full" title="Full screen (F)">Full screen</button>
+    <button class="tbtn" id="btn-report2"><i></i>Report</button>
+    <button class="tbtn" id="btn-help" title="Shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+    <button class="tbtn" id="btn-exit">Exit (Esc)</button>
+    <div class="ptrack"><i id="pfill"></i></div>`;
+  const nav=document.createElement('div'); nav.className='pnav'; nav.id='pnav';
+  nav.innerHTML=`<button class="tbtn" id="pprev">&larr; Back</button><div class="pdots" id="pdots"></div><span class="pcount" id="pcount"></span><button class="tbtn primary" id="pnext">Next &rarr;</button>`;
+  const ov=document.createElement('div'); ov.className='povw'; ov.id='povwrap';
+  ov.innerHTML=`<div class="ovh">All slides<button class="tbtn" id="ovw-close">Close</button></div><div class="ovg" id="povw"></div>`;
+  const hp=document.createElement('div'); hp.className='phelp'; hp.id='phelp';
+  hp.innerHTML=`<div class="hpc"><h3>Keyboard shortcuts</h3><dl>
+    <dt>&rarr; / Space</dt><dd>Next build, then the next slide</dd>
+    <dt>&larr;</dt><dd>Previous build or slide</dd>
+    <dt>Shift + &rarr; &larr;</dt><dd>Skip straight to the next or previous slide</dd>
+    <dt>1 &ndash; 4</dt><dd>Show one period only</dd>
+    <dt>0</dt><dd>Show all periods</dd>
+    <dt>O</dt><dd>All slides</dd>
+    <dt>F</dt><dd>Full screen</dd>
+    <dt>R</dt><dd>Final report</dd>
+    <dt>Home / End</dt><dd>First or last slide</dd>
+    <dt>Esc</dt><dd>Close, then exit the presentation</dd></dl>
+    <p class="hint">Any card on a slide can be selected for its full details.</p>
+    <button class="tbtn primary" id="help-close">Got it</button></div>`;
+  document.body.append(bar,nav,ov,hp);
+}
+function enterPres(){
+  PRES=true; document.body.classList.add('pres'); close(); presChrome();
+  collectSlides(); buildDots(); presChips(); showSlide(0);
+}
+function exitPres(){
+  PRES=false; document.body.classList.remove('pres','ovw'); OVW=false; clearReveal();
+  PSLIDES.forEach(el=>el.classList.remove('pon')); $('areas').classList.remove('pon');
+  ['pbar2','pnav','povwrap','phelp'].forEach(id=>{ const e=$(id); if(e) e.remove(); });
+  if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+}
+function toggleOvw(on){ OVW=on===undefined?!OVW:on; document.body.classList.toggle('ovw',OVW); }
+function toggleFull(){
+  if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }
+  else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(()=>{}); }
+}
+
+/* ===== JS block C: final report in academic format ===== */
+function reportHTML(){
+  const E=esc, today=fmt(NOW)+' '+NOW.getFullYear();
+  const stat=t=>STATUS[t.status][0];
+  const tbl=(cols,rows)=>`<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const S=[];
+  S.push(['Introduction',
+    `<p>This report presents the cooperative training carried out by Atheer Mohammed Babeer, a student of Electrical Power and Machines Engineering at King Abdulaziz University, at Saudi Air Navigation Services (SANS) within the Maintenance Engineering Directorate, Maintenance Excellence department. The training ran from ${E(fmt(D0))} to ${E(fmt(day0(END_DATE)))} ${E(END_DATE.slice(0,4))}, a total of ${TOTAL_WEEKS} weeks divided into four six-week periods.</p>
+     <p>SANS provides air navigation services for the Kingdom of Saudi Arabia. The power systems maintained by the department are supporting systems for critical air traffic equipment, so their continuity of supply determines the availability of the service itself. This report covers the work accomplished in each period, the initiatives and achievements produced, the maintenance activities attended, the site visits carried out, the development of the two projects, the university courses applied, and the plan for the final period.</p>`]);
+  S.push(['Training overview',
+    `<p>The training was organised into four periods, each covered by a progress report. The table below sets out the periods and their focus.</p>
+     ${tbl(['Period','Weeks','Dates','Focus'],PERIODS.map(p=>[E(p.name),E(p.w),E(p.d),E(p.summary||'')]))}
+     <p>Across the training ${TASKS.filter(t=>t.status!=='plan').length} items of work were carried out, of which ${TASKS.filter(t=>t.status==='done').length} are complete. ${TASKS.filter(t=>t.achievement&&t.status!=='plan').length} items are recorded as initiatives and achievements, and ${TASKS.filter(t=>t.maintenance).length} maintenance activities were attended.</p>`]);
+  PERIODS.forEach(p=>{
+    const ts=TASKS.filter(t=>t.period===p.id); if(!ts.length) return;
+    S.push([p.name+': '+(p.id===4?'planned work':'work accomplished'),
+      `<p>${E(p.summary||'')}</p>
+       ${tbl(['Item','Category','Status'],ts.map(t=>[E(t.task),E(t.type),E(stat(t))]))}
+       ${ts.map(t=>`<h3>${E(t.task)}</h3><p>${E(t.detail)}</p>${t.courses.length?`<p class="cx"><em>University courses applied: ${t.courses.map(E).join('; ')}.</em></p>`:''}${(t.log&&t.log.length)?`<p class="cx"><strong>Progress</strong></p><ul class="pg">${sortLog(t.log).map(e=>`<li>${E(dlabel(e.d))} &mdash; ${E(e.t)}</li>`).join('')}</ul>`:''}`).join('')}`]);
+  });
+  const ach=TASKS.filter(t=>t.achievement);
+  if(ach.length) S.push(['Initiatives and achievements',
+    `<p>The following items were produced during the training as initiatives, tools or approved proposals.</p>
+     ${tbl(['Item','Period','Status'],ach.map(t=>[E(t.task),E(per(t.period).name),E(stat(t))]))}`]);
+  const mt=TASKS.filter(t=>t.maintenance);
+  if(mt.length) S.push(['Maintenance activities attended',
+    `<p>Preventive, corrective and upgrade activities attended on site and in the workshop.</p>
+     ${tbl(['Activity','Type of maintenance','Equipment or site','Period'],mt.map(t=>[E(t.task),E(t.maintenance),E(t.where||''),E(per(t.period).name)]))}`]);
+  if(VISITS.length) S.push(['Site visits',
+    VISITS.map(v=>`<h3>${E(v.site)}</h3><p>${E(v.summary||'')}</p>${(v.groups||[]).map(g=>`<p><strong>${E(g.title)}</strong></p><ul>${(g.items||g.chips||[]).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`).join('')}`).join('')]);
+  S.push(['Project development',
+    THREADS.map(th=>`<h3>${E(th.name)}</h3><p>${E(th.summary)}</p>${tbl(['Period','Step','Status'],Object.keys(th.steps).map(k=>[E(per(+k).name),E(th.steps[k][0]),E(STATUS[th.steps[k][1]][0])]))}`).join('')]);
+  S.push(['Course to technical skill mapping',
+    `<p>The university courses applied during the training and the technical skill each one supported.</p>
+     ${tbl(['Course','Technical skill applied','Items of work'],COURSES.map(c=>[E(c.code),E(c.skill),String(TASKS.filter(t=>t.courses.includes(c.code)).length)]))}`]);
+  if(PRO_COURSES.length) S.push(['Professional development courses',
+    `<p>Courses completed through SANS alongside the engineering work.</p>
+     ${tbl(['Course','Period'],PRO_COURSES.map(c=>[E(c[0]),E(per(c[1]).name)]))}`]);
+  const pl=TASKS.filter(t=>t.status==='plan');
+  if(pl.length) S.push(['Plan for the final period',
+    `<p>The work planned for the remainder of the training.</p>
+     ${tbl(['Item','Category'],pl.map(t=>[E(t.task),E(t.type)]))}
+     ${pl.map(t=>`<h3>${E(t.task)}</h3><p>${E(t.detail)}</p>`).join('')}`]);
+  S.push(['Conclusion',
+    `<p>The training gave practical exposure to the power and control systems that support air navigation services, from reading single line diagrams and tracing power paths to attending preventive and corrective maintenance on generators, UPS systems and electronic boards. Alongside the field work, the training produced engineering studies, maintenance planning proposals and data platforms that are in use within the department.</p>
+     <p>The university courses in power systems, electrical machines, power electronics, protection and electromagnetics were applied directly to this work. The difference between the classroom treatment of these subjects and their application to a live operational system, where continuity of supply is the measure of success, was the main learning outcome of the training.</p>`]);
+  const toc=S.map((x,i)=>`<li><span>${i+1}.</span> ${E(x[0])}</li>`).join('');
+  const body=S.map((x,i)=>`<section><h2>${i+1}. ${E(x[0])}</h2>${x[1]}</section>`).join('');
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cooperative Training Report - Atheer Mohammed Babeer</title><style>
+@page{size:A4;margin:25mm 22mm}
+*{box-sizing:border-box}
+body{font:12pt/1.6 Georgia,"Times New Roman",serif;color:#111;padding:28px;max-width:860px;margin:0 auto;background:#fff}
+.cover{text-align:center;padding:60px 0 40px;border-bottom:2px solid #111;margin-bottom:26px}
+.cover .k{font:600 10pt system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#555}
+.cover h1{font-size:25pt;line-height:1.25;margin:16px 0 6px}
+.cover .sub{font-size:13pt;color:#333;margin:0 0 26px}
+.cover dl{display:grid;grid-template-columns:auto auto;gap:6px 18px;justify-content:center;text-align:left;font-size:11.5pt}
+.cover dt{font-weight:700}
+.cover dd{margin:0}
+h2{font-size:15pt;margin:30px 0 10px;padding-bottom:5px;border-bottom:1px solid #999;page-break-after:avoid}
+h3{font-size:12.5pt;margin:18px 0 5px;page-break-after:avoid}
+p{margin:0 0 11px;text-align:justify}
+ul{margin:0 0 11px 20px;padding:0}
+li{margin:0 0 4px}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:10.5pt;page-break-inside:avoid}
+th{background:#eef3fb;border:1px solid #9aa8bd;padding:6px 8px;text-align:left;font-family:system-ui,sans-serif;font-size:9.5pt;letter-spacing:.04em;text-transform:uppercase}
+td{border:1px solid #c3ccd9;padding:6px 8px;vertical-align:top}
+.toc{page-break-after:always}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:0 0 7px}
+.toc span{display:inline-block;width:26px;font-weight:700}
+.cx{font-size:10.5pt;color:#444}
+ul.pg{font-size:10.5pt;color:#333}
+@media print{body{padding:0}}
+</style></head><body>
+<div class="cover">
+  <div class="k">Cooperative Training Report</div>
+  <h1>Co-operative Training at Saudi Air Navigation Services</h1>
+  <p class="sub">Maintenance Engineering Directorate &middot; Maintenance Excellence Department</p>
+  <dl>
+    <dt>Student</dt><dd>Atheer Mohammed Babeer</dd>
+    <dt>Programme</dt><dd>Electrical Power and Machines Engineering</dd>
+    <dt>University</dt><dd>King Abdulaziz University</dd>
+    <dt>Host organisation</dt><dd>Saudi Air Navigation Services (SANS)</dd>
+    <dt>Training period</dt><dd>${E(fmt(D0))} &ndash; ${E(fmt(day0(END_DATE)))} ${E(END_DATE.slice(0,4))} (${TOTAL_WEEKS} weeks)</dd>
+    <dt>Report date</dt><dd>${E(today)}</dd>
+  </dl>
+</div>
+<div class="toc"><h2>Table of contents</h2><ul>${toc}</ul></div>
+${body}
+</body></html>`;
+}
+function makeReport(){
+  let ov=$('reportov');
+  if(!ov){ ov=document.createElement('div'); ov.id='reportov'; ov.className='reportov';
+    ov.innerHTML=`<div class="rtop"><span class="pe">Final report</span><span class="pt">Academic format &middot; follows the dashboard, including any status you changed</span><button class="tbtn primary" id="r-print">Print / Save as PDF</button><button class="tbtn" id="r-close">Close</button></div><iframe id="rframe" title="Final report"></iframe>`;
+    document.body.append(ov); }
+  $('rframe').srcdoc=reportHTML();
+  ov.classList.add('on'); document.body.classList.add('rep');
+}
+
+/* ===== JS block D: handlers ===== */
+document.addEventListener('click',e=>{
+  if(e.target.closest('#btn-present')){ enterPres(); return; }
+  if(e.target.closest('#btn-exit')){ exitPres(); return; }
+  if(e.target.closest('#btn-report')||e.target.closest('#btn-report2')){ makeReport(); return; }
+  if(e.target.closest('#r-close')){ $('reportov').classList.remove('on'); document.body.classList.remove('rep'); return; }
+  if(e.target.closest('#r-print')){ const f=$('rframe'); f.contentWindow.focus(); f.contentWindow.print(); return; }
+  if(e.target.closest('#btn-ovw')){ toggleOvw(); return; }
+  if(e.target.closest('#ovw-close')){ toggleOvw(false); return; }
+  if(e.target.closest('#btn-full')){ toggleFull(); return; }
+  if(e.target.closest('#btn-help')){ $('phelp').classList.add('on'); return; }
+  if(e.target.closest('#help-close')){ $('phelp').classList.remove('on'); return; }
+  if(e.target.closest('#pprev')){ prevStep(); return; }
+  if(e.target.closest('#pnext')){ nextStep(); return; }
+  const ob=e.target.closest('#povw button'); if(ob){ toggleOvw(false); showSlide(+ob.dataset.slide); return; }
+  const d=e.target.closest('#pdots button'); if(d){ showSlide(+d.dataset.slide); return; }
+});
+document.addEventListener('keydown',e=>{
+  if(!PRES||current||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const hp=$('phelp');
+  if(e.key==='Escape'){ if(hp&&hp.classList.contains('on')) hp.classList.remove('on'); else if(OVW) toggleOvw(false); else exitPres(); return; }
+  if(e.key==='?'){ e.preventDefault(); hp.classList.toggle('on'); return; }
+  if(e.key==='o'||e.key==='O'){ e.preventDefault(); toggleOvw(); return; }
+  if(e.key==='f'||e.key==='F'){ e.preventDefault(); toggleFull(); return; }
+  if(e.key==='r'||e.key==='R'){ e.preventDefault(); makeReport(); return; }
+  if(e.key>='0'&&e.key<='4'){ e.preventDefault(); setPeriods(e.key==='0'?[]:[+e.key]); return; }
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); if(e.shiftKey) showSlide(PI+1); else nextStep(); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); if(e.shiftKey) showSlide(PI-1,true); else prevStep(); }
+  else if(e.key==='Home'){ e.preventDefault(); showSlide(0); }
+  else if(e.key==='End'){ e.preventDefault(); showSlide(PSLIDES.length-1,true); }
+});
+const baseRenderAll=renderAll;
+renderAll=function(){ baseRenderAll();
+  if(PRES){ const name=PNAMES[PI]; collectSlides(); buildDots(); presChips();
+    let i=PNAMES.indexOf(name); if(i<0) i=Math.min(PI,PSLIDES.length-1); showSlide(i); } };
+
+/* ===== JS block E: theme, header text, media, links, editing ===== */
+const FONTS=['Outfit','Plus Jakarta Sans','Inter','Poppins','Manrope','Space Grotesk','Nunito','Lato','Source Serif 4','Merriweather','Libre Baskerville','Georgia'];
+const VARS=[['bg','Page background'],['panel','Card background'],['ink','Text'],['mute','Secondary text'],['line','Borders'],['navy','Accent'],['teal','Highlight'],
+            ['done','Completed'],['prog','In progress'],['carry','Carried over'],['hold','On hold'],['plan','Planned']];
+const DEFV={};
+function readDefaults(){ const cs=getComputedStyle(document.documentElement);
+  VARS.forEach(([k])=>DEFV[k]=cs.getPropertyValue('--'+k).trim());
+  DEFV.p1=PCOL[1]; DEFV.p2=PCOL[2]; DEFV.p3=PCOL[3]; DEFV.p4=PCOL[4];
+  DEFV.display='Outfit'; DEFV.body='Plus Jakarta Sans'; DEFV.zoom=100; DEFV.radius=10; }
+function loadFont(name){
+  if(name==='Georgia') return;
+  const id='gf-'+name.replace(/\W/g,'');
+  if($(id)) return;
+  const l=document.createElement('link'); l.id=id; l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family='+name.replace(/ /g,'+')+':wght@400;500;600;700&display=swap';
+  document.head.appendChild(l);
+}
+function applyTheme(){
+  const th=OV.theme||{}, r=document.documentElement;
+  VARS.forEach(([k])=>{ if(th[k]) r.style.setProperty('--'+k,th[k]); else r.style.removeProperty('--'+k); });
+  ['navy','teal','done','prog','carry','hold','plan'].forEach(k=>{ if(th[k]) r.style.setProperty('--'+k+'-soft',soften(th[k])); else r.style.removeProperty('--'+k+'-soft'); });
+  [1,2,3,4].forEach(i=>{ if(th['p'+i]) PCOL[i]=th['p'+i]; });
+  if(th.display){ loadFont(th.display); r.style.setProperty('--display','"'+th.display+'",system-ui,sans-serif'); } else r.style.removeProperty('--display');
+  if(th.body){ loadFont(th.body); r.style.setProperty('--body','"'+th.body+'",system-ui,sans-serif'); } else r.style.removeProperty('--body');
+  document.body.style.zoom=th.zoom&&th.zoom!==100?(th.zoom/100):'';
+  if(th.radius!==undefined) r.style.setProperty('--rad',th.radius+'px'); else r.style.removeProperty('--rad');
+}
+function soften(hex){ const c=hex.replace('#',''); if(c.length!==6) return hex;
+  const n=[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)).map(v=>Math.round(v+(255-v)*0.86));
+  return '#'+n.map(v=>v.toString(16).padStart(2,'0')).join(''); }
+
+/* header text */
+function defaultMeta(){
+  const h=document.querySelector('header.hero');
+  return { eyebrow:h.querySelector('.eyebrow').textContent, title:h.querySelector('h1').textContent,
+    who:h.querySelector('.who b').textContent, role:(h.querySelector('.who').textContent.split('·')[1]||'').trim(),
+    facts:[...h.querySelectorAll('.facts>div')].map(d=>[d.querySelector('small').textContent,d.querySelector('b').id==='tperiod'?'@period':d.querySelector('b').textContent]) };
+}
+let META0=null;
+function applyMeta(){
+  const h=document.querySelector('header.hero'), m=Object.assign({},META0,OV.meta||{});
+  h.querySelector('.eyebrow').textContent=m.eyebrow;
+  h.querySelector('h1').textContent=m.title;
+  h.querySelector('.who').innerHTML='<b>'+esc(m.who)+'</b>'+(m.role?' · '+esc(m.role):'');
+  const tp=$('tperiod')?$('tperiod').textContent:'';
+  h.querySelector('.facts').innerHTML=(m.facts||[]).map(f=>`<div><small>${esc(f[0])}</small><b${f[1]==='@period'?' id="tperiod"':''}>${esc(f[1]==='@period'?tp:f[1])}</b></div>`).join('');
+  const logo=h.querySelector('.hlogo');
+  if(m.logo){ if(logo) logo.src=m.logo; else { const img=new Image(); img.className='hlogo'; img.src=m.logo; img.alt='';
+      img.style.cssText='max-height:52px;width:auto;margin-bottom:10px;display:block'; h.querySelector('.meta').prepend(img); } }
+  else if(logo) logo.remove();
+}
+
+/* media and links shown with a task */
+function mediaBlock(t){
+  let h='';
+  if(t.images&&t.images.length) h+=`<div class="dsec"><h3>Pictures</h3><div class="dmedia">${t.images.map(im=>`<figure><img src="${esc(im.src)}" alt="${esc(im.cap||t.task)}">${im.cap?`<figcaption>${esc(im.cap)}</figcaption>`:''}</figure>`).join('')}</div></div>`;
+  if(t.links&&t.links.length) h+=`<div class="dsec"><h3>Open</h3><div class="dlinks">${t.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||l.url)}</a>`).join('')}</div></div>`;
+  return h;
+}
+function today0(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dlabel(iso){ try{ return fmt(day0(iso))+' '+iso.slice(0,4); }catch(e){ return iso; } }
+function sortLog(l){ return (l||[]).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0); }
+function logBlock(t){
+  const L=sortLog(t.log).reverse();
+  return `<div class="dsec"><h3>Progress</h3>
+    ${L.length?`<ol class="plog">${L.map((e,j)=>`<li><span class="pd">${esc(dlabel(e.d))}</span><span class="pt">${esc(e.t)}</span><button class="px" data-dellog="${esc(e.d)}|${esc(e.t)}" title="Remove this note" aria-label="Remove this note">×</button></li>`).join('')}</ol>`
+      :`<p class="hint">No progress notes yet. Add the first one below.</p>`}
+    <div class="padd"><input type="date" id="pl-date" value="${today0()}" aria-label="Date"><input class="fin" id="pl-text" placeholder="What moved forward" aria-label="Progress note"><button class="tbtn primary" id="pl-add">Add</button></div></div>`;
+}
+
+/* editor form inside the task drawer */
+function editForm(t){
+  const types=[...new Set(TASKS.map(x=>x.type))].sort();
+  return `<div class="efields" id="ef">
+    <div class="fgrp"><label>Title</label><input class="fin" id="ef-task" value="${esc(t.task)}"></div>
+    <div class="fgrp"><label>Description</label><textarea id="ef-detail">${esc(t.detail||'')}</textarea></div>
+    <div class="swgrid">
+      <div class="fgrp"><label>Period</label><select id="ef-period">${PERIODS.map(p=>`<option value="${p.id}"${p.id===t.period?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+      <div class="fgrp"><label>Status</label><select id="ef-status">${Object.keys(STATUS).map(k=>`<option value="${k}"${k===t.status?' selected':''}>${STATUS[k][0]}</option>`).join('')}</select></div>
+    </div>
+    <div class="swgrid">
+      <div class="fgrp"><label>Category</label><input class="fin" id="ef-type" list="ef-types" value="${esc(t.type)}"><datalist id="ef-types">${types.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
+      <div class="fgrp"><label>Courses, comma separated</label><input class="fin" id="ef-courses" value="${esc((t.courses||[]).join(', '))}"></div>
+    </div>
+    <div class="fgrp"><label>Counts as an initiative or achievement</label><div class="frow"><span>Show it in that section</span><input type="checkbox" id="ef-ach"${t.achievement?' checked':''}></div></div>
+    <div class="fgrp"><label>Links, one per line as Label | https://…</label><textarea id="ef-links">${esc((t.links||[]).map(l=>(l.label||'')+' | '+l.url).join('\n'))}</textarea></div>
+    <div class="fgrp"><label>Pictures</label>
+      <div class="ethumbs" id="ef-thumbs">${(t.images||[]).map((im,j)=>`<span class="et"><img src="${esc(im.src)}" alt=""><button data-delimg="${j}" title="Remove">×</button></span>`).join('')}</div>
+      <div class="dpacts"><label class="tbtn" style="cursor:pointer">Add picture<input type="file" id="ef-file" accept="image/*" hidden multiple></label>
+      <button class="tbtn" id="ef-url">Add by link</button></div></div>
+    <div class="fgrp"><label>Progress notes, one per line as 2026-11-13 | what happened</label><textarea id="ef-log">${esc(sortLog(t.log).map(e=>e.d+' | '+e.t).join('\n'))}</textarea></div>
+    <div class="dpacts"><button class="tbtn primary" id="ef-save">Save item</button><button class="tbtn" id="ef-reset">Undo my edits</button><button class="tbtn" id="ef-del">Delete item</button></div>
+  </div>`;
+}
+function readForm(t){
+  const v=id=>{ const e=$(id); return e?e.value:''; };
+  const links=v('ef-links').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{
+    const i=s.lastIndexOf('|'); const label=i>0?s.slice(0,i).trim():'', url=(i>0?s.slice(i+1):s).trim();
+    return /^https?:\/\//i.test(url)?{label:label||url,url}:null; }).filter(Boolean);
+  return { task:v('ef-task').trim()||t.task, detail:v('ef-detail').trim(), period:+v('ef-period'),
+    status:v('ef-status'), type:v('ef-type').trim()||t.type,
+    courses:v('ef-courses').split(',').map(s=>s.trim()).filter(Boolean),
+    achievement:$('ef-ach').checked||undefined, links, images:t.images||[],
+    log:v('ef-log').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{ const i=x.indexOf('|');
+      const d=(i<0?today0():x.slice(0,i).trim())||today0(); return {d:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:today0(), t:(i<0?x:x.slice(i+1)).trim()}; }).filter(x=>x.t) };
+}
+function shrink(file,cb){
+  const fr=new FileReader();
+  fr.onload=()=>{ const img=new Image(); img.onload=()=>{
+    const max=1200, sc=Math.min(1,max/Math.max(img.width,img.height));
+    const c=document.createElement('canvas'); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    cb(c.toDataURL('image/jpeg',0.82)); }; img.src=fr.result; };
+  fr.readAsDataURL(file);
+}
+let EDIT=false;
+function curTask(){ return current&&current.startsWith('task:')?TASKS[+current.split(':')[1]]:null; }
+function setTaskOV(t,patch){ OV.tasks[t.oid]=Object.assign({},OV.tasks[t.oid],patch); saveOV(); Object.assign(t,patch); }
+
+/* ===== design panel ===== */
+let DTAB='colour';
+function designPanel(){
+  if($('design')) return;
+  const d=document.createElement('aside'); d.id='design'; d.className='dpanel'; d.setAttribute('aria-label','Design and content');
+  d.innerHTML=`<div class="dph"><h2>Customise</h2><button class="tbtn" id="dp-close">Close</button></div>
+    <div class="dptabs" id="dptabs">${[['colour','Colours'],['type','Type and size'],['header','Header'],['sections','Sections'],['items','Items'],['data','Save']].map(x=>`<button data-dtab="${x[0]}" aria-selected="${x[0]===DTAB}">${x[1]}</button>`).join('')}</div>
+    <div class="dpbody" id="dpbody"></div>`;
+  document.body.appendChild(d);
+}
+function dpRender(){
+  const th=OV.theme||{}, b=$('dpbody'); if(!b) return;
+  document.querySelectorAll('#dptabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.dtab===DTAB)));
+  if(DTAB==='colour'){
+    b.innerHTML=`<p class="dpnote">Every colour on the page. The soft background tints are worked out from each colour.</p>
+      <div class="fgrp"><label>Page</label>${VARS.slice(0,7).map(([k,n])=>colRow(k,n,th)).join('')}</div>
+      <div class="fgrp"><label>Status colours</label>${VARS.slice(7).map(([k,n])=>colRow(k,n,th)).join('')}</div>
+      <div class="fgrp"><label>Period colours</label>${[1,2,3,4].map(i=>colRow('p'+i,'Period '+i,th)).join('')}</div>
+      <div class="dpacts"><button class="tbtn" data-preset="bright">Bright</button><button class="tbtn" data-preset="calm">Calm</button><button class="tbtn" data-preset="warm">Warm</button><button class="tbtn" data-preset="mono">Classic</button><button class="tbtn" id="dp-rescol">Reset colours</button></div>`;
+  } else if(DTAB==='type'){
+    b.innerHTML=`<div class="fgrp"><label>Heading font</label><select id="dp-display">${FONTS.map(f=>`<option${(th.display||DEFV.display)===f?' selected':''}>${f}</option>`).join('')}</select></div>
+      <div class="fgrp"><label>Body font</label><select id="dp-body">${FONTS.map(f=>`<option${(th.body||DEFV.body)===f?' selected':''}>${f}</option>`).join('')}</select></div>
+      <div class="fgrp"><label>Overall size</label><div class="frow"><input type="range" id="dp-zoom" min="80" max="130" step="5" value="${th.zoom||100}"><span id="dp-zoomv">${th.zoom||100}%</span></div></div>
+      <div class="fgrp"><label>Corner rounding</label><div class="frow"><input type="range" id="dp-rad" min="0" max="22" step="1" value="${th.radius!==undefined?th.radius:10}"><span id="dp-radv">${th.radius!==undefined?th.radius:10}px</span></div></div>
+      <p class="dpnote">Fonts load from Google Fonts, so they need a connection the first time you pick one.</p>
+      <div class="dpacts"><button class="tbtn" id="dp-restype">Reset type and size</button></div>`;
+  } else if(DTAB==='header'){
+    const m=Object.assign({},META0,OV.meta||{});
+    b.innerHTML=`<div class="fgrp"><label>Line above the title</label><input class="fin" id="m-eyebrow" value="${esc(m.eyebrow)}"></div>
+      <div class="fgrp"><label>Title</label><input class="fin" id="m-title" value="${esc(m.title)}"></div>
+      <div class="swgrid"><div class="fgrp"><label>Name</label><input class="fin" id="m-who" value="${esc(m.who)}"></div>
+      <div class="fgrp"><label>Role</label><input class="fin" id="m-role" value="${esc(m.role||'')}"></div></div>
+      <div class="fgrp"><label>Facts, one per line as Label | Value</label><textarea id="m-facts" style="min-height:150px">${esc((m.facts||[]).map(f=>f[0]+' | '+f[1]).join('\n'))}</textarea>
+      <p class="dpnote">Leave the value @period to keep the training dates worked out from the calendar.</p></div>
+      <div class="fgrp"><label>Logo</label><div class="dpacts"><label class="tbtn" style="cursor:pointer">Choose a picture<input type="file" id="m-logo" accept="image/*" hidden></label><button class="tbtn" id="m-logodel">Remove</button></div></div>
+      <div class="dpacts"><button class="tbtn primary" id="m-save">Save header</button><button class="tbtn" id="m-reset">Reset header</button></div>`;
+  } else if(DTAB==='sections'){
+    b.innerHTML=`<p class="dpnote">The name and the line under it for each section of the dashboard.</p>`+
+      AREAS.map(a=>`<div class="fgrp"><label>${esc(a.id)}</label><input class="fin" data-aname="${a.id}" value="${esc(a.name)}"><textarea data-adesc="${a.id}" style="min-height:60px">${esc(a.desc)}</textarea></div>`).join('')+
+      `<div class="dpacts"><button class="tbtn primary" id="sec-save">Save sections</button><button class="tbtn" id="sec-reset">Reset sections</button></div>`;
+  } else if(DTAB==='items'){
+    b.innerHTML=`<p class="dpnote">Select an item to edit its text, status, pictures and links. Editing opens in the details panel.</p>
+      <div class="dpacts"><button class="tbtn primary" id="it-add">Add a new item</button></div>
+      <div class="elist">${TASKS.map(t=>`<button data-open="task:${t.i}"><span>${esc(t.task)}</span><small>${esc(per(t.period).name.replace('Period ','P'))}${t.images&&t.images.length?' · img':''}${t.links&&t.links.length?' · link':''}</small></button>`).join('')}</div>`;
+  } else {
+    const n=Object.keys(OV.tasks).length+OV.added.length+OV.deleted.length;
+    b.innerHTML=`<p class="dpnote">Your edits are kept in this browser only. Export them to a file to keep them or move them to another computer, then import the file there.</p>
+      <div class="fgrp"><label>Edits recorded</label><span>${n} item${n===1?'':'s'} changed, plus colours, type and header</span></div>
+      <div class="dpacts"><button class="tbtn primary" id="ex-save">Export my edits</button><label class="tbtn" style="cursor:pointer">Import edits<input type="file" id="ex-load" accept="application/json" hidden></label></div>
+      <div class="fgrp"><label>Copy of my edits</label><textarea id="ex-text" readonly style="min-height:150px">${esc(JSON.stringify(OV))}</textarea>
+      <p class="dpnote">If the export file does not save, copy this text and keep it somewhere safe.</p></div>
+      <div class="dpacts"><button class="tbtn" id="ex-clear">Undo every edit</button></div>`;
+  }
+}
+function colRow(k,n,th){ const cur=th[k]||DEFV[k]||'#ffffff';
+  return `<div class="frow"><span>${esc(n)}</span><input type="color" data-var="${k}" value="${esc(toHex(cur))}"></div>`; }
+function toHex(v){ v=(v||'').trim(); if(/^#[0-9a-f]{6}$/i.test(v)) return v;
+  if(/^#[0-9a-f]{3}$/i.test(v)) return '#'+v.slice(1).split('').map(c=>c+c).join('');
+  const m=v.match(/rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/i);
+  return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join(''):'#ffffff'; }
+const PRESETS={
+  bright:{bg:'#f3f7ff',panel:'#ffffff',ink:'#14233d',mute:'#5b6b88',line:'#dce5f4',navy:'#2f5bd0',teal:'#0bada7',done:'#12a150',prog:'#d97706',carry:'#7c3aed',hold:'#e11d48',plan:'#64748b',p1:'#38bdf8',p2:'#2dd4bf',p3:'#6366f1',p4:'#fbbf24'},
+  calm:{bg:'#f4f6f4',panel:'#ffffff',ink:'#1d2a28',mute:'#5f706d',line:'#dde4e1',navy:'#2d6a5a',teal:'#3f8f82',done:'#2f8f5b',prog:'#b07d28',carry:'#5b6bb8',hold:'#b2503f',plan:'#76837f',p1:'#8fc5b4',p2:'#4f9e8b',p3:'#2d6a5a',p4:'#cbb98a'},
+  warm:{bg:'#fff7f0',panel:'#ffffff',ink:'#30231b',mute:'#7a6354',line:'#efe0d2',navy:'#c2552a',teal:'#0f8f86',done:'#2f8f5b',prog:'#d9870b',carry:'#8a5cc2',hold:'#d23b3b',plan:'#8c7b6d',p1:'#f7b267',p2:'#f4845f',p3:'#c2552a',p4:'#8fd4c8'},
+  mono:{bg:'#eef2f5',panel:'#ffffff',ink:'#13202b',mute:'#566573',line:'#d3dbe2',navy:'#1F3556',teal:'#1fa9a3',done:'#1d8a52',prog:'#b06d00',carry:'#5b55b8',hold:'#a33b3b',plan:'#6b7a87',p1:'#7fa7cf',p2:'#1fa9a3',p3:'#1F3556',p4:'#b9c4cd'}
+};
+
+/* ===== JS block F: LaTeX report ===== */
+function L(s){ return String(s==null?'':s)
+  .replace(/\\/g,'\\textbackslash{}').replace(/([&%$#_{}])/g,'\\$1')
+  .replace(/~/g,'\\textasciitilde{}').replace(/\^/g,'\\textasciicircum{}')
+  .replace(/–/g,'--').replace(/—/g,'---').replace(/·/g,'\\textperiodcentered{}')
+  .replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/°/g,'\\textdegree{}'); }
+function texReport(){
+  const stat=t=>STATUS[t.status][0];
+  const lt=(spec,head,rows)=>[`\\begin{longtable}{${spec}}`,`\\toprule`,head.map(L).join(' & ')+' \\\\','\\midrule','\\endfirsthead',
+    '\\toprule',head.map(L).join(' & ')+' \\\\','\\midrule','\\endhead',
+    ...rows.map(r=>r.map(L).join(' & ')+' \\\\'),'\\bottomrule','\\end{longtable}',''].join('\n');
+  const out=[];
+  out.push(`% Cooperative training report - generated from the Co-op Training Journey dashboard
+% Paste this file into Overleaf and compile with pdfLaTeX.
+\\documentclass[12pt,a4paper]{article}
+\\usepackage[utf8]{inputenc}
+\\usepackage[T1]{fontenc}
+\\usepackage[margin=2.5cm]{geometry}
+\\usepackage{graphicx}
+\\usepackage{booktabs}
+\\usepackage{longtable}
+\\usepackage{array}
+\\usepackage{enumitem}
+\\usepackage[hidelinks]{hyperref}
+\\usepackage{parskip}
+\\setlength{\\emergencystretch}{3em}
+\\title{Co-operative Training at Saudi Air Navigation Services\\\\[0.3em]\\large Maintenance Engineering Directorate --- Maintenance Excellence Department}
+\\author{${L(((OV.meta&&OV.meta.who)||'Atheer Mohammed Babeer'))}\\\\ Electrical Power and Machines Engineering\\\\ King Abdulaziz University}
+\\date{${L(fmt(NOW)+' '+NOW.getFullYear())}}
+
+\\begin{document}
+\\maketitle
+\\thispagestyle{empty}
+
+\\begin{center}
+\\begin{tabular}{@{}ll@{}}
+\\toprule
+Host organisation & Saudi Air Navigation Services (SANS) \\\\
+Department & Maintenance Excellence \\\\
+Training period & ${L(fmt(D0))} -- ${L(fmt(day0(END_DATE))+' '+END_DATE.slice(0,4))} \\\\
+Duration & ${TOTAL_WEEKS} weeks, four six-week periods \\\\
+\\bottomrule
+\\end{tabular}
+\\end{center}
+
+\\newpage
+\\tableofcontents
+\\newpage
+`);
+  out.push(`\\section{Introduction}
+This report presents the cooperative training carried out at Saudi Air Navigation Services (SANS) within the Maintenance Engineering Directorate, Maintenance Excellence department. The training ran from ${L(fmt(D0))} to ${L(fmt(day0(END_DATE))+' '+END_DATE.slice(0,4))}, a total of ${TOTAL_WEEKS} weeks divided into four six-week periods.
+
+SANS provides air navigation services for the Kingdom of Saudi Arabia. The power systems maintained by the department are supporting systems for critical air traffic equipment, so their continuity of supply determines the availability of the service itself. This report covers the work accomplished in each period, the initiatives and achievements produced, the maintenance activities attended, the site visits carried out, the development of the projects, the university courses applied, and the plan for the final period.
+`);
+  out.push('\\section{Training overview}\n');
+  out.push(lt('p{2.2cm}p{2cm}p{3.2cm}p{6.4cm}',['Period','Weeks','Dates','Focus'],PERIODS.map(p=>[p.name,p.w,p.d,p.summary||''])));
+  out.push(`Across the training ${TASKS.filter(t=>t.status!=='plan').length} items of work were carried out, of which ${TASKS.filter(t=>t.status==='done').length} are complete. ${TASKS.filter(t=>t.achievement&&t.status!=='plan').length} items are recorded as initiatives and achievements, and ${TASKS.filter(t=>t.maintenance).length} maintenance activities were attended.\n`);
+  PERIODS.forEach(p=>{
+    const ts=TASKS.filter(t=>t.period===p.id); if(!ts.length) return;
+    out.push(`\\section{${L(p.name)}: ${p.id===4?'planned work':'work accomplished'}}\n${L(p.summary||'')}\n`);
+    out.push(lt('p{8.4cm}p{3.6cm}p{2.6cm}',['Item','Category','Status'],ts.map(t=>[t.task,t.type,stat(t)])));
+    ts.forEach(t=>{
+      out.push(`\\subsection{${L(t.task)}}\n${L(t.detail||'')}\n`);
+      if(t.courses&&t.courses.length) out.push(`\\textit{University courses applied: ${t.courses.map(L).join('; ')}.}\n`);
+      if(t.log&&t.log.length) out.push('\\paragraph{Progress}\n\\begin{itemize}[leftmargin=*]\n'+sortLog(t.log).map(e=>'\\item \\textbf{'+L(dlabel(e.d))+'} --- '+L(e.t)).join('\n')+'\n\\end{itemize}\n');
+      if(t.links&&t.links.length) out.push(t.links.map(l=>`\\noindent\\href{${l.url}}{${L(l.label||l.url)}}\\\\`).join('\n')+'\n');
+      (t.images||[]).forEach((im,j)=>{
+        const nm=t.task.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+(j+1);
+        out.push(`% Upload the picture to Overleaf as ${nm}.jpg, then remove the %% below.\n%%\\begin{figure}[h]\\centering\\includegraphics[width=0.85\\textwidth]{${nm}.jpg}\\caption{${L(im.cap||t.task)}}\\end{figure}\n`);
+      });
+    });
+  });
+  const ach=TASKS.filter(t=>t.achievement);
+  if(ach.length){ out.push('\\section{Initiatives and achievements}\n');
+    out.push(lt('p{8.4cm}p{3.2cm}p{2.8cm}',['Item','Period','Status'],ach.map(t=>[t.task,per(t.period).name,stat(t)]))); }
+  const mt=TASKS.filter(t=>t.maintenance);
+  if(mt.length){ out.push('\\section{Maintenance activities attended}\n');
+    out.push(lt('p{5.4cm}p{3.4cm}p{3.4cm}p{2.4cm}',['Activity','Type','Equipment or site','Period'],mt.map(t=>[t.task,t.maintenance,t.where||'',per(t.period).name]))); }
+  if(VISITS.length){ out.push('\\section{Site visits}\n');
+    VISITS.forEach(v=>{ out.push(`\\subsection{${L(v.site)}}\n${L(v.summary||'')}\n`);
+      (v.groups||[]).forEach(g=>{ const items=g.items||g.chips||[];
+        if(!items.length) return;
+        out.push(`\\paragraph{${L(g.title)}}\n\\begin{itemize}[leftmargin=*]\n`+items.map(x=>'\\item '+L(x)).join('\n')+'\n\\end{itemize}\n'); }); }); }
+  out.push('\\section{Project development}\n');
+  THREADS.forEach(th=>{ out.push(`\\subsection{${L(th.name)}}\n${L(th.summary)}\n`);
+    out.push(lt('p{3cm}p{9.4cm}p{2.6cm}',['Period','Step','Status'],Object.keys(th.steps).map(k=>[per(+k).name,th.steps[k][0],STATUS[th.steps[k][1]][0]]))); });
+  out.push('\\section{Course to technical skill mapping}\n');
+  out.push(lt('p{3cm}p{9.4cm}p{2.2cm}',['Course','Technical skill applied','Items'],COURSES.map(c=>[c.code,c.skill,String(TASKS.filter(t=>t.courses.includes(c.code)).length)])));
+  if(PRO_COURSES.length){ out.push('\\section{Professional development courses}\n');
+    out.push(lt('p{10.4cm}p{3.6cm}',['Course','Period'],PRO_COURSES.map(c=>[c[0],per(c[1]).name]))); }
+  const pl=TASKS.filter(t=>t.status==='plan');
+  if(pl.length){ out.push('\\section{Plan for the final period}\n');
+    out.push(lt('p{10.4cm}p{3.6cm}',['Item','Category'],pl.map(t=>[t.task,t.type]))); }
+  out.push(`\\section{Conclusion}
+The training gave practical exposure to the power and control systems that support air navigation services, from reading single line diagrams and tracing power paths to attending preventive and corrective maintenance on generators, UPS systems and electronic boards. Alongside the field work, the training produced engineering studies, maintenance planning proposals and data platforms that are in use within the department.
+
+The university courses in power systems, electrical machines, power electronics, protection and electromagnetics were applied directly to this work. The difference between the classroom treatment of these subjects and their application to a live operational system, where continuity of supply is the measure of success, was the main learning outcome of the training.
+
+\\end{document}
+`);
+  return out.join('\n');
+}
+function showTex(){
+  let w=$('texwrap');
+  if(!w){ w=document.createElement('div'); w.id='texwrap'; w.className='texwrap';
+    w.innerHTML=`<div class="rtop"><span class="pe">LaTeX</span><span class="pt">Select all and paste into a new Overleaf project as main.tex</span><button class="tbtn primary" id="tex-copy">Copy everything</button><button class="tbtn" id="tex-close">Close</button></div><textarea id="texta" spellcheck="false" readonly></textarea>`;
+    document.body.appendChild(w); }
+  $('texta').value=texReport(); w.classList.add('on'); document.body.classList.add('rep');
+  $('texta').focus();
+}
+
+/* ===== JS block G: wiring ===== */
+const baseView=view;
+view=function(key){
+  const v=baseView(key); if(!v) return v;
+  const [kind,a]=String(key).split(':');
+  if(kind==='task'){ const t=TASKS[+a]; if(t){
+    let body=v[2], lb=logBlock(t), k=body.indexOf('class="dtext"');
+    if(k>=0){ const j=body.indexOf('</p>',k)+4; body=body.slice(0,j)+lb+body.slice(j); } else body+=lb;
+    v[2]=mediaBlock(t)+body+(EDIT?editForm(t):`<div class="dpacts" style="margin-top:14px"><button class="tbtn" id="ef-open">Edit this item</button></div>`); } }
+  return v;
+};
+function reopen(){ if(current) open(current,'keep'); }
+function refresh(){ renderAll(); reopen(); }
+document.addEventListener('click',e=>{
+  const T=e.target;
+  if(T.closest('#btn-design')){ document.body.classList.toggle('design'); dpRender(); return; }
+  if(T.closest('#dp-close')){ document.body.classList.remove('design'); return; }
+  if(T.closest('#btn-tex')){ showTex(); return; }
+  if(T.closest('#tex-close')){ $('texwrap').classList.remove('on'); document.body.classList.remove('rep'); return; }
+  if(T.closest('#tex-copy')){ const ta=$('texta'); ta.select();
+    (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{ $('tex-copy').textContent='Copied'; setTimeout(()=>$('tex-copy').textContent='Copy everything',1600); })
+      .catch(()=>{ try{ document.execCommand('copy'); $('tex-copy').textContent='Copied'; setTimeout(()=>$('tex-copy').textContent='Copy everything',1600);}catch(x){ $('tex-copy').textContent='Press Ctrl+C'; } }); return; }
+  const tb=T.closest('[data-dtab]'); if(tb){ DTAB=tb.dataset.dtab; dpRender(); return; }
+  const pre=T.closest('[data-preset]'); if(pre){ OV.theme=Object.assign({},OV.theme,PRESETS[pre.dataset.preset]); saveOV(); applyTheme(); dpRender(); renderAll(); return; }
+  if(T.closest('#dp-rescol')){ VARS.forEach(([k])=>delete OV.theme[k]); [1,2,3,4].forEach(i=>delete OV.theme['p'+i]); saveOV(); location.reload(); return; }
+  if(T.closest('#dp-restype')){ ['display','body','zoom','radius'].forEach(k=>delete OV.theme[k]); saveOV(); applyTheme(); dpRender(); return; }
+  if(T.closest('#m-save')){ const f=$('m-facts').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{ const i=s.indexOf('|'); return i<0?[s,'']:[s.slice(0,i).trim(),s.slice(i+1).trim()]; });
+    OV.meta=Object.assign({},OV.meta,{eyebrow:$('m-eyebrow').value,title:$('m-title').value,who:$('m-who').value,role:$('m-role').value,facts:f});
+    saveOV(); applyMeta(); return; }
+  if(T.closest('#m-reset')){ const lg=OV.meta&&OV.meta.logo; OV.meta=lg?{logo:lg}:{}; saveOV(); applyMeta(); dpRender(); return; }
+  if(T.closest('#m-logodel')){ if(OV.meta) delete OV.meta.logo; saveOV(); applyMeta(); return; }
+  if(T.closest('#sec-save')){ document.querySelectorAll('[data-aname]').forEach(i=>{ const id=i.dataset.aname;
+      OV.areas[id]=Object.assign({},OV.areas[id],{name:i.value}); });
+    document.querySelectorAll('[data-adesc]').forEach(i=>{ const id=i.dataset.adesc; OV.areas[id]=Object.assign({},OV.areas[id],{desc:i.value}); });
+    saveOV(); AREAS.forEach(a=>{ const o=OV.areas[a.id]; if(o){ if(o.name) a.name=o.name; if(o.desc) a.desc=o.desc; } }); renderAll(); return; }
+  if(T.closest('#sec-reset')){ OV.areas={}; saveOV(); location.reload(); return; }
+  if(T.closest('#it-add')){ OV.added.push({period:CUR||4,task:'New item',type:'Initiative',status:'plan',detail:'',courses:[],thread:''}); saveOV(); location.reload(); return; }
+  if(T.closest('#ex-save')){ const blob=new Blob([JSON.stringify(OV,null,1)],{type:'application/json'});
+    const a2=document.createElement('a'); a2.href=URL.createObjectURL(blob); a2.download='coop-dashboard-edits.json'; a2.click();
+    setTimeout(()=>URL.revokeObjectURL(a2.href),4000); return; }
+  if(T.closest('#ex-clear')){ if(confirm('Remove every edit and go back to the original dashboard?')){ localStorage.removeItem(OKEY); location.reload(); } return; }
+  /* item editor */
+  if(T.closest('#ef-open')){ EDIT=true; reopen(); return; }
+  const di=T.closest('[data-delimg]'); if(di){ const t=curTask(); if(t){ const im=(t.images||[]).slice(); im.splice(+di.dataset.delimg,1); setTaskOV(t,{images:im}); reopen(); } return; }
+  if(T.closest('#pl-add')){ const t=curTask(); if(!t) return;
+    const d=$('pl-date').value||today0(), x=$('pl-text').value.trim();
+    if(!x){ $('pl-text').focus(); return; }
+    setTaskOV(t,{log:(t.log||[]).concat([{d,t:x}])}); refresh(); return; }
+  const dl=T.closest('[data-dellog]'); if(dl){ const t=curTask(); if(!t) return;
+    const key=dl.dataset.dellog, i=(t.log||[]).findIndex(e=>e.d+'|'+e.t===key);
+    if(i>=0){ const l=t.log.slice(); l.splice(i,1); setTaskOV(t,{log:l}); reopen(); } return; }
+  if(T.closest('#ef-url')){ const t=curTask(); if(!t) return; const u=prompt('Address of the picture (https://…)'); if(!u) return;
+    const cap=prompt('A short caption, or leave it empty')||''; setTaskOV(t,{images:(t.images||[]).concat([{src:u,cap}])}); reopen(); return; }
+  if(T.closest('#ef-save')){ const t=curTask(); if(!t) return; setTaskOV(t,readForm(t)); EDIT=false; refresh(); return; }
+  if(T.closest('#ef-reset')){ const t=curTask(); if(!t) return; delete OV.tasks[t.oid]; saveOV(); location.reload(); return; }
+  if(T.closest('#ef-del')){ const t=curTask(); if(!t) return;
+    if(confirm('Remove "'+t.task+'" from the dashboard?')){ OV.deleted.push(t.oid); saveOV(); location.reload(); } return; }
+});
+document.addEventListener('change',e=>{
+  const c=e.target.closest('[data-var]');
+  if(c){ OV.theme[c.dataset.var]=c.value; saveOV(); applyTheme(); renderAll(); return; }
+  if(e.target.id==='dp-display'||e.target.id==='dp-body'){ OV.theme[e.target.id==='dp-display'?'display':'body']=e.target.value; saveOV(); applyTheme(); return; }
+  if(e.target.id==='ef-file'){ const t=curTask(); if(!t) return;
+    const files=[...e.target.files]; let left=files.length, imgs=(t.images||[]).slice();
+    files.forEach(f=>shrink(f,src=>{ imgs.push({src,cap:''}); if(--left===0){ setTaskOV(t,{images:imgs}); reopen(); } })); return; }
+  if(e.target.id==='m-logo'){ const f=e.target.files[0]; if(f) shrink(f,src=>{ OV.meta=Object.assign({},OV.meta,{logo:src}); saveOV(); applyMeta(); }); return; }
+  if(e.target.id==='ex-load'){ const f=e.target.files[0]; if(!f) return; const fr=new FileReader();
+    fr.onload=()=>{ try{ const j=JSON.parse(fr.result); localStorage.setItem(OKEY,JSON.stringify(j)); location.reload(); }catch(x){ alert('That file could not be read as a set of edits.'); } };
+    fr.readAsText(f); return; }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='dp-zoom'){ OV.theme.zoom=+e.target.value; $('dp-zoomv').textContent=e.target.value+'%'; applyTheme(); saveOV(); }
+  if(e.target.id==='dp-rad'){ OV.theme.radius=+e.target.value; $('dp-radv').textContent=e.target.value+'px'; applyTheme(); saveOV(); }
+});
+AREAS.forEach(a=>{ const o=OV.areas[a.id]; if(o){ if(o.name) a.name=o.name; if(o.desc) a.desc=o.desc; } });
+readDefaults(); META0=defaultMeta(); applyTheme(); designPanel(); dpRender();
+
+renderAll();
+applyMeta();
+</script>
+</body>
+</html>
