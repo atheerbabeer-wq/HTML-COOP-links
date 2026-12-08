@@ -1,0 +1,9701 @@
+{
+ "version": 1,
+ "name": "Warehouse",
+ "floor": {
+  "height": 3
+ },
+ "spaces": [
+  {
+   "id": "s1",
+   "name": "Room 1",
+   "type": "office",
+   "x": 4.7,
+   "y": 6.3,
+   "w": 9.8,
+   "d": 10.4,
+   "doors": [
+    {
+     "edge": 1,
+     "t": 2.62,
+     "width": 1
+    },
+    {
+     "edge": 3,
+     "t": 5.37,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Room 2",
+   "type": "office",
+   "x": 15.6,
+   "y": 1.3,
+   "w": 4.6,
+   "d": 4.8,
+   "doors": [
+    {
+     "edge": 2,
+     "t": 3.58,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "Room 3",
+   "type": "office",
+   "x": 15.6,
+   "y": 6,
+   "w": 9.3,
+   "d": 4.9,
+   "doors": [
+    {
+     "edge": 3,
+     "t": 3.27,
+     "width": 1
+    },
+    {
+     "edge": 0,
+     "t": 1,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "Room 4",
+   "type": "office",
+   "x": 15.7,
+   "y": 10.9,
+   "w": 4.5,
+   "d": 4.4,
+   "doors": [
+    {
+     "edge": 2,
+     "t": 1.93,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "Room 5",
+   "type": "office",
+   "x": 20.1,
+   "y": 10.9,
+   "w": 4.9,
+   "d": 4.4,
+   "doors": [
+    {
+     "edge": 2,
+     "t": 2.08,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "Room 6",
+   "type": "toilet",
+   "x": 25,
+   "y": 12.2,
+   "w": 2.8,
+   "d": 3.1,
+   "doors": [
+    {
+     "edge": 2,
+     "t": 1.18,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "Room 7",
+   "type": "lobby",
+   "x": 25,
+   "y": 6,
+   "w": 2.8,
+   "d": 6.1,
+   "doors": [
+    {
+     "edge": 1,
+     "t": 1.1,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "Room 8",
+   "type": "meeting",
+   "x": 29,
+   "y": 5.8,
+   "w": 5.3,
+   "d": 4.7,
+   "doors": [
+    {
+     "edge": 3,
+     "t": 2.6,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "Room 9",
+   "type": "ops",
+   "x": 29.1,
+   "y": 10.5,
+   "w": 5.2,
+   "d": 4.9,
+   "doors": [
+    {
+     "edge": 3,
+     "t": 2.5,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "Room 10",
+   "type": "ops",
+   "x": 29.1,
+   "y": 15.3,
+   "w": 5.2,
+   "d": 4.1,
+   "doors": [
+    {
+     "edge": 3,
+     "t": 2.1,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "name": "Room 11",
+   "type": "meeting",
+   "x": 29.2,
+   "y": 19.4,
+   "w": 5.1,
+   "d": 2.9,
+   "doors": [
+    {
+     "edge": 3,
+     "t": 1.5,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "name": "Room 12",
+   "type": "lobby",
+   "x": 29.1,
+   "y": 22.3,
+   "w": 5.3,
+   "d": 4.4,
+   "doors": [
+    {
+     "edge": 3,
+     "t": 2.2,
+     "width": 3.2
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "name": "Room 13",
+   "type": "office",
+   "x": 12.1,
+   "y": 16.7,
+   "w": 2.4,
+   "d": 8.1,
+   "doors": [
+    {
+     "edge": 1,
+     "t": 6.03,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "name": "Room 14",
+   "type": "office",
+   "x": 12.1,
+   "y": 24.6,
+   "w": 2.4,
+   "d": 4,
+   "doors": [
+    {
+     "edge": 1,
+     "t": 2.34,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "name": "Room 15",
+   "type": "ops",
+   "x": 14.3,
+   "y": 30.1,
+   "w": 3.7,
+   "d": 1.9
+  },
+  {
+   "id": "s16",
+   "name": "Room 16",
+   "type": "meeting",
+   "x": 17.9,
+   "y": 30.1,
+   "w": 3.8,
+   "d": 1.9
+  },
+  {
+   "id": "s17",
+   "name": "Room 17",
+   "type": "plant",
+   "x": 21.7,
+   "y": 30.1,
+   "w": 1.6,
+   "d": 1.9
+  },
+  {
+   "id": "s18",
+   "name": "Room 18",
+   "type": "office",
+   "x": 29.3,
+   "y": 31.7,
+   "w": 5.2,
+   "d": 13.8,
+   "poly": [
+    [
+     5.1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     11.6
+    ],
+    [
+     1.7,
+     11.5
+    ],
+    [
+     1.7,
+     13.8
+    ],
+    [
+     5.2,
+     13.8
+    ]
+   ],
+   "doors": [
+    {
+     "edge": 1,
+     "t": 10.38,
+     "width": 1
+    },
+    {
+     "edge": 2,
+     "t": 0.55,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "name": "MED Directorate",
+   "type": "office",
+   "x": 29.3,
+   "y": 43.3,
+   "w": 5.3,
+   "d": 4.8,
+   "poly": [
+    [
+     1.7,
+     0
+    ],
+    [
+     0,
+     0.1
+    ],
+    [
+     0,
+     4.8
+    ],
+    [
+     5.3,
+     4.6
+    ],
+    [
+     5.2,
+     2.3
+    ],
+    [
+     1.7,
+     2.3
+    ]
+   ]
+  },
+  {
+   "id": "s20",
+   "name": "Room 20",
+   "type": "office",
+   "x": 23.2,
+   "y": 40.6,
+   "w": 4.8,
+   "d": 7.2,
+   "doors": [
+    {
+     "edge": 1,
+     "t": 4.98,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "name": "Room 21",
+   "type": "toilet",
+   "x": 23.3,
+   "y": 31.4,
+   "w": 2.2,
+   "d": 4.8,
+   "doors": [
+    {
+     "edge": 0,
+     "t": 0.7,
+     "width": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "name": "Room 22",
+   "type": "ops",
+   "x": 16.3,
+   "y": 16.7,
+   "w": 11.8,
+   "d": 12.5,
+   "poly": [
+    [
+     0.2,
+     12.5
+    ],
+    [
+     10.9,
+     12.2
+    ],
+    [
+     11.7,
+     11.3
+    ],
+    [
+     11.8,
+     0
+    ],
+    [
+     0,
+     0.2
+    ]
+   ],
+   "doors": [
+    {
+     "edge": 0,
+     "t": 8.54,
+     "width": 1
+    },
+    {
+     "edge": 3,
+     "t": 5.09,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "name": "Room 23",
+   "type": "plant",
+   "x": 24.5,
+   "y": 30,
+   "w": 1,
+   "d": 1.4,
+   "doors": [
+    {
+     "edge": 3,
+     "t": 0.55,
+     "width": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "name": "Room 24",
+   "type": "meeting",
+   "x": 25.5,
+   "y": 30,
+   "w": 2.5,
+   "d": 2.1,
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2.1
+    ],
+    [
+     2.5,
+     2
+    ],
+    [
+     2.5,
+     0.7
+    ],
+    [
+     1.5,
+     0
+    ]
+   ],
+   "doors": [
+    {
+     "edge": 2,
+     "t": 0.68,
+     "width": 0.7
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "name": "Room 25",
+   "type": "office",
+   "x": 25.5,
+   "y": 32.1,
+   "w": 2.5,
+   "d": 4,
+   "doors": [
+    {
+     "edge": 1,
+     "t": 2.19,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "name": "Room 26",
+   "type": "office",
+   "x": 23.2,
+   "y": 36.1,
+   "w": 4.9,
+   "d": 4.5,
+   "doors": [
+    {
+     "edge": 1,
+     "t": 3.67,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "name": "Room 27",
+   "type": "lobby",
+   "x": 29.1,
+   "y": 26.6,
+   "w": 6.3,
+   "d": 5.2,
+   "poly": [
+    [
+     0,
+     0.1
+    ],
+    [
+     0.2,
+     5.2
+    ],
+    [
+     6.3,
+     5.1
+    ],
+    [
+     6.3,
+     4.4
+    ],
+    [
+     5.7,
+     3.9
+    ],
+    [
+     5.7,
+     1.3
+    ],
+    [
+     6.3,
+     0.6
+    ],
+    [
+     6.3,
+     0
+    ]
+   ],
+   "doors": [
+    {
+     "edge": 4,
+     "t": 1.36,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "name": "Corridor 1",
+   "type": "corridor",
+   "x": 13.1,
+   "y": 4.6,
+   "w": 16.2,
+   "d": 43.2,
+   "poly": [
+    [
+     16.2,
+     43.2
+    ],
+    [
+     14.9,
+     42.9
+    ],
+    [
+     14.9,
+     25.8
+    ],
+    [
+     13.9,
+     25.1
+    ],
+    [
+     11.4,
+     25.1
+    ],
+    [
+     11.4,
+     26.5
+    ],
+    [
+     10.2,
+     26.5
+    ],
+    [
+     10.2,
+     25.2
+    ],
+    [
+     9.2,
+     25.15
+    ],
+    [
+     9.25,
+     24.1
+    ],
+    [
+     14.1,
+     24
+    ],
+    [
+     14.9,
+     23.1
+    ],
+    [
+     15,
+     11.8
+    ],
+    [
+     3.2,
+     12
+    ],
+    [
+     3.4,
+     24.3
+    ],
+    [
+     8.95,
+     24.1
+    ],
+    [
+     9,
+     25.15
+    ],
+    [
+     1.2,
+     25.2
+    ],
+    [
+     0,
+     23.95
+    ],
+    [
+     0.05,
+     23.7
+    ],
+    [
+     1.4,
+     23.7
+    ],
+    [
+     1.4,
+     1.4
+    ],
+    [
+     1.1,
+     1.15
+    ],
+    [
+     2.25,
+     0
+    ],
+    [
+     2.5,
+     0.05
+    ],
+    [
+     2.6,
+     10.4
+    ],
+    [
+     14.7,
+     10.4
+    ],
+    [
+     14.7,
+     1.1
+    ],
+    [
+     15.9,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "s28",
+   "name": "Room 29",
+   "type": "office",
+   "x": -31.1,
+   "y": -9.6,
+   "w": 21.1,
+   "d": 21.1,
+   "doors": [
+    {
+     "edge": 0,
+     "t": 9.98,
+     "width": 10
+    },
+    {
+     "edge": 1,
+     "t": 13.22,
+     "width": 1
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "name": "Room 30",
+   "type": "warehouse",
+   "x": 4.7,
+   "y": 16.6,
+   "w": 7.4,
+   "d": 12,
+   "doors": [
+    {
+     "edge": 3,
+     "t": 6.61,
+     "width": 1.1
+    }
+   ]
+  }
+ ],
+ "equipment": [
+  {
+   "id": "e2",
+   "kind": "panel",
+   "name": "LED panel Room 1-1",
+   "x": 5.68,
+   "y": 7.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e3",
+   "kind": "panel",
+   "name": "LED panel Room 1-2",
+   "x": 5.68,
+   "y": 9.42,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e4",
+   "kind": "panel",
+   "name": "LED panel Room 1-3",
+   "x": 5.68,
+   "y": 11.5,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e5",
+   "kind": "panel",
+   "name": "LED panel Room 1-4",
+   "x": 5.68,
+   "y": 13.58,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e6",
+   "kind": "panel",
+   "name": "LED panel Room 1-5",
+   "x": 5.68,
+   "y": 15.66,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e7",
+   "kind": "panel",
+   "name": "LED panel Room 1-6",
+   "x": 7.64,
+   "y": 7.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e8",
+   "kind": "panel",
+   "name": "LED panel Room 1-7",
+   "x": 7.64,
+   "y": 9.42,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e9",
+   "kind": "panel",
+   "name": "LED panel Room 1-8",
+   "x": 7.64,
+   "y": 11.5,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e10",
+   "kind": "panel",
+   "name": "LED panel Room 1-9",
+   "x": 7.64,
+   "y": 13.58,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e11",
+   "kind": "panel",
+   "name": "LED panel Room 1-10",
+   "x": 7.64,
+   "y": 15.66,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e12",
+   "kind": "panel",
+   "name": "LED panel Room 1-11",
+   "x": 9.6,
+   "y": 7.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e13",
+   "kind": "panel",
+   "name": "LED panel Room 1-12",
+   "x": 9.6,
+   "y": 9.42,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e14",
+   "kind": "panel",
+   "name": "LED panel Room 1-13",
+   "x": 9.6,
+   "y": 11.5,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e15",
+   "kind": "panel",
+   "name": "LED panel Room 1-14",
+   "x": 9.6,
+   "y": 13.58,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e16",
+   "kind": "panel",
+   "name": "LED panel Room 1-15",
+   "x": 9.6,
+   "y": 15.66,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e17",
+   "kind": "panel",
+   "name": "LED panel Room 1-16",
+   "x": 11.56,
+   "y": 7.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e18",
+   "kind": "panel",
+   "name": "LED panel Room 1-17",
+   "x": 11.56,
+   "y": 9.42,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e19",
+   "kind": "panel",
+   "name": "LED panel Room 1-18",
+   "x": 11.56,
+   "y": 11.5,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e20",
+   "kind": "panel",
+   "name": "LED panel Room 1-19",
+   "x": 11.56,
+   "y": 13.58,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e21",
+   "kind": "panel",
+   "name": "LED panel Room 1-20",
+   "x": 11.56,
+   "y": 15.66,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e22",
+   "kind": "panel",
+   "name": "LED panel Room 1-21",
+   "x": 13.52,
+   "y": 7.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e23",
+   "kind": "panel",
+   "name": "LED panel Room 1-22",
+   "x": 13.52,
+   "y": 9.42,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e24",
+   "kind": "panel",
+   "name": "LED panel Room 1-23",
+   "x": 13.52,
+   "y": 11.5,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e25",
+   "kind": "panel",
+   "name": "LED panel Room 1-24",
+   "x": 13.52,
+   "y": 13.58,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e26",
+   "kind": "panel",
+   "name": "LED panel Room 1-25",
+   "x": 13.52,
+   "y": 15.66,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e27",
+   "kind": "pir",
+   "name": "PIR Room 1-1",
+   "x": 7.45,
+   "y": 8.9,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "e28",
+   "kind": "pir",
+   "name": "PIR Room 1-2",
+   "x": 7.45,
+   "y": 14.1,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "e29",
+   "kind": "pir",
+   "name": "PIR Room 1-3",
+   "x": 12.35,
+   "y": 8.9,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "e30",
+   "kind": "pir",
+   "name": "PIR Room 1-4",
+   "x": 12.35,
+   "y": 14.1,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "h1",
+   "kind": "hvac",
+   "name": "AC-001",
+   "family": "cassette",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-001",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 1",
+    "Type": "Cassette",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "30000",
+    "TR": "2.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "channel": "A",
+   "x": 9.6,
+   "y": 8.9,
+   "z": 2.3
+  },
+  {
+   "id": "h2",
+   "kind": "hvac",
+   "name": "AC-002",
+   "family": "cassette",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-002",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 1",
+    "Type": "Cassette",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "30000",
+    "TR": "2.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "channel": "B",
+   "x": 9.6,
+   "y": 14.1,
+   "z": 2.3
+  },
+  {
+   "id": "t1",
+   "kind": "tsensor",
+   "name": "Temp Room 1",
+   "x": 14.25,
+   "y": 9.77,
+   "z": 1.5,
+   "rotZ": 0
+  },
+  {
+   "id": "e31",
+   "kind": "controller",
+   "name": "BMS-CTRL-02",
+   "x": 15.77,
+   "y": 5.85,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e32",
+   "kind": "panel",
+   "name": "LED panel Room 2-1",
+   "x": 16.75,
+   "y": 2.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e31",
+   "zone": "room"
+  },
+  {
+   "id": "e33",
+   "kind": "panel",
+   "name": "LED panel Room 2-2",
+   "x": 16.75,
+   "y": 3.7,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e31",
+   "zone": "room"
+  },
+  {
+   "id": "e34",
+   "kind": "panel",
+   "name": "LED panel Room 2-3",
+   "x": 16.75,
+   "y": 5.3,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e31",
+   "zone": "room"
+  },
+  {
+   "id": "e35",
+   "kind": "panel",
+   "name": "LED panel Room 2-4",
+   "x": 19.05,
+   "y": 2.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e31",
+   "zone": "room"
+  },
+  {
+   "id": "e36",
+   "kind": "panel",
+   "name": "LED panel Room 2-5",
+   "x": 19.05,
+   "y": 3.7,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e31",
+   "zone": "room"
+  },
+  {
+   "id": "e37",
+   "kind": "panel",
+   "name": "LED panel Room 2-6",
+   "x": 19.05,
+   "y": 5.3,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e31",
+   "zone": "room"
+  },
+  {
+   "id": "e38",
+   "kind": "pir",
+   "name": "PIR Room 2",
+   "x": 18.2,
+   "y": 3.7,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e31",
+   "zone": "room"
+  },
+  {
+   "id": "h3",
+   "kind": "hvac",
+   "name": "AC-003",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 90,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-003",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 2",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "18000",
+    "TR": "1.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e31",
+   "channel": "A",
+   "x": 20.15,
+   "y": 3.7,
+   "z": 2.3
+  },
+  {
+   "id": "t2",
+   "kind": "tsensor",
+   "name": "Temp Room 2",
+   "x": 15.77,
+   "y": 5.85,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e31"
+  },
+  {
+   "id": "e39",
+   "kind": "controller",
+   "name": "BMS-CTRL-03",
+   "x": 15.85,
+   "y": 6.78,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e40",
+   "kind": "panel",
+   "name": "LED panel Room 3-1",
+   "x": 16.53,
+   "y": 7.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e41",
+   "kind": "panel",
+   "name": "LED panel Room 3-2",
+   "x": 16.53,
+   "y": 9.68,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e42",
+   "kind": "panel",
+   "name": "LED panel Room 3-3",
+   "x": 18.39,
+   "y": 7.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e43",
+   "kind": "panel",
+   "name": "LED panel Room 3-4",
+   "x": 18.39,
+   "y": 9.68,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e44",
+   "kind": "panel",
+   "name": "LED panel Room 3-5",
+   "x": 20.25,
+   "y": 7.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e45",
+   "kind": "panel",
+   "name": "LED panel Room 3-6",
+   "x": 20.25,
+   "y": 9.68,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e46",
+   "kind": "panel",
+   "name": "LED panel Room 3-7",
+   "x": 22.11,
+   "y": 7.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e47",
+   "kind": "panel",
+   "name": "LED panel Room 3-8",
+   "x": 22.11,
+   "y": 9.68,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e48",
+   "kind": "panel",
+   "name": "LED panel Room 3-9",
+   "x": 23.97,
+   "y": 7.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e49",
+   "kind": "panel",
+   "name": "LED panel Room 3-10",
+   "x": 23.97,
+   "y": 9.68,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e50",
+   "kind": "pir",
+   "name": "PIR Room 3-1",
+   "x": 18.23,
+   "y": 8.45,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "e51",
+   "kind": "pir",
+   "name": "PIR Room 3-2",
+   "x": 22.88,
+   "y": 8.45,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e39",
+   "zone": "room"
+  },
+  {
+   "id": "h4",
+   "kind": "hvac",
+   "name": "AC-004",
+   "family": "cassette",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-004",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 3",
+    "Type": "Cassette",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "30000",
+    "TR": "2.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e39",
+   "channel": "A",
+   "x": 20.25,
+   "y": 8.45,
+   "z": 2.3
+  },
+  {
+   "id": "t3",
+   "kind": "tsensor",
+   "name": "Temp Room 3",
+   "x": 15.85,
+   "y": 6.78,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e39"
+  },
+  {
+   "id": "e52",
+   "kind": "controller",
+   "name": "BMS-CTRL-04",
+   "x": 17.42,
+   "y": 15.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e53",
+   "kind": "panel",
+   "name": "LED panel Room 4-1",
+   "x": 16.45,
+   "y": 12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e52",
+   "zone": "room"
+  },
+  {
+   "id": "e54",
+   "kind": "panel",
+   "name": "LED panel Room 4-2",
+   "x": 16.45,
+   "y": 14.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e52",
+   "zone": "room"
+  },
+  {
+   "id": "e55",
+   "kind": "panel",
+   "name": "LED panel Room 4-3",
+   "x": 17.95,
+   "y": 12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e52",
+   "zone": "room"
+  },
+  {
+   "id": "e56",
+   "kind": "panel",
+   "name": "LED panel Room 4-4",
+   "x": 17.95,
+   "y": 14.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e52",
+   "zone": "room"
+  },
+  {
+   "id": "e57",
+   "kind": "panel",
+   "name": "LED panel Room 4-5",
+   "x": 19.45,
+   "y": 12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e52",
+   "zone": "room"
+  },
+  {
+   "id": "e58",
+   "kind": "panel",
+   "name": "LED panel Room 4-6",
+   "x": 19.45,
+   "y": 14.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e52",
+   "zone": "room"
+  },
+  {
+   "id": "e59",
+   "kind": "pir",
+   "name": "PIR Room 4",
+   "x": 18.25,
+   "y": 13.1,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e52",
+   "zone": "room"
+  },
+  {
+   "id": "h5",
+   "kind": "hvac",
+   "name": "AC-005",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-005",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 4",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "12000",
+    "TR": "1.0",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e52",
+   "channel": "A",
+   "x": 17.95,
+   "y": 10.95,
+   "z": 2.3
+  },
+  {
+   "id": "t4",
+   "kind": "tsensor",
+   "name": "Temp Room 4",
+   "x": 17.42,
+   "y": 15.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e52"
+  },
+  {
+   "id": "e60",
+   "kind": "controller",
+   "name": "BMS-CTRL-05",
+   "x": 22.07,
+   "y": 15.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e61",
+   "kind": "panel",
+   "name": "LED panel Room 5-1",
+   "x": 20.92,
+   "y": 12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e60",
+   "zone": "room"
+  },
+  {
+   "id": "e62",
+   "kind": "panel",
+   "name": "LED panel Room 5-2",
+   "x": 20.92,
+   "y": 14.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e60",
+   "zone": "room"
+  },
+  {
+   "id": "e63",
+   "kind": "panel",
+   "name": "LED panel Room 5-3",
+   "x": 22.55,
+   "y": 12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e60",
+   "zone": "room"
+  },
+  {
+   "id": "e64",
+   "kind": "panel",
+   "name": "LED panel Room 5-4",
+   "x": 22.55,
+   "y": 14.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e60",
+   "zone": "room"
+  },
+  {
+   "id": "e65",
+   "kind": "panel",
+   "name": "LED panel Room 5-5",
+   "x": 24.18,
+   "y": 12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e60",
+   "zone": "room"
+  },
+  {
+   "id": "e66",
+   "kind": "panel",
+   "name": "LED panel Room 5-6",
+   "x": 24.18,
+   "y": 14.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e60",
+   "zone": "room"
+  },
+  {
+   "id": "e67",
+   "kind": "pir",
+   "name": "PIR Room 5",
+   "x": 22.85,
+   "y": 13.1,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e60",
+   "zone": "room"
+  },
+  {
+   "id": "h6",
+   "kind": "hvac",
+   "name": "AC-006",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-006",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 5",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "18000",
+    "TR": "1.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e60",
+   "channel": "A",
+   "x": 22.55,
+   "y": 10.95,
+   "z": 2.3
+  },
+  {
+   "id": "t5",
+   "kind": "tsensor",
+   "name": "Temp Room 5",
+   "x": 22.07,
+   "y": 15.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e60"
+  },
+  {
+   "id": "e68",
+   "kind": "controller",
+   "name": "BMS-CTRL-06",
+   "x": 25.77,
+   "y": 15.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e69",
+   "kind": "panel",
+   "name": "LED panel Room 6-1",
+   "x": 26.4,
+   "y": 12.97,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e68",
+   "zone": "room"
+  },
+  {
+   "id": "e70",
+   "kind": "panel",
+   "name": "LED panel Room 6-2",
+   "x": 26.4,
+   "y": 14.52,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e68",
+   "zone": "room"
+  },
+  {
+   "id": "e71",
+   "kind": "pir",
+   "name": "PIR Room 6",
+   "x": 26.7,
+   "y": 13.75,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e68",
+   "zone": "room"
+  },
+  {
+   "id": "h7",
+   "kind": "hvac",
+   "name": "AC-007",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 90,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-007",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 6",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "9000",
+    "TR": "0.8",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e68",
+   "channel": "A",
+   "x": 27.75,
+   "y": 13.75,
+   "z": 2.3
+  },
+  {
+   "id": "t6",
+   "kind": "tsensor",
+   "name": "Temp Room 6",
+   "x": 25.77,
+   "y": 15.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e68"
+  },
+  {
+   "id": "e72",
+   "kind": "controller",
+   "name": "BMS-CTRL-07",
+   "x": 27.55,
+   "y": 7.95,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e73",
+   "kind": "panel",
+   "name": "LED panel Room 7-1",
+   "x": 25.7,
+   "y": 7.02,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e72",
+   "zone": "room"
+  },
+  {
+   "id": "e74",
+   "kind": "panel",
+   "name": "LED panel Room 7-2",
+   "x": 25.7,
+   "y": 9.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e72",
+   "zone": "room"
+  },
+  {
+   "id": "e75",
+   "kind": "panel",
+   "name": "LED panel Room 7-3",
+   "x": 25.7,
+   "y": 11.08,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e72",
+   "zone": "room"
+  },
+  {
+   "id": "e76",
+   "kind": "panel",
+   "name": "LED panel Room 7-4",
+   "x": 27.1,
+   "y": 7.02,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e72",
+   "zone": "room"
+  },
+  {
+   "id": "e77",
+   "kind": "panel",
+   "name": "LED panel Room 7-5",
+   "x": 27.1,
+   "y": 9.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e72",
+   "zone": "room"
+  },
+  {
+   "id": "e78",
+   "kind": "panel",
+   "name": "LED panel Room 7-6",
+   "x": 27.1,
+   "y": 11.08,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e72",
+   "zone": "room"
+  },
+  {
+   "id": "e79",
+   "kind": "pir",
+   "name": "PIR Room 7",
+   "x": 26.7,
+   "y": 9.05,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e72",
+   "zone": "room"
+  },
+  {
+   "id": "h8",
+   "kind": "hvac",
+   "name": "AC-008",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": -90,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-008",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 7",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "12000",
+    "TR": "1.0",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e72",
+   "channel": "A",
+   "x": 25.05,
+   "y": 9.05,
+   "z": 2.3
+  },
+  {
+   "id": "t7",
+   "kind": "tsensor",
+   "name": "Temp Room 7",
+   "x": 27.55,
+   "y": 7.95,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e72"
+  },
+  {
+   "id": "e80",
+   "kind": "controller",
+   "name": "BMS-CTRL-08",
+   "x": 29.25,
+   "y": 7.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e81",
+   "kind": "panel",
+   "name": "LED panel Room 8-1",
+   "x": 29.88,
+   "y": 6.97,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e80",
+   "zone": "room"
+  },
+  {
+   "id": "e82",
+   "kind": "panel",
+   "name": "LED panel Room 8-2",
+   "x": 29.88,
+   "y": 9.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e80",
+   "zone": "room"
+  },
+  {
+   "id": "e83",
+   "kind": "panel",
+   "name": "LED panel Room 8-3",
+   "x": 31.65,
+   "y": 6.97,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e80",
+   "zone": "room"
+  },
+  {
+   "id": "e84",
+   "kind": "panel",
+   "name": "LED panel Room 8-4",
+   "x": 31.65,
+   "y": 9.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e80",
+   "zone": "room"
+  },
+  {
+   "id": "e85",
+   "kind": "panel",
+   "name": "LED panel Room 8-5",
+   "x": 33.42,
+   "y": 6.97,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e80",
+   "zone": "room"
+  },
+  {
+   "id": "e86",
+   "kind": "panel",
+   "name": "LED panel Room 8-6",
+   "x": 33.42,
+   "y": 9.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e80",
+   "zone": "room"
+  },
+  {
+   "id": "e87",
+   "kind": "pir",
+   "name": "PIR Room 8",
+   "x": 31.95,
+   "y": 8.15,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e80",
+   "zone": "room"
+  },
+  {
+   "id": "h9",
+   "kind": "hvac",
+   "name": "AC-009",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-009",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 8",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "18000",
+    "TR": "1.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e80",
+   "channel": "A",
+   "x": 31.65,
+   "y": 5.85,
+   "z": 2.3
+  },
+  {
+   "id": "t8",
+   "kind": "tsensor",
+   "name": "Temp Room 8",
+   "x": 29.25,
+   "y": 7.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e80"
+  },
+  {
+   "id": "e88",
+   "kind": "controller",
+   "name": "BMS-CTRL-09",
+   "x": 29.35,
+   "y": 12.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e89",
+   "kind": "panel",
+   "name": "LED panel Room 9-1",
+   "x": 29.97,
+   "y": 11.72,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e90",
+   "kind": "panel",
+   "name": "LED panel Room 9-2",
+   "x": 29.97,
+   "y": 14.18,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e91",
+   "kind": "panel",
+   "name": "LED panel Room 9-3",
+   "x": 31.7,
+   "y": 11.72,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e92",
+   "kind": "panel",
+   "name": "LED panel Room 9-4",
+   "x": 31.7,
+   "y": 14.18,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e93",
+   "kind": "panel",
+   "name": "LED panel Room 9-5",
+   "x": 33.43,
+   "y": 11.72,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e94",
+   "kind": "panel",
+   "name": "LED panel Room 9-6",
+   "x": 33.43,
+   "y": 14.18,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e95",
+   "kind": "pir",
+   "name": "PIR Room 9",
+   "x": 32,
+   "y": 12.95,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "h10",
+   "kind": "hvac",
+   "name": "AC-010",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-010",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 9",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "18000",
+    "TR": "1.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "channel": "A",
+   "x": 31.7,
+   "y": 10.55,
+   "z": 2.3
+  },
+  {
+   "id": "t9",
+   "kind": "tsensor",
+   "name": "Temp Room 9",
+   "x": 29.35,
+   "y": 12.05,
+   "z": 1.5,
+   "rotZ": 0
+  },
+  {
+   "id": "e96",
+   "kind": "controller",
+   "name": "BMS-CTRL-10",
+   "x": 29.35,
+   "y": 16.45,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e97",
+   "kind": "panel",
+   "name": "LED panel Room 10-1",
+   "x": 29.97,
+   "y": 16.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e98",
+   "kind": "panel",
+   "name": "LED panel Room 10-2",
+   "x": 29.97,
+   "y": 18.38,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e99",
+   "kind": "panel",
+   "name": "LED panel Room 10-3",
+   "x": 31.7,
+   "y": 16.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e100",
+   "kind": "panel",
+   "name": "LED panel Room 10-4",
+   "x": 31.7,
+   "y": 18.38,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e101",
+   "kind": "panel",
+   "name": "LED panel Room 10-5",
+   "x": 33.43,
+   "y": 16.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e102",
+   "kind": "panel",
+   "name": "LED panel Room 10-6",
+   "x": 33.43,
+   "y": 18.38,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e103",
+   "kind": "pir",
+   "name": "PIR Room 10",
+   "x": 32,
+   "y": 17.35,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "h11",
+   "kind": "hvac",
+   "name": "AC-011",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-011",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 10",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "18000",
+    "TR": "1.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "channel": "A",
+   "x": 31.7,
+   "y": 15.35,
+   "z": 2.3
+  },
+  {
+   "id": "t10",
+   "kind": "tsensor",
+   "name": "Temp Room 10",
+   "x": 29.35,
+   "y": 16.45,
+   "z": 1.5,
+   "rotZ": 0
+  },
+  {
+   "id": "e104",
+   "kind": "controller",
+   "name": "BMS-CTRL-11",
+   "x": 29.45,
+   "y": 19.95,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e105",
+   "kind": "panel",
+   "name": "LED panel Room 11-1",
+   "x": 30.05,
+   "y": 20.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e104",
+   "zone": "room"
+  },
+  {
+   "id": "e106",
+   "kind": "panel",
+   "name": "LED panel Room 11-2",
+   "x": 30.05,
+   "y": 21.57,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e104",
+   "zone": "room"
+  },
+  {
+   "id": "e107",
+   "kind": "panel",
+   "name": "LED panel Room 11-3",
+   "x": 31.75,
+   "y": 20.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e104",
+   "zone": "room"
+  },
+  {
+   "id": "e108",
+   "kind": "panel",
+   "name": "LED panel Room 11-4",
+   "x": 31.75,
+   "y": 21.57,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e104",
+   "zone": "room"
+  },
+  {
+   "id": "e109",
+   "kind": "panel",
+   "name": "LED panel Room 11-5",
+   "x": 33.45,
+   "y": 20.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e104",
+   "zone": "room"
+  },
+  {
+   "id": "e110",
+   "kind": "panel",
+   "name": "LED panel Room 11-6",
+   "x": 33.45,
+   "y": 21.57,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e104",
+   "zone": "room"
+  },
+  {
+   "id": "e111",
+   "kind": "pir",
+   "name": "PIR Room 11",
+   "x": 32.05,
+   "y": 20.85,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e104",
+   "zone": "room"
+  },
+  {
+   "id": "h12",
+   "kind": "hvac",
+   "name": "AC-012",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-012",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 11",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "9000",
+    "TR": "0.8",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e104",
+   "channel": "A",
+   "x": 31.75,
+   "y": 19.45,
+   "z": 2.3
+  },
+  {
+   "id": "t11",
+   "kind": "tsensor",
+   "name": "Temp Room 11",
+   "x": 29.45,
+   "y": 19.95,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e104"
+  },
+  {
+   "id": "e112",
+   "kind": "controller",
+   "name": "BMS-CTRL-12",
+   "x": 29.35,
+   "y": 22.55,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e113",
+   "kind": "panel",
+   "name": "LED panel Room 12-1",
+   "x": 29.98,
+   "y": 23.4,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e112",
+   "zone": "room"
+  },
+  {
+   "id": "e114",
+   "kind": "panel",
+   "name": "LED panel Room 12-2",
+   "x": 29.98,
+   "y": 25.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e112",
+   "zone": "room"
+  },
+  {
+   "id": "e115",
+   "kind": "panel",
+   "name": "LED panel Room 12-3",
+   "x": 31.75,
+   "y": 23.4,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e112",
+   "zone": "room"
+  },
+  {
+   "id": "e116",
+   "kind": "panel",
+   "name": "LED panel Room 12-4",
+   "x": 31.75,
+   "y": 25.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e112",
+   "zone": "room"
+  },
+  {
+   "id": "e117",
+   "kind": "panel",
+   "name": "LED panel Room 12-5",
+   "x": 33.52,
+   "y": 23.4,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e112",
+   "zone": "room"
+  },
+  {
+   "id": "e118",
+   "kind": "panel",
+   "name": "LED panel Room 12-6",
+   "x": 33.52,
+   "y": 25.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e112",
+   "zone": "room"
+  },
+  {
+   "id": "e119",
+   "kind": "pir",
+   "name": "PIR Room 12",
+   "x": 32.05,
+   "y": 24.5,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e112",
+   "zone": "room"
+  },
+  {
+   "id": "h13",
+   "kind": "hvac",
+   "name": "AC-013",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-013",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 12",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "18000",
+    "TR": "1.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e112",
+   "channel": "A",
+   "x": 31.75,
+   "y": 22.35,
+   "z": 2.3
+  },
+  {
+   "id": "t12",
+   "kind": "tsensor",
+   "name": "Temp Room 12",
+   "x": 29.35,
+   "y": 22.55,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e112"
+  },
+  {
+   "id": "e120",
+   "kind": "controller",
+   "name": "BMS-CTRL-13",
+   "x": 14.25,
+   "y": 23.58,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e121",
+   "kind": "panel",
+   "name": "LED panel Room 13-1",
+   "x": 13.3,
+   "y": 17.51,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e120",
+   "zone": "room"
+  },
+  {
+   "id": "e122",
+   "kind": "panel",
+   "name": "LED panel Room 13-2",
+   "x": 13.3,
+   "y": 19.13,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e120",
+   "zone": "room"
+  },
+  {
+   "id": "e123",
+   "kind": "panel",
+   "name": "LED panel Room 13-3",
+   "x": 13.3,
+   "y": 20.75,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e120",
+   "zone": "room"
+  },
+  {
+   "id": "e124",
+   "kind": "panel",
+   "name": "LED panel Room 13-4",
+   "x": 13.3,
+   "y": 22.37,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e120",
+   "zone": "room"
+  },
+  {
+   "id": "e125",
+   "kind": "panel",
+   "name": "LED panel Room 13-5",
+   "x": 13.3,
+   "y": 23.99,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e120",
+   "zone": "room"
+  },
+  {
+   "id": "e126",
+   "kind": "pir",
+   "name": "PIR Room 13",
+   "x": 13.6,
+   "y": 18.72,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e120",
+   "zone": "room"
+  },
+  {
+   "id": "e127",
+   "kind": "pir",
+   "name": "PIR Room 13",
+   "x": 13.6,
+   "y": 22.77,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e120",
+   "zone": "room"
+  },
+  {
+   "id": "h14",
+   "kind": "hvac",
+   "name": "AC-014",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": -90,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-014",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 13",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "12000",
+    "TR": "1.0",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e120",
+   "channel": "A",
+   "x": 12.15,
+   "y": 20.75,
+   "z": 2.3
+  },
+  {
+   "id": "t13",
+   "kind": "tsensor",
+   "name": "Temp Room 13",
+   "x": 14.25,
+   "y": 23.58,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e120"
+  },
+  {
+   "id": "e128",
+   "kind": "controller",
+   "name": "BMS-CTRL-14",
+   "x": 14.25,
+   "y": 27.79,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e129",
+   "kind": "panel",
+   "name": "LED panel Room 14-1",
+   "x": 12.7,
+   "y": 25.27,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e128",
+   "zone": "room"
+  },
+  {
+   "id": "e130",
+   "kind": "panel",
+   "name": "LED panel Room 14-2",
+   "x": 12.7,
+   "y": 26.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e128",
+   "zone": "room"
+  },
+  {
+   "id": "e131",
+   "kind": "panel",
+   "name": "LED panel Room 14-3",
+   "x": 12.7,
+   "y": 27.93,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e128",
+   "zone": "room"
+  },
+  {
+   "id": "e132",
+   "kind": "panel",
+   "name": "LED panel Room 14-4",
+   "x": 13.9,
+   "y": 25.27,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e128",
+   "zone": "room"
+  },
+  {
+   "id": "e133",
+   "kind": "panel",
+   "name": "LED panel Room 14-5",
+   "x": 13.9,
+   "y": 26.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e128",
+   "zone": "room"
+  },
+  {
+   "id": "e134",
+   "kind": "panel",
+   "name": "LED panel Room 14-6",
+   "x": 13.9,
+   "y": 27.93,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e128",
+   "zone": "room"
+  },
+  {
+   "id": "e135",
+   "kind": "pir",
+   "name": "PIR Room 14",
+   "x": 13.6,
+   "y": 26.6,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e128",
+   "zone": "room"
+  },
+  {
+   "id": "h15",
+   "kind": "hvac",
+   "name": "AC-015",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": -90,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-015",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 14",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "9000",
+    "TR": "0.8",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e128",
+   "channel": "A",
+   "x": 12.15,
+   "y": 26.6,
+   "z": 2.3
+  },
+  {
+   "id": "t14",
+   "kind": "tsensor",
+   "name": "Temp Room 14",
+   "x": 14.25,
+   "y": 27.79,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e128"
+  },
+  {
+   "id": "e136",
+   "kind": "controller",
+   "name": "BMS-CTRL-15",
+   "x": 16.15,
+   "y": 31.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e137",
+   "kind": "downlight",
+   "name": "Downlight Room 15-1",
+   "x": 15.23,
+   "y": 31.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600
+  },
+  {
+   "id": "e138",
+   "kind": "downlight",
+   "name": "Downlight Room 15-2",
+   "x": 17.07,
+   "y": 31.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600
+  },
+  {
+   "id": "e139",
+   "kind": "pir",
+   "name": "PIR Room 15",
+   "x": 16.45,
+   "y": 31.05,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "h16",
+   "kind": "hvac",
+   "name": "AC-016",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-016",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 15",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "9000",
+    "TR": "0.8",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "channel": "A",
+   "x": 16.15,
+   "y": 30.15,
+   "z": 2.3
+  },
+  {
+   "id": "t15",
+   "kind": "tsensor",
+   "name": "Temp Room 15",
+   "x": 16.15,
+   "y": 31.05,
+   "z": 1.5,
+   "rotZ": 0
+  },
+  {
+   "id": "e140",
+   "kind": "controller",
+   "name": "BMS-CTRL-16",
+   "x": 19.8,
+   "y": 31.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e141",
+   "kind": "downlight",
+   "name": "Downlight Room 16-1",
+   "x": 18.85,
+   "y": 31.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e140",
+   "zone": "room"
+  },
+  {
+   "id": "e142",
+   "kind": "downlight",
+   "name": "Downlight Room 16-2",
+   "x": 20.75,
+   "y": 31.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e140",
+   "zone": "room"
+  },
+  {
+   "id": "e143",
+   "kind": "pir",
+   "name": "PIR Room 16",
+   "x": 20.1,
+   "y": 31.05,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e140",
+   "zone": "room"
+  },
+  {
+   "id": "h17",
+   "kind": "hvac",
+   "name": "AC-017",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-017",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 16",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "9000",
+    "TR": "0.8",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e140",
+   "channel": "A",
+   "x": 19.8,
+   "y": 30.15,
+   "z": 2.3
+  },
+  {
+   "id": "t16",
+   "kind": "tsensor",
+   "name": "Temp Room 16",
+   "x": 19.8,
+   "y": 31.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e140"
+  },
+  {
+   "id": "e144",
+   "kind": "controller",
+   "name": "BMS-CTRL-17",
+   "x": 22.5,
+   "y": 31.05,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e145",
+   "kind": "downlight",
+   "name": "Downlight Room 17-1",
+   "x": 22.5,
+   "y": 31.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e144",
+   "zone": "room"
+  },
+  {
+   "id": "e146",
+   "kind": "pir",
+   "name": "PIR Room 17",
+   "x": 22.8,
+   "y": 31.05,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e144",
+   "zone": "room"
+  },
+  {
+   "id": "e147",
+   "kind": "controller",
+   "name": "BMS-CTRL-18",
+   "x": 29.55,
+   "y": 41.33,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e148",
+   "kind": "panel",
+   "name": "LED panel Room 18-1",
+   "x": 30.17,
+   "y": 32.79,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e149",
+   "kind": "panel",
+   "name": "LED panel Room 18-2",
+   "x": 30.17,
+   "y": 34.76,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e150",
+   "kind": "panel",
+   "name": "LED panel Room 18-3",
+   "x": 30.17,
+   "y": 36.73,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e151",
+   "kind": "panel",
+   "name": "LED panel Room 18-4",
+   "x": 30.17,
+   "y": 38.7,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e152",
+   "kind": "panel",
+   "name": "LED panel Room 18-5",
+   "x": 30.17,
+   "y": 40.67,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e153",
+   "kind": "panel",
+   "name": "LED panel Room 18-6",
+   "x": 30.17,
+   "y": 42.64,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e154",
+   "kind": "panel",
+   "name": "LED panel Room 18-7",
+   "x": 31.9,
+   "y": 32.79,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e155",
+   "kind": "panel",
+   "name": "LED panel Room 18-8",
+   "x": 31.9,
+   "y": 34.76,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e156",
+   "kind": "panel",
+   "name": "LED panel Room 18-9",
+   "x": 31.9,
+   "y": 36.73,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e157",
+   "kind": "panel",
+   "name": "LED panel Room 18-10",
+   "x": 31.9,
+   "y": 38.7,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e158",
+   "kind": "panel",
+   "name": "LED panel Room 18-11",
+   "x": 31.9,
+   "y": 40.67,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e159",
+   "kind": "panel",
+   "name": "LED panel Room 18-12",
+   "x": 31.9,
+   "y": 42.64,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e160",
+   "kind": "panel",
+   "name": "LED panel Room 18-13",
+   "x": 31.9,
+   "y": 44.61,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e161",
+   "kind": "panel",
+   "name": "LED panel Room 18-14",
+   "x": 33.63,
+   "y": 32.79,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e162",
+   "kind": "panel",
+   "name": "LED panel Room 18-15",
+   "x": 33.63,
+   "y": 34.76,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e163",
+   "kind": "panel",
+   "name": "LED panel Room 18-16",
+   "x": 33.63,
+   "y": 36.73,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e164",
+   "kind": "panel",
+   "name": "LED panel Room 18-17",
+   "x": 33.63,
+   "y": 38.7,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e165",
+   "kind": "panel",
+   "name": "LED panel Room 18-18",
+   "x": 33.63,
+   "y": 40.67,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e166",
+   "kind": "panel",
+   "name": "LED panel Room 18-19",
+   "x": 33.63,
+   "y": 42.64,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e167",
+   "kind": "panel",
+   "name": "LED panel Room 18-20",
+   "x": 33.63,
+   "y": 44.61,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e168",
+   "kind": "pir",
+   "name": "PIR Room 18-1",
+   "x": 32.2,
+   "y": 35.25,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "e169",
+   "kind": "pir",
+   "name": "PIR Room 18-2",
+   "x": 32.2,
+   "y": 42.15,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e147",
+   "zone": "room"
+  },
+  {
+   "id": "h18",
+   "kind": "hvac",
+   "name": "AC-018",
+   "family": "ducted",
+   "iface": "relay",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-018",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 18",
+    "Type": "Split duct",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "48000",
+    "TR": "4.0",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e147",
+   "channel": "A",
+   "x": 31.9,
+   "y": 35.25,
+   "z": 2.3
+  },
+  {
+   "id": "t17",
+   "kind": "tsensor",
+   "name": "Temp Room 18",
+   "x": 29.55,
+   "y": 41.33,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e147"
+  },
+  {
+   "id": "e170",
+   "kind": "controller",
+   "name": "BMS-CTRL-19",
+   "x": 31.49,
+   "y": 46.26,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e171",
+   "kind": "panel",
+   "name": "LED panel Room 19-1",
+   "x": 30.18,
+   "y": 44.5,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e170",
+   "zone": "room"
+  },
+  {
+   "id": "e172",
+   "kind": "panel",
+   "name": "LED panel Room 19-2",
+   "x": 30.18,
+   "y": 46.9,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e170",
+   "zone": "room"
+  },
+  {
+   "id": "e173",
+   "kind": "panel",
+   "name": "LED panel Room 19-3",
+   "x": 31.95,
+   "y": 46.9,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e170",
+   "zone": "room"
+  },
+  {
+   "id": "e174",
+   "kind": "panel",
+   "name": "LED panel Room 19-4",
+   "x": 33.72,
+   "y": 46.9,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e170",
+   "zone": "room"
+  },
+  {
+   "id": "e175",
+   "kind": "pir",
+   "name": "PIR Room 19",
+   "x": 30.93,
+   "y": 45.7,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e170",
+   "zone": "room"
+  },
+  {
+   "id": "h19",
+   "kind": "hvac",
+   "name": "AC-019",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": -182,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-019",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 19",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "12000",
+    "TR": "1.0",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e170",
+   "channel": "A",
+   "x": 31.95,
+   "y": 47.95,
+   "z": 2.3
+  },
+  {
+   "id": "t18",
+   "kind": "tsensor",
+   "name": "Temp Room 19",
+   "x": 31.49,
+   "y": 46.26,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e170"
+  },
+  {
+   "id": "e176",
+   "kind": "controller",
+   "name": "BMS-CTRL-20",
+   "x": 27.75,
+   "y": 46.43,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e177",
+   "kind": "panel",
+   "name": "LED panel Room 20-1",
+   "x": 24.4,
+   "y": 41.5,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e176",
+   "zone": "room"
+  },
+  {
+   "id": "e178",
+   "kind": "panel",
+   "name": "LED panel Room 20-2",
+   "x": 24.4,
+   "y": 43.3,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e176",
+   "zone": "room"
+  },
+  {
+   "id": "e179",
+   "kind": "panel",
+   "name": "LED panel Room 20-3",
+   "x": 24.4,
+   "y": 45.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e176",
+   "zone": "room"
+  },
+  {
+   "id": "e180",
+   "kind": "panel",
+   "name": "LED panel Room 20-4",
+   "x": 24.4,
+   "y": 46.9,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e176",
+   "zone": "room"
+  },
+  {
+   "id": "e181",
+   "kind": "panel",
+   "name": "LED panel Room 20-5",
+   "x": 26.8,
+   "y": 41.5,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e176",
+   "zone": "room"
+  },
+  {
+   "id": "e182",
+   "kind": "panel",
+   "name": "LED panel Room 20-6",
+   "x": 26.8,
+   "y": 43.3,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e176",
+   "zone": "room"
+  },
+  {
+   "id": "e183",
+   "kind": "panel",
+   "name": "LED panel Room 20-7",
+   "x": 26.8,
+   "y": 45.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e176",
+   "zone": "room"
+  },
+  {
+   "id": "e184",
+   "kind": "panel",
+   "name": "LED panel Room 20-8",
+   "x": 26.8,
+   "y": 46.9,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e176",
+   "zone": "room"
+  },
+  {
+   "id": "e185",
+   "kind": "pir",
+   "name": "PIR Room 20",
+   "x": 25.9,
+   "y": 44.2,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e176",
+   "zone": "room"
+  },
+  {
+   "id": "h20",
+   "kind": "hvac",
+   "name": "AC-020",
+   "family": "cassette",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-020",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 20",
+    "Type": "Cassette",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "24000",
+    "TR": "2.0",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e176",
+   "channel": "A",
+   "x": 25.6,
+   "y": 44.2,
+   "z": 2.3
+  },
+  {
+   "id": "t19",
+   "kind": "tsensor",
+   "name": "Temp Room 20",
+   "x": 27.75,
+   "y": 46.43,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e176"
+  },
+  {
+   "id": "e186",
+   "kind": "controller",
+   "name": "BMS-CTRL-21",
+   "x": 24.65,
+   "y": 31.65,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e187",
+   "kind": "panel",
+   "name": "LED panel Room 21-1",
+   "x": 24.4,
+   "y": 32.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e186",
+   "zone": "room"
+  },
+  {
+   "id": "e188",
+   "kind": "panel",
+   "name": "LED panel Room 21-2",
+   "x": 24.4,
+   "y": 33.8,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e186",
+   "zone": "room"
+  },
+  {
+   "id": "e189",
+   "kind": "panel",
+   "name": "LED panel Room 21-3",
+   "x": 24.4,
+   "y": 35.4,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e186",
+   "zone": "room"
+  },
+  {
+   "id": "e190",
+   "kind": "pir",
+   "name": "PIR Room 21",
+   "x": 24.7,
+   "y": 33.8,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e186",
+   "zone": "room"
+  },
+  {
+   "id": "h21",
+   "kind": "hvac",
+   "name": "AC-021",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 90,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-021",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 21",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "9000",
+    "TR": "0.8",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e186",
+   "channel": "A",
+   "x": 25.45,
+   "y": 33.8,
+   "z": 2.3
+  },
+  {
+   "id": "t20",
+   "kind": "tsensor",
+   "name": "Temp Room 21",
+   "x": 24.65,
+   "y": 31.65,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e186"
+  },
+  {
+   "id": "e191",
+   "kind": "controller",
+   "name": "BMS-CTRL-22",
+   "x": 24.18,
+   "y": 28.73,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e192",
+   "kind": "panel",
+   "name": "LED panel Room 22-1",
+   "x": 17.48,
+   "y": 17.74,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e193",
+   "kind": "panel",
+   "name": "LED panel Room 22-2",
+   "x": 17.48,
+   "y": 19.82,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e194",
+   "kind": "panel",
+   "name": "LED panel Room 22-3",
+   "x": 17.48,
+   "y": 21.91,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e195",
+   "kind": "panel",
+   "name": "LED panel Room 22-4",
+   "x": 17.48,
+   "y": 23.99,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e196",
+   "kind": "panel",
+   "name": "LED panel Room 22-5",
+   "x": 17.48,
+   "y": 26.07,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e197",
+   "kind": "panel",
+   "name": "LED panel Room 22-6",
+   "x": 17.48,
+   "y": 28.16,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e198",
+   "kind": "panel",
+   "name": "LED panel Room 22-7",
+   "x": 19.84,
+   "y": 17.74,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e199",
+   "kind": "panel",
+   "name": "LED panel Room 22-8",
+   "x": 19.84,
+   "y": 19.82,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e200",
+   "kind": "panel",
+   "name": "LED panel Room 22-9",
+   "x": 19.84,
+   "y": 21.91,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e201",
+   "kind": "panel",
+   "name": "LED panel Room 22-10",
+   "x": 19.84,
+   "y": 23.99,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e202",
+   "kind": "panel",
+   "name": "LED panel Room 22-11",
+   "x": 19.84,
+   "y": 26.07,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e203",
+   "kind": "panel",
+   "name": "LED panel Room 22-12",
+   "x": 19.84,
+   "y": 28.16,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e204",
+   "kind": "panel",
+   "name": "LED panel Room 22-13",
+   "x": 22.2,
+   "y": 17.74,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e205",
+   "kind": "panel",
+   "name": "LED panel Room 22-14",
+   "x": 22.2,
+   "y": 19.82,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e206",
+   "kind": "panel",
+   "name": "LED panel Room 22-15",
+   "x": 22.2,
+   "y": 21.91,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e207",
+   "kind": "panel",
+   "name": "LED panel Room 22-16",
+   "x": 22.2,
+   "y": 23.99,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e208",
+   "kind": "panel",
+   "name": "LED panel Room 22-17",
+   "x": 22.2,
+   "y": 26.07,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e209",
+   "kind": "panel",
+   "name": "LED panel Room 22-18",
+   "x": 22.2,
+   "y": 28.16,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e210",
+   "kind": "panel",
+   "name": "LED panel Room 22-19",
+   "x": 24.56,
+   "y": 17.74,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e211",
+   "kind": "panel",
+   "name": "LED panel Room 22-20",
+   "x": 24.56,
+   "y": 19.82,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e212",
+   "kind": "panel",
+   "name": "LED panel Room 22-21",
+   "x": 24.56,
+   "y": 21.91,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e213",
+   "kind": "panel",
+   "name": "LED panel Room 22-22",
+   "x": 24.56,
+   "y": 23.99,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e214",
+   "kind": "panel",
+   "name": "LED panel Room 22-23",
+   "x": 24.56,
+   "y": 26.07,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e215",
+   "kind": "panel",
+   "name": "LED panel Room 22-24",
+   "x": 24.56,
+   "y": 28.16,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e216",
+   "kind": "panel",
+   "name": "LED panel Room 22-25",
+   "x": 26.92,
+   "y": 17.74,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e217",
+   "kind": "panel",
+   "name": "LED panel Room 22-26",
+   "x": 26.92,
+   "y": 19.82,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e218",
+   "kind": "panel",
+   "name": "LED panel Room 22-27",
+   "x": 26.92,
+   "y": 21.91,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e219",
+   "kind": "panel",
+   "name": "LED panel Room 22-28",
+   "x": 26.92,
+   "y": 23.99,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e220",
+   "kind": "panel",
+   "name": "LED panel Room 22-29",
+   "x": 26.92,
+   "y": 26.07,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e221",
+   "kind": "panel",
+   "name": "LED panel Room 22-30",
+   "x": 26.92,
+   "y": 28.16,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000
+  },
+  {
+   "id": "e222",
+   "kind": "pir",
+   "name": "PIR Room 22-1",
+   "x": 19.55,
+   "y": 19.82,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "e223",
+   "kind": "pir",
+   "name": "PIR Room 22-2",
+   "x": 19.55,
+   "y": 26.07,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "e224",
+   "kind": "pir",
+   "name": "PIR Room 22-3",
+   "x": 25.45,
+   "y": 19.82,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "e225",
+   "kind": "pir",
+   "name": "PIR Room 22-4",
+   "x": 25.45,
+   "y": 26.07,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0
+  },
+  {
+   "id": "h22",
+   "kind": "hvac",
+   "name": "AC-022",
+   "family": "package",
+   "iface": "relay",
+   "role": "duty",
+   "rotZ": -91,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-022",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 22",
+    "Type": "Package unit",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "90000",
+    "TR": "7.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "channel": "A",
+   "x": 16.5,
+   "y": 23.05,
+   "z": 2.3
+  },
+  {
+   "id": "t21",
+   "kind": "tsensor",
+   "name": "Temp Room 22",
+   "x": 24.18,
+   "y": 28.73,
+   "z": 1.5,
+   "rotZ": 0
+  },
+  {
+   "id": "e226",
+   "kind": "controller",
+   "name": "BMS-CTRL-23",
+   "x": 24.75,
+   "y": 30.2,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e227",
+   "kind": "downlight",
+   "name": "Downlight Room 23-1",
+   "x": 25,
+   "y": 30.7,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e226",
+   "zone": "room"
+  },
+  {
+   "id": "e228",
+   "kind": "pir",
+   "name": "PIR Room 23",
+   "x": 25.3,
+   "y": 30.7,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e226",
+   "zone": "room"
+  },
+  {
+   "id": "e229",
+   "kind": "controller",
+   "name": "BMS-CTRL-24",
+   "x": 26.67,
+   "y": 31.08,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e230",
+   "kind": "downlight",
+   "name": "Downlight Room 24-1",
+   "x": 26.12,
+   "y": 31.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e229",
+   "zone": "room"
+  },
+  {
+   "id": "e231",
+   "kind": "downlight",
+   "name": "Downlight Room 24-2",
+   "x": 27.38,
+   "y": 31.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e229",
+   "zone": "room"
+  },
+  {
+   "id": "e232",
+   "kind": "pir",
+   "name": "PIR Room 24",
+   "x": 27.05,
+   "y": 31.05,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e229",
+   "zone": "room"
+  },
+  {
+   "id": "h23",
+   "kind": "hvac",
+   "name": "AC-023",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": -182,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-023",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 24",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "9000",
+    "TR": "0.8",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e229",
+   "channel": "A",
+   "x": 26.75,
+   "y": 32,
+   "z": 2.3
+  },
+  {
+   "id": "t22",
+   "kind": "tsensor",
+   "name": "Temp Room 24",
+   "x": 26.67,
+   "y": 31.08,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e229"
+  },
+  {
+   "id": "e233",
+   "kind": "controller",
+   "name": "BMS-CTRL-25",
+   "x": 27.75,
+   "y": 35.14,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e234",
+   "kind": "panel",
+   "name": "LED panel Room 25-1",
+   "x": 26.12,
+   "y": 33.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e233",
+   "zone": "room"
+  },
+  {
+   "id": "e235",
+   "kind": "panel",
+   "name": "LED panel Room 25-2",
+   "x": 26.12,
+   "y": 35.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e233",
+   "zone": "room"
+  },
+  {
+   "id": "e236",
+   "kind": "panel",
+   "name": "LED panel Room 25-3",
+   "x": 27.38,
+   "y": 33.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e233",
+   "zone": "room"
+  },
+  {
+   "id": "e237",
+   "kind": "panel",
+   "name": "LED panel Room 25-4",
+   "x": 27.38,
+   "y": 35.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e233",
+   "zone": "room"
+  },
+  {
+   "id": "e238",
+   "kind": "pir",
+   "name": "PIR Room 25",
+   "x": 27.05,
+   "y": 34.1,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e233",
+   "zone": "room"
+  },
+  {
+   "id": "h24",
+   "kind": "hvac",
+   "name": "AC-024",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": -90,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-024",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 25",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "9000",
+    "TR": "0.8",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e233",
+   "channel": "A",
+   "x": 25.55,
+   "y": 34.1,
+   "z": 2.3
+  },
+  {
+   "id": "t23",
+   "kind": "tsensor",
+   "name": "Temp Room 25",
+   "x": 27.75,
+   "y": 35.14,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e233"
+  },
+  {
+   "id": "e239",
+   "kind": "controller",
+   "name": "BMS-CTRL-26",
+   "x": 25.65,
+   "y": 38.35,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e240",
+   "kind": "panel",
+   "name": "LED panel Room 26-1",
+   "x": 24.02,
+   "y": 37.23,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e239",
+   "zone": "room"
+  },
+  {
+   "id": "e241",
+   "kind": "panel",
+   "name": "LED panel Room 26-2",
+   "x": 24.02,
+   "y": 39.48,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e239",
+   "zone": "room"
+  },
+  {
+   "id": "e242",
+   "kind": "panel",
+   "name": "LED panel Room 26-3",
+   "x": 25.65,
+   "y": 37.23,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e239",
+   "zone": "room"
+  },
+  {
+   "id": "e243",
+   "kind": "panel",
+   "name": "LED panel Room 26-4",
+   "x": 25.65,
+   "y": 39.48,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e239",
+   "zone": "room"
+  },
+  {
+   "id": "e244",
+   "kind": "panel",
+   "name": "LED panel Room 26-5",
+   "x": 27.28,
+   "y": 37.23,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e239",
+   "zone": "room"
+  },
+  {
+   "id": "e245",
+   "kind": "panel",
+   "name": "LED panel Room 26-6",
+   "x": 27.28,
+   "y": 39.48,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e239",
+   "zone": "room"
+  },
+  {
+   "id": "e246",
+   "kind": "pir",
+   "name": "PIR Room 26",
+   "x": 25.95,
+   "y": 38.35,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e239",
+   "zone": "room"
+  },
+  {
+   "id": "h25",
+   "kind": "hvac",
+   "name": "AC-025",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-025",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 26",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "18000",
+    "TR": "1.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e239",
+   "channel": "A",
+   "x": 25.65,
+   "y": 36.15,
+   "z": 2.3
+  },
+  {
+   "id": "t24",
+   "kind": "tsensor",
+   "name": "Temp Room 26",
+   "x": 25.65,
+   "y": 38.35,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e239"
+  },
+  {
+   "id": "e247",
+   "kind": "controller",
+   "name": "BMS-CTRL-27",
+   "x": 34.55,
+   "y": 29.99,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e248",
+   "kind": "panel",
+   "name": "LED panel Room 27-1",
+   "x": 30.15,
+   "y": 27.47,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "e249",
+   "kind": "panel",
+   "name": "LED panel Room 27-2",
+   "x": 30.15,
+   "y": 29.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "e250",
+   "kind": "panel",
+   "name": "LED panel Room 27-3",
+   "x": 30.15,
+   "y": 30.93,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "e251",
+   "kind": "panel",
+   "name": "LED panel Room 27-4",
+   "x": 32.25,
+   "y": 27.47,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "e252",
+   "kind": "panel",
+   "name": "LED panel Room 27-5",
+   "x": 32.25,
+   "y": 29.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "e253",
+   "kind": "panel",
+   "name": "LED panel Room 27-6",
+   "x": 32.25,
+   "y": 30.93,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "e254",
+   "kind": "panel",
+   "name": "LED panel Room 27-7",
+   "x": 34.35,
+   "y": 27.47,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "e255",
+   "kind": "panel",
+   "name": "LED panel Room 27-8",
+   "x": 34.35,
+   "y": 29.2,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "e256",
+   "kind": "panel",
+   "name": "LED panel Room 27-9",
+   "x": 34.35,
+   "y": 30.93,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "e257",
+   "kind": "pir",
+   "name": "PIR Room 27",
+   "x": 32.55,
+   "y": 29.2,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e247",
+   "zone": "room"
+  },
+  {
+   "id": "h26",
+   "kind": "hvac",
+   "name": "AC-026",
+   "family": "split",
+   "iface": "ir",
+   "role": "duty",
+   "rotZ": -1,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-026",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 27",
+    "Type": "Split wall",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "18000",
+    "TR": "1.5",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e247",
+   "channel": "A",
+   "x": 32.25,
+   "y": 26.9,
+   "z": 2.3
+  },
+  {
+   "id": "t25",
+   "kind": "tsensor",
+   "name": "Temp Room 27",
+   "x": 34.55,
+   "y": 29.99,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e247"
+  },
+  {
+   "id": "e258",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-1",
+   "x": 15.05,
+   "y": 5.95,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e31",
+   "zone": "cor"
+  },
+  {
+   "id": "e259",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-2",
+   "x": 15.05,
+   "y": 9.05,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600
+  },
+  {
+   "id": "e260",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-3",
+   "x": 15.05,
+   "y": 12.15,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600
+  },
+  {
+   "id": "e261",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-4",
+   "x": 15.15,
+   "y": 15.15,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e52",
+   "zone": "cor"
+  },
+  {
+   "id": "e262",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-5",
+   "x": 15.05,
+   "y": 18.15,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e52",
+   "zone": "cor"
+  },
+  {
+   "id": "e263",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-6",
+   "x": 18.05,
+   "y": 15.95,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e52",
+   "zone": "cor"
+  },
+  {
+   "id": "e264",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-7",
+   "x": 28.35,
+   "y": 6.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e80",
+   "zone": "cor"
+  },
+  {
+   "id": "e265",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-8",
+   "x": 15.15,
+   "y": 21.15,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e120",
+   "zone": "cor"
+  },
+  {
+   "id": "e266",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-9",
+   "x": 21.05,
+   "y": 15.85,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e60",
+   "zone": "cor"
+  },
+  {
+   "id": "e267",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-10",
+   "x": 28.35,
+   "y": 9.55,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e72",
+   "zone": "cor"
+  },
+  {
+   "id": "e268",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-11",
+   "x": 15.05,
+   "y": 24.15,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e120",
+   "zone": "cor"
+  },
+  {
+   "id": "e269",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-12",
+   "x": 24.05,
+   "y": 15.95,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e68",
+   "zone": "cor"
+  },
+  {
+   "id": "e270",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-13",
+   "x": 28.45,
+   "y": 12.55,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e88",
+   "zone": "cor"
+  },
+  {
+   "id": "e271",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-14",
+   "x": 15.15,
+   "y": 27.15,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e128",
+   "zone": "cor"
+  },
+  {
+   "id": "e272",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-15",
+   "x": 27.05,
+   "y": 15.85,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e68",
+   "zone": "cor"
+  },
+  {
+   "id": "e273",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-16",
+   "x": 20.55,
+   "y": 29.55,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e140",
+   "zone": "cor"
+  },
+  {
+   "id": "e274",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-17",
+   "x": 28.55,
+   "y": 21.85,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e112",
+   "zone": "cor"
+  },
+  {
+   "id": "e275",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-18",
+   "x": 23.65,
+   "y": 29.55,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e191",
+   "zone": "cor"
+  },
+  {
+   "id": "e276",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-19",
+   "x": 28.55,
+   "y": 24.95,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e112",
+   "zone": "cor"
+  },
+  {
+   "id": "e277",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-20",
+   "x": 26.65,
+   "y": 29.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e229",
+   "zone": "cor"
+  },
+  {
+   "id": "e278",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-21",
+   "x": 28.55,
+   "y": 31.85,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e229",
+   "zone": "cor"
+  },
+  {
+   "id": "e279",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-22",
+   "x": 28.65,
+   "y": 34.85,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e233",
+   "zone": "cor"
+  },
+  {
+   "id": "e280",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-23",
+   "x": 28.55,
+   "y": 37.85,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e233",
+   "zone": "cor"
+  },
+  {
+   "id": "e281",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-24",
+   "x": 28.65,
+   "y": 40.85,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e147",
+   "zone": "cor"
+  },
+  {
+   "id": "e282",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-25",
+   "x": 28.55,
+   "y": 43.85,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e176",
+   "zone": "cor"
+  },
+  {
+   "id": "e283",
+   "kind": "downlight",
+   "name": "Downlight Corridor 1-26",
+   "x": 28.65,
+   "y": 46.85,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 18,
+   "lumens": 1600,
+   "ctrl": "e176",
+   "zone": "cor"
+  },
+  {
+   "id": "e284",
+   "kind": "pir",
+   "name": "PIR Corridor 1-1",
+   "x": 15.05,
+   "y": 5.95,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e31",
+   "zone": "cor"
+  },
+  {
+   "id": "e285",
+   "kind": "pir",
+   "name": "PIR Corridor 1-2",
+   "x": 15.05,
+   "y": 15.05,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e52",
+   "zone": "cor"
+  },
+  {
+   "id": "e286",
+   "kind": "pir",
+   "name": "PIR Corridor 1-3",
+   "x": 28.35,
+   "y": 6.45,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e80",
+   "zone": "cor"
+  },
+  {
+   "id": "e287",
+   "kind": "pir",
+   "name": "PIR Corridor 1-4",
+   "x": 15.15,
+   "y": 24.05,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e120",
+   "zone": "cor"
+  },
+  {
+   "id": "e288",
+   "kind": "pir",
+   "name": "PIR Corridor 1-5",
+   "x": 24.05,
+   "y": 15.85,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e68",
+   "zone": "cor"
+  },
+  {
+   "id": "e289",
+   "kind": "pir",
+   "name": "PIR Corridor 1-6",
+   "x": 28.55,
+   "y": 23.65,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e112",
+   "zone": "cor"
+  },
+  {
+   "id": "e290",
+   "kind": "pir",
+   "name": "PIR Corridor 1-7",
+   "x": 28.55,
+   "y": 32.75,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e229",
+   "zone": "cor"
+  },
+  {
+   "id": "e291",
+   "kind": "pir",
+   "name": "PIR Corridor 1-8",
+   "x": 28.65,
+   "y": 41.75,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e147",
+   "zone": "cor"
+  },
+  {
+   "id": "e293",
+   "kind": "controller",
+   "name": "BMS-CTRL-28",
+   "x": -15.77,
+   "y": -9.35,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e294",
+   "kind": "panel",
+   "name": "LED panel Room 29-1",
+   "x": -30.05,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e295",
+   "kind": "panel",
+   "name": "LED panel Room 29-2",
+   "x": -30.05,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e296",
+   "kind": "panel",
+   "name": "LED panel Room 29-3",
+   "x": -30.05,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e297",
+   "kind": "panel",
+   "name": "LED panel Room 29-4",
+   "x": -30.05,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e298",
+   "kind": "panel",
+   "name": "LED panel Room 29-5",
+   "x": -30.05,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e299",
+   "kind": "panel",
+   "name": "LED panel Room 29-6",
+   "x": -30.05,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e300",
+   "kind": "panel",
+   "name": "LED panel Room 29-7",
+   "x": -30.05,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e301",
+   "kind": "panel",
+   "name": "LED panel Room 29-8",
+   "x": -30.05,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e302",
+   "kind": "panel",
+   "name": "LED panel Room 29-9",
+   "x": -30.05,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e303",
+   "kind": "panel",
+   "name": "LED panel Room 29-10",
+   "x": -30.05,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e304",
+   "kind": "panel",
+   "name": "LED panel Room 29-11",
+   "x": -27.94,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e305",
+   "kind": "panel",
+   "name": "LED panel Room 29-12",
+   "x": -27.94,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e306",
+   "kind": "panel",
+   "name": "LED panel Room 29-13",
+   "x": -27.94,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e307",
+   "kind": "panel",
+   "name": "LED panel Room 29-14",
+   "x": -27.94,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e308",
+   "kind": "panel",
+   "name": "LED panel Room 29-15",
+   "x": -27.94,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e309",
+   "kind": "panel",
+   "name": "LED panel Room 29-16",
+   "x": -27.94,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e310",
+   "kind": "panel",
+   "name": "LED panel Room 29-17",
+   "x": -27.94,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e311",
+   "kind": "panel",
+   "name": "LED panel Room 29-18",
+   "x": -27.94,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e312",
+   "kind": "panel",
+   "name": "LED panel Room 29-19",
+   "x": -27.94,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e313",
+   "kind": "panel",
+   "name": "LED panel Room 29-20",
+   "x": -27.94,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e314",
+   "kind": "panel",
+   "name": "LED panel Room 29-21",
+   "x": -25.83,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e315",
+   "kind": "panel",
+   "name": "LED panel Room 29-22",
+   "x": -25.83,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e316",
+   "kind": "panel",
+   "name": "LED panel Room 29-23",
+   "x": -25.83,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e317",
+   "kind": "panel",
+   "name": "LED panel Room 29-24",
+   "x": -25.83,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e318",
+   "kind": "panel",
+   "name": "LED panel Room 29-25",
+   "x": -25.83,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e319",
+   "kind": "panel",
+   "name": "LED panel Room 29-26",
+   "x": -25.83,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e320",
+   "kind": "panel",
+   "name": "LED panel Room 29-27",
+   "x": -25.83,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e321",
+   "kind": "panel",
+   "name": "LED panel Room 29-28",
+   "x": -25.83,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e322",
+   "kind": "panel",
+   "name": "LED panel Room 29-29",
+   "x": -25.83,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e323",
+   "kind": "panel",
+   "name": "LED panel Room 29-30",
+   "x": -25.83,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e324",
+   "kind": "panel",
+   "name": "LED panel Room 29-31",
+   "x": -23.71,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e325",
+   "kind": "panel",
+   "name": "LED panel Room 29-32",
+   "x": -23.71,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e326",
+   "kind": "panel",
+   "name": "LED panel Room 29-33",
+   "x": -23.71,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e327",
+   "kind": "panel",
+   "name": "LED panel Room 29-34",
+   "x": -23.71,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e328",
+   "kind": "panel",
+   "name": "LED panel Room 29-35",
+   "x": -23.71,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e329",
+   "kind": "panel",
+   "name": "LED panel Room 29-36",
+   "x": -23.71,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e330",
+   "kind": "panel",
+   "name": "LED panel Room 29-37",
+   "x": -23.71,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e331",
+   "kind": "panel",
+   "name": "LED panel Room 29-38",
+   "x": -23.71,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e332",
+   "kind": "panel",
+   "name": "LED panel Room 29-39",
+   "x": -23.71,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e333",
+   "kind": "panel",
+   "name": "LED panel Room 29-40",
+   "x": -23.71,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e334",
+   "kind": "panel",
+   "name": "LED panel Room 29-41",
+   "x": -21.61,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e335",
+   "kind": "panel",
+   "name": "LED panel Room 29-42",
+   "x": -21.61,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e336",
+   "kind": "panel",
+   "name": "LED panel Room 29-43",
+   "x": -21.61,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e337",
+   "kind": "panel",
+   "name": "LED panel Room 29-44",
+   "x": -21.61,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e338",
+   "kind": "panel",
+   "name": "LED panel Room 29-45",
+   "x": -21.61,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e339",
+   "kind": "panel",
+   "name": "LED panel Room 29-46",
+   "x": -21.61,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e340",
+   "kind": "panel",
+   "name": "LED panel Room 29-47",
+   "x": -21.61,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e341",
+   "kind": "panel",
+   "name": "LED panel Room 29-48",
+   "x": -21.61,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e342",
+   "kind": "panel",
+   "name": "LED panel Room 29-49",
+   "x": -21.61,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e343",
+   "kind": "panel",
+   "name": "LED panel Room 29-50",
+   "x": -21.61,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e344",
+   "kind": "panel",
+   "name": "LED panel Room 29-51",
+   "x": -19.5,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e345",
+   "kind": "panel",
+   "name": "LED panel Room 29-52",
+   "x": -19.5,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e346",
+   "kind": "panel",
+   "name": "LED panel Room 29-53",
+   "x": -19.5,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e347",
+   "kind": "panel",
+   "name": "LED panel Room 29-54",
+   "x": -19.5,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e348",
+   "kind": "panel",
+   "name": "LED panel Room 29-55",
+   "x": -19.5,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e349",
+   "kind": "panel",
+   "name": "LED panel Room 29-56",
+   "x": -19.5,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e350",
+   "kind": "panel",
+   "name": "LED panel Room 29-57",
+   "x": -19.5,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e351",
+   "kind": "panel",
+   "name": "LED panel Room 29-58",
+   "x": -19.5,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e352",
+   "kind": "panel",
+   "name": "LED panel Room 29-59",
+   "x": -19.5,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e353",
+   "kind": "panel",
+   "name": "LED panel Room 29-60",
+   "x": -19.5,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e354",
+   "kind": "panel",
+   "name": "LED panel Room 29-61",
+   "x": -17.39,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e355",
+   "kind": "panel",
+   "name": "LED panel Room 29-62",
+   "x": -17.39,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e356",
+   "kind": "panel",
+   "name": "LED panel Room 29-63",
+   "x": -17.39,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e357",
+   "kind": "panel",
+   "name": "LED panel Room 29-64",
+   "x": -17.39,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e358",
+   "kind": "panel",
+   "name": "LED panel Room 29-65",
+   "x": -17.39,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e359",
+   "kind": "panel",
+   "name": "LED panel Room 29-66",
+   "x": -17.39,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e360",
+   "kind": "panel",
+   "name": "LED panel Room 29-67",
+   "x": -17.39,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e361",
+   "kind": "panel",
+   "name": "LED panel Room 29-68",
+   "x": -17.39,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e362",
+   "kind": "panel",
+   "name": "LED panel Room 29-69",
+   "x": -17.39,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e363",
+   "kind": "panel",
+   "name": "LED panel Room 29-70",
+   "x": -17.39,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e364",
+   "kind": "panel",
+   "name": "LED panel Room 29-71",
+   "x": -15.28,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e365",
+   "kind": "panel",
+   "name": "LED panel Room 29-72",
+   "x": -15.28,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e366",
+   "kind": "panel",
+   "name": "LED panel Room 29-73",
+   "x": -15.28,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e367",
+   "kind": "panel",
+   "name": "LED panel Room 29-74",
+   "x": -15.28,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e368",
+   "kind": "panel",
+   "name": "LED panel Room 29-75",
+   "x": -15.28,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e369",
+   "kind": "panel",
+   "name": "LED panel Room 29-76",
+   "x": -15.28,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e370",
+   "kind": "panel",
+   "name": "LED panel Room 29-77",
+   "x": -15.28,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e371",
+   "kind": "panel",
+   "name": "LED panel Room 29-78",
+   "x": -15.28,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e372",
+   "kind": "panel",
+   "name": "LED panel Room 29-79",
+   "x": -15.28,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e373",
+   "kind": "panel",
+   "name": "LED panel Room 29-80",
+   "x": -15.28,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e374",
+   "kind": "panel",
+   "name": "LED panel Room 29-81",
+   "x": -13.16,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e375",
+   "kind": "panel",
+   "name": "LED panel Room 29-82",
+   "x": -13.16,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e376",
+   "kind": "panel",
+   "name": "LED panel Room 29-83",
+   "x": -13.16,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e377",
+   "kind": "panel",
+   "name": "LED panel Room 29-84",
+   "x": -13.16,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e378",
+   "kind": "panel",
+   "name": "LED panel Room 29-85",
+   "x": -13.16,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e379",
+   "kind": "panel",
+   "name": "LED panel Room 29-86",
+   "x": -13.16,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e380",
+   "kind": "panel",
+   "name": "LED panel Room 29-87",
+   "x": -13.16,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e381",
+   "kind": "panel",
+   "name": "LED panel Room 29-88",
+   "x": -13.16,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e382",
+   "kind": "panel",
+   "name": "LED panel Room 29-89",
+   "x": -13.16,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e383",
+   "kind": "panel",
+   "name": "LED panel Room 29-90",
+   "x": -13.16,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e384",
+   "kind": "panel",
+   "name": "LED panel Room 29-91",
+   "x": -11.05,
+   "y": -8.54,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e385",
+   "kind": "panel",
+   "name": "LED panel Room 29-92",
+   "x": -11.05,
+   "y": -6.43,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e386",
+   "kind": "panel",
+   "name": "LED panel Room 29-93",
+   "x": -11.05,
+   "y": -4.32,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e387",
+   "kind": "panel",
+   "name": "LED panel Room 29-94",
+   "x": -11.05,
+   "y": -2.21,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e388",
+   "kind": "panel",
+   "name": "LED panel Room 29-95",
+   "x": -11.05,
+   "y": -0.1,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e389",
+   "kind": "panel",
+   "name": "LED panel Room 29-96",
+   "x": -11.05,
+   "y": 2.01,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e390",
+   "kind": "panel",
+   "name": "LED panel Room 29-97",
+   "x": -11.05,
+   "y": 4.12,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e391",
+   "kind": "panel",
+   "name": "LED panel Room 29-98",
+   "x": -11.05,
+   "y": 6.22,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e392",
+   "kind": "panel",
+   "name": "LED panel Room 29-99",
+   "x": -11.05,
+   "y": 8.34,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e393",
+   "kind": "panel",
+   "name": "LED panel Room 29-100",
+   "x": -11.05,
+   "y": 10.45,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e394",
+   "kind": "pir",
+   "name": "PIR Room 29-1",
+   "x": -28.16,
+   "y": -6.96,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e395",
+   "kind": "pir",
+   "name": "PIR Room 29-2",
+   "x": -28.16,
+   "y": -1.69,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e396",
+   "kind": "pir",
+   "name": "PIR Room 29-3",
+   "x": -28.16,
+   "y": 3.59,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e397",
+   "kind": "pir",
+   "name": "PIR Room 29-4",
+   "x": -28.16,
+   "y": 8.86,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e398",
+   "kind": "pir",
+   "name": "PIR Room 29-5",
+   "x": -22.89,
+   "y": -6.96,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e399",
+   "kind": "pir",
+   "name": "PIR Room 29-6",
+   "x": -22.89,
+   "y": -1.69,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e400",
+   "kind": "pir",
+   "name": "PIR Room 29-7",
+   "x": -22.89,
+   "y": 3.59,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e401",
+   "kind": "pir",
+   "name": "PIR Room 29-8",
+   "x": -22.89,
+   "y": 8.86,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e402",
+   "kind": "pir",
+   "name": "PIR Room 29-9",
+   "x": -17.61,
+   "y": -6.96,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e403",
+   "kind": "pir",
+   "name": "PIR Room 29-10",
+   "x": -17.61,
+   "y": -1.69,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e404",
+   "kind": "pir",
+   "name": "PIR Room 29-11",
+   "x": -17.61,
+   "y": 3.59,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e405",
+   "kind": "pir",
+   "name": "PIR Room 29-12",
+   "x": -17.61,
+   "y": 8.86,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e406",
+   "kind": "pir",
+   "name": "PIR Room 29-13",
+   "x": -12.34,
+   "y": -6.96,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e407",
+   "kind": "pir",
+   "name": "PIR Room 29-14",
+   "x": -12.34,
+   "y": -1.69,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e408",
+   "kind": "pir",
+   "name": "PIR Room 29-15",
+   "x": -12.34,
+   "y": 3.59,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "e409",
+   "kind": "pir",
+   "name": "PIR Room 29-16",
+   "x": -12.34,
+   "y": 8.86,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e293",
+   "zone": "room"
+  },
+  {
+   "id": "h27",
+   "kind": "hvac",
+   "name": "AC-027",
+   "family": "package",
+   "iface": "relay",
+   "role": "duty",
+   "rotZ": -90,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-027",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 29",
+    "Type": "Package unit",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "120000",
+    "TR": "10.0",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e293",
+   "channel": "A",
+   "x": -31,
+   "y": 0.95,
+   "z": 2.3
+  },
+  {
+   "id": "h28",
+   "kind": "hvac",
+   "name": "AC-028",
+   "family": "package",
+   "iface": "relay",
+   "role": "duty",
+   "rotZ": -180,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-028",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 29",
+    "Type": "Package unit",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "120000",
+    "TR": "10.0",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e293",
+   "channel": "B",
+   "x": -20.55,
+   "y": 11.4,
+   "z": 2.3
+  },
+  {
+   "id": "t26",
+   "kind": "tsensor",
+   "name": "Temp Room 29",
+   "x": -15.77,
+   "y": -9.35,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e293"
+  },
+  {
+   "id": "e410",
+   "kind": "controller",
+   "name": "BMS-CTRL-29",
+   "x": 4.95,
+   "y": 21.09,
+   "z": 1.5,
+   "rotZ": 0,
+   "gpio": {
+    "room": 16,
+    "r": 15,
+    "g": 17,
+    "b": 18,
+    "pirRoom": 5,
+    "pirCor": 6
+   },
+   "stripColor": "#ffffff"
+  },
+  {
+   "id": "e411",
+   "kind": "panel",
+   "name": "LED panel Room 30-1",
+   "x": 5.62,
+   "y": 17.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e412",
+   "kind": "panel",
+   "name": "LED panel Room 30-2",
+   "x": 5.62,
+   "y": 19.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e413",
+   "kind": "panel",
+   "name": "LED panel Room 30-3",
+   "x": 5.62,
+   "y": 21.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e414",
+   "kind": "panel",
+   "name": "LED panel Room 30-4",
+   "x": 5.62,
+   "y": 23.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e415",
+   "kind": "panel",
+   "name": "LED panel Room 30-5",
+   "x": 5.62,
+   "y": 25.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e416",
+   "kind": "panel",
+   "name": "LED panel Room 30-6",
+   "x": 5.8,
+   "y": 27.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e417",
+   "kind": "panel",
+   "name": "LED panel Room 30-7",
+   "x": 7.48,
+   "y": 17.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e418",
+   "kind": "panel",
+   "name": "LED panel Room 30-8",
+   "x": 7.48,
+   "y": 19.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e419",
+   "kind": "panel",
+   "name": "LED panel Room 30-9",
+   "x": 7.48,
+   "y": 21.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e420",
+   "kind": "panel",
+   "name": "LED panel Room 30-10",
+   "x": 7.48,
+   "y": 23.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e421",
+   "kind": "panel",
+   "name": "LED panel Room 30-11",
+   "x": 7.48,
+   "y": 25.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e422",
+   "kind": "panel",
+   "name": "LED panel Room 30-12",
+   "x": 7.48,
+   "y": 27.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e423",
+   "kind": "panel",
+   "name": "LED panel Room 30-13",
+   "x": 9.33,
+   "y": 17.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e424",
+   "kind": "panel",
+   "name": "LED panel Room 30-14",
+   "x": 9.33,
+   "y": 19.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e425",
+   "kind": "panel",
+   "name": "LED panel Room 30-15",
+   "x": 9.33,
+   "y": 21.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e426",
+   "kind": "panel",
+   "name": "LED panel Room 30-16",
+   "x": 9.33,
+   "y": 23.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e427",
+   "kind": "panel",
+   "name": "LED panel Room 30-17",
+   "x": 9.33,
+   "y": 25.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e428",
+   "kind": "panel",
+   "name": "LED panel Room 30-18",
+   "x": 9.33,
+   "y": 27.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e429",
+   "kind": "panel",
+   "name": "LED panel Room 30-19",
+   "x": 11.18,
+   "y": 17.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e430",
+   "kind": "panel",
+   "name": "LED panel Room 30-20",
+   "x": 11.18,
+   "y": 19.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e431",
+   "kind": "panel",
+   "name": "LED panel Room 30-21",
+   "x": 11.18,
+   "y": 21.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e432",
+   "kind": "panel",
+   "name": "LED panel Room 30-22",
+   "x": 11.18,
+   "y": 23.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e433",
+   "kind": "panel",
+   "name": "LED panel Room 30-23",
+   "x": 11.18,
+   "y": 25.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e434",
+   "kind": "panel",
+   "name": "LED panel Room 30-24",
+   "x": 11.18,
+   "y": 27.6,
+   "z": 2.97,
+   "rotZ": 0,
+   "watts": 40,
+   "lumens": 4000,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e435",
+   "kind": "pir",
+   "name": "PIR Room 30-1",
+   "x": 8.7,
+   "y": 19.6,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "e436",
+   "kind": "pir",
+   "name": "PIR Room 30-2",
+   "x": 8.7,
+   "y": 25.6,
+   "z": 2.95,
+   "mount": "ceiling",
+   "range": 5,
+   "fov": 360,
+   "rotZ": 0,
+   "ctrl": "e410",
+   "zone": "room"
+  },
+  {
+   "id": "h29",
+   "kind": "hvac",
+   "name": "AC-029",
+   "family": "ducted",
+   "iface": "relay",
+   "role": "duty",
+   "rotZ": 0,
+   "spec": {
+    "Sector": "",
+    "Sheet": "",
+    "Asset tag": "AC-029",
+    "Category": "HVAC",
+    "Business service": "",
+    "City": "",
+    "Facility sublocation": "Room 30",
+    "Type": "Split duct",
+    "Operation role": "Duty",
+    "Manufacturer": "",
+    "Model": "",
+    "Serial": "",
+    "BTU/h": "60000",
+    "TR": "5.0",
+    "Refrigerant (as written)": "",
+    "Refrigerant": "R410A",
+    "Charge (kg)": "",
+    "Installation date (as written)": "",
+    "Installation date": "",
+    "Age (years)": "",
+    "Age band": "",
+    "Condition (as written)": "",
+    "Condition": "Good",
+    "Top-up records": "",
+    "Top-ups counted": "",
+    "Priority score": ""
+   },
+   "ctrl": "e410",
+   "channel": "A",
+   "x": 8.4,
+   "y": 22.6,
+   "z": 2.3
+  },
+  {
+   "id": "t27",
+   "kind": "tsensor",
+   "name": "Temp Room 30",
+   "x": 4.95,
+   "y": 21.09,
+   "z": 1.5,
+   "rotZ": 0,
+   "ctrl": "e410"
+  }
+ ],
+ "model": null,
+ "settings": {
+  "security": true,
+  "tariff": "governmental",
+  "otherMonthlyKwh": 0,
+  "hvac": {
+   "setpoint": 23,
+   "band": 1,
+   "critical": 22,
+   "setback": false,
+   "unocc": 26,
+   "baseline": 20,
+   "baselineStandbyOn": true,
+   "outMin": 30,
+   "outMax": 44,
+   "minOn": 180,
+   "minOff": 180,
+   "rotateHours": 12,
+   "assist": 2,
+   "fanAuto": true
+  }
+ },
+ "people": [
+  {
+   "id": "g1",
+   "dept": "ME",
+   "home": "s18",
+   "count": 1,
+   "name": "ME Supervisor"
+  },
+  {
+   "id": "g2",
+   "dept": "ME",
+   "home": "s18",
+   "count": 15,
+   "name": "ME Employee"
+  },
+  {
+   "id": "g3",
+   "dept": "REC",
+   "home": "s27",
+   "count": 1,
+   "name": "Reception employee"
+  },
+  {
+   "id": "g4",
+   "dept": "MO",
+   "home": "s22",
+   "count": 1,
+   "name": "MO Supervisor"
+  },
+  {
+   "id": "g5",
+   "dept": "MO",
+   "home": "s22",
+   "count": 45,
+   "name": "MO Employee"
+  },
+  {
+   "id": "g6",
+   "dept": "CEW",
+   "home": "s1",
+   "count": 1,
+   "name": "CEW Supervisor"
+  },
+  {
+   "id": "g7",
+   "dept": "CEW",
+   "home": "s1",
+   "count": 15,
+   "name": "CEW Employee"
+  },
+  {
+   "id": "g8",
+   "dept": "MO",
+   "home": "s28",
+   "count": 15,
+   "name": "Environment MO Employees"
+  },
+  {
+   "id": "g13",
+   "dept": "REC",
+   "home": "s27",
+   "count": 2,
+   "name": ""
+  },
+  {
+   "id": "g14",
+   "dept": "OPS",
+   "home": "s22",
+   "count": 9,
+   "name": ""
+  },
+  {
+   "id": "g15",
+   "dept": "CLN",
+   "home": "c1",
+   "count": 4,
+   "name": ""
+  },
+  {
+   "id": "g16",
+   "dept": "RD",
+   "home": "s26",
+   "count": 1,
+   "name": "R&D Supervisor"
+  },
+  {
+   "id": "g17",
+   "dept": "RD",
+   "home": "s1",
+   "count": 6,
+   "name": "R&D Employees"
+  },
+  {
+   "id": "g18",
+   "dept": "CYBERSECURITY",
+   "home": "s20",
+   "count": 5,
+   "name": ""
+  },
+  {
+   "id": "g19",
+   "dept": "OPS",
+   "home": "s9",
+   "count": 5,
+   "name": ""
+  },
+  {
+   "id": "g9",
+   "dept": "MEDDIRECTORATEOFFICE",
+   "home": "s19",
+   "count": 2,
+   "name": ""
+  },
+  {
+   "id": "g10",
+   "dept": "WH",
+   "home": "s29",
+   "count": 15,
+   "name": ""
+  },
+  {
+   "id": "g11",
+   "dept": "ME",
+   "home": "s18",
+   "count": 1,
+   "name": "Aljawharah"
+  }
+ ],
+ "underlay": null,
+ "fire": {
+  "version": 1,
+  "items": [
+   {
+    "id": "f1",
+    "kind": "smoke",
+    "x": 7.15,
+    "y": 8.9
+   },
+   {
+    "id": "f2",
+    "kind": "smoke",
+    "x": 7.15,
+    "y": 14.1
+   },
+   {
+    "id": "f3",
+    "kind": "smoke",
+    "x": 12.05,
+    "y": 8.9
+   },
+   {
+    "id": "f4",
+    "kind": "smoke",
+    "x": 12.05,
+    "y": 14.1
+   },
+   {
+    "id": "f5",
+    "kind": "sprinkler",
+    "x": 6.33,
+    "y": 8.03
+   },
+   {
+    "id": "f6",
+    "kind": "sprinkler",
+    "x": 6.33,
+    "y": 11.5
+   },
+   {
+    "id": "f7",
+    "kind": "sprinkler",
+    "x": 6.33,
+    "y": 14.97
+   },
+   {
+    "id": "f8",
+    "kind": "sprinkler",
+    "x": 9.6,
+    "y": 8.03
+   },
+   {
+    "id": "f9",
+    "kind": "sprinkler",
+    "x": 9.6,
+    "y": 11.5
+   },
+   {
+    "id": "f10",
+    "kind": "sprinkler",
+    "x": 9.6,
+    "y": 14.97
+   },
+   {
+    "id": "f11",
+    "kind": "sprinkler",
+    "x": 12.87,
+    "y": 8.03
+   },
+   {
+    "id": "f12",
+    "kind": "sprinkler",
+    "x": 12.87,
+    "y": 11.5
+   },
+   {
+    "id": "f13",
+    "kind": "sprinkler",
+    "x": 12.87,
+    "y": 14.97
+   },
+   {
+    "id": "f14",
+    "kind": "sounder",
+    "x": 10.3,
+    "y": 11.9
+   },
+   {
+    "id": "f15",
+    "kind": "sounder",
+    "x": 7.65,
+    "y": 9.4
+   },
+   {
+    "id": "f16",
+    "kind": "sounder",
+    "x": 7.65,
+    "y": 14.6
+   },
+   {
+    "id": "f17",
+    "kind": "smoke",
+    "x": 17.9,
+    "y": 3.7
+   },
+   {
+    "id": "f18",
+    "kind": "sprinkler",
+    "x": 17.9,
+    "y": 2.5
+   },
+   {
+    "id": "f19",
+    "kind": "sprinkler",
+    "x": 17.9,
+    "y": 4.9
+   },
+   {
+    "id": "f20",
+    "kind": "sounder",
+    "x": 18.6,
+    "y": 4.1
+   },
+   {
+    "id": "f21",
+    "kind": "smoke",
+    "x": 17.93,
+    "y": 8.45
+   },
+   {
+    "id": "f22",
+    "kind": "smoke",
+    "x": 22.57,
+    "y": 8.45
+   },
+   {
+    "id": "f23",
+    "kind": "sprinkler",
+    "x": 17.15,
+    "y": 7.22
+   },
+   {
+    "id": "f24",
+    "kind": "sprinkler",
+    "x": 17.15,
+    "y": 9.68
+   },
+   {
+    "id": "f25",
+    "kind": "sprinkler",
+    "x": 20.25,
+    "y": 7.22
+   },
+   {
+    "id": "f26",
+    "kind": "sprinkler",
+    "x": 20.25,
+    "y": 9.68
+   },
+   {
+    "id": "f27",
+    "kind": "sprinkler",
+    "x": 23.35,
+    "y": 7.22
+   },
+   {
+    "id": "f28",
+    "kind": "sprinkler",
+    "x": 23.35,
+    "y": 9.68
+   },
+   {
+    "id": "f29",
+    "kind": "sounder",
+    "x": 20.95,
+    "y": 8.85
+   },
+   {
+    "id": "f30",
+    "kind": "smoke",
+    "x": 17.95,
+    "y": 13.1
+   },
+   {
+    "id": "f31",
+    "kind": "sprinkler",
+    "x": 17.95,
+    "y": 13.1
+   },
+   {
+    "id": "f32",
+    "kind": "sounder",
+    "x": 18.65,
+    "y": 13.5
+   },
+   {
+    "id": "f33",
+    "kind": "smoke",
+    "x": 22.55,
+    "y": 13.1
+   },
+   {
+    "id": "f34",
+    "kind": "sprinkler",
+    "x": 21.33,
+    "y": 13.1
+   },
+   {
+    "id": "f35",
+    "kind": "sprinkler",
+    "x": 23.77,
+    "y": 13.1
+   },
+   {
+    "id": "f36",
+    "kind": "sounder",
+    "x": 23.25,
+    "y": 13.5
+   },
+   {
+    "id": "f37",
+    "kind": "smoke",
+    "x": 26.4,
+    "y": 13.75
+   },
+   {
+    "id": "f38",
+    "kind": "sprinkler",
+    "x": 26.4,
+    "y": 13.75
+   },
+   {
+    "id": "f39",
+    "kind": "sounder",
+    "x": 27.1,
+    "y": 14.15
+   },
+   {
+    "id": "f40",
+    "kind": "smoke",
+    "x": 26.4,
+    "y": 9.05
+   },
+   {
+    "id": "f41",
+    "kind": "sprinkler",
+    "x": 26.4,
+    "y": 7.53
+   },
+   {
+    "id": "f42",
+    "kind": "sprinkler",
+    "x": 26.4,
+    "y": 10.57
+   },
+   {
+    "id": "f43",
+    "kind": "sounder",
+    "x": 27.1,
+    "y": 9.45
+   },
+   {
+    "id": "f44",
+    "kind": "smoke",
+    "x": 31.65,
+    "y": 8.15
+   },
+   {
+    "id": "f45",
+    "kind": "sprinkler",
+    "x": 30.32,
+    "y": 6.97
+   },
+   {
+    "id": "f46",
+    "kind": "sprinkler",
+    "x": 30.32,
+    "y": 9.32
+   },
+   {
+    "id": "f47",
+    "kind": "sprinkler",
+    "x": 32.97,
+    "y": 6.97
+   },
+   {
+    "id": "f48",
+    "kind": "sprinkler",
+    "x": 32.97,
+    "y": 9.32
+   },
+   {
+    "id": "f49",
+    "kind": "sounder",
+    "x": 32.35,
+    "y": 8.55
+   },
+   {
+    "id": "f50",
+    "kind": "smoke",
+    "x": 31.7,
+    "y": 12.95
+   },
+   {
+    "id": "f51",
+    "kind": "sprinkler",
+    "x": 30.4,
+    "y": 11.72
+   },
+   {
+    "id": "f52",
+    "kind": "sprinkler",
+    "x": 30.4,
+    "y": 14.18
+   },
+   {
+    "id": "f53",
+    "kind": "sprinkler",
+    "x": 33,
+    "y": 11.72
+   },
+   {
+    "id": "f54",
+    "kind": "sprinkler",
+    "x": 33,
+    "y": 14.18
+   },
+   {
+    "id": "f55",
+    "kind": "sounder",
+    "x": 32.4,
+    "y": 13.35
+   },
+   {
+    "id": "f56",
+    "kind": "smoke",
+    "x": 31.7,
+    "y": 17.35
+   },
+   {
+    "id": "f57",
+    "kind": "sprinkler",
+    "x": 30.4,
+    "y": 17.35
+   },
+   {
+    "id": "f58",
+    "kind": "sprinkler",
+    "x": 33,
+    "y": 17.35
+   },
+   {
+    "id": "f59",
+    "kind": "sounder",
+    "x": 32.4,
+    "y": 17.75
+   },
+   {
+    "id": "f60",
+    "kind": "smoke",
+    "x": 31.75,
+    "y": 20.85
+   },
+   {
+    "id": "f61",
+    "kind": "sprinkler",
+    "x": 30.47,
+    "y": 20.85
+   },
+   {
+    "id": "f62",
+    "kind": "sprinkler",
+    "x": 33.02,
+    "y": 20.85
+   },
+   {
+    "id": "f63",
+    "kind": "sounder",
+    "x": 32.45,
+    "y": 21.25
+   },
+   {
+    "id": "f64",
+    "kind": "smoke",
+    "x": 31.75,
+    "y": 24.5
+   },
+   {
+    "id": "f65",
+    "kind": "sprinkler",
+    "x": 30.43,
+    "y": 24.5
+   },
+   {
+    "id": "f66",
+    "kind": "sprinkler",
+    "x": 33.08,
+    "y": 24.5
+   },
+   {
+    "id": "f67",
+    "kind": "sounder",
+    "x": 32.45,
+    "y": 24.9
+   },
+   {
+    "id": "f68",
+    "kind": "smoke",
+    "x": 13.3,
+    "y": 20.75
+   },
+   {
+    "id": "f69",
+    "kind": "sprinkler",
+    "x": 13.3,
+    "y": 18.72
+   },
+   {
+    "id": "f70",
+    "kind": "sprinkler",
+    "x": 13.3,
+    "y": 22.77
+   },
+   {
+    "id": "f71",
+    "kind": "sounder",
+    "x": 14,
+    "y": 21.15
+   },
+   {
+    "id": "f72",
+    "kind": "smoke",
+    "x": 13.3,
+    "y": 26.6
+   },
+   {
+    "id": "f73",
+    "kind": "sprinkler",
+    "x": 13.3,
+    "y": 26.6
+   },
+   {
+    "id": "f74",
+    "kind": "sounder",
+    "x": 14,
+    "y": 27
+   },
+   {
+    "id": "f75",
+    "kind": "smoke",
+    "x": 16.15,
+    "y": 31.05
+   },
+   {
+    "id": "f76",
+    "kind": "sprinkler",
+    "x": 16.15,
+    "y": 31.05
+   },
+   {
+    "id": "f77",
+    "kind": "smoke",
+    "x": 19.8,
+    "y": 31.05
+   },
+   {
+    "id": "f78",
+    "kind": "sprinkler",
+    "x": 19.8,
+    "y": 31.05
+   },
+   {
+    "id": "f79",
+    "kind": "smoke",
+    "x": 22.5,
+    "y": 31.05
+   },
+   {
+    "id": "f80",
+    "kind": "sprinkler",
+    "x": 22.5,
+    "y": 31.05
+   },
+   {
+    "id": "f81",
+    "kind": "smoke",
+    "x": 31.9,
+    "y": 35.25
+   },
+   {
+    "id": "f82",
+    "kind": "smoke",
+    "x": 31.9,
+    "y": 42.15
+   },
+   {
+    "id": "f83",
+    "kind": "sprinkler",
+    "x": 30.6,
+    "y": 33.52
+   },
+   {
+    "id": "f84",
+    "kind": "sprinkler",
+    "x": 30.6,
+    "y": 36.98
+   },
+   {
+    "id": "f85",
+    "kind": "sprinkler",
+    "x": 30.6,
+    "y": 40.42
+   },
+   {
+    "id": "f86",
+    "kind": "sprinkler",
+    "x": 33.2,
+    "y": 33.52
+   },
+   {
+    "id": "f87",
+    "kind": "sprinkler",
+    "x": 33.2,
+    "y": 36.98
+   },
+   {
+    "id": "f88",
+    "kind": "sprinkler",
+    "x": 33.2,
+    "y": 40.42
+   },
+   {
+    "id": "f89",
+    "kind": "sprinkler",
+    "x": 33.2,
+    "y": 43.88
+   },
+   {
+    "id": "f90",
+    "kind": "sounder",
+    "x": 32.67,
+    "y": 38.8
+   },
+   {
+    "id": "f91",
+    "kind": "smoke",
+    "x": 31.49,
+    "y": 46.26
+   },
+   {
+    "id": "f92",
+    "kind": "sprinkler",
+    "x": 30.63,
+    "y": 44.5
+   },
+   {
+    "id": "f93",
+    "kind": "sprinkler",
+    "x": 30.63,
+    "y": 46.9
+   },
+   {
+    "id": "f94",
+    "kind": "sprinkler",
+    "x": 33.27,
+    "y": 46.9
+   },
+   {
+    "id": "f95",
+    "kind": "sounder",
+    "x": 32.19,
+    "y": 46.66
+   },
+   {
+    "id": "f96",
+    "kind": "smoke",
+    "x": 25.6,
+    "y": 44.2
+   },
+   {
+    "id": "f97",
+    "kind": "sprinkler",
+    "x": 24.4,
+    "y": 42.4
+   },
+   {
+    "id": "f98",
+    "kind": "sprinkler",
+    "x": 24.4,
+    "y": 46
+   },
+   {
+    "id": "f99",
+    "kind": "sprinkler",
+    "x": 26.8,
+    "y": 42.4
+   },
+   {
+    "id": "f100",
+    "kind": "sprinkler",
+    "x": 26.8,
+    "y": 46
+   },
+   {
+    "id": "f101",
+    "kind": "sounder",
+    "x": 26.3,
+    "y": 44.6
+   },
+   {
+    "id": "f102",
+    "kind": "smoke",
+    "x": 24.4,
+    "y": 33.8
+   },
+   {
+    "id": "f103",
+    "kind": "sprinkler",
+    "x": 24.4,
+    "y": 32.6
+   },
+   {
+    "id": "f104",
+    "kind": "sprinkler",
+    "x": 24.4,
+    "y": 35
+   },
+   {
+    "id": "f105",
+    "kind": "sounder",
+    "x": 25.1,
+    "y": 34.2
+   },
+   {
+    "id": "f106",
+    "kind": "smoke",
+    "x": 19.25,
+    "y": 19.82
+   },
+   {
+    "id": "f107",
+    "kind": "smoke",
+    "x": 19.25,
+    "y": 26.07
+   },
+   {
+    "id": "f108",
+    "kind": "smoke",
+    "x": 25.15,
+    "y": 19.82
+   },
+   {
+    "id": "f109",
+    "kind": "smoke",
+    "x": 25.15,
+    "y": 26.07
+   },
+   {
+    "id": "f110",
+    "kind": "sprinkler",
+    "x": 18.27,
+    "y": 18.78
+   },
+   {
+    "id": "f111",
+    "kind": "sprinkler",
+    "x": 18.27,
+    "y": 22.95
+   },
+   {
+    "id": "f112",
+    "kind": "sprinkler",
+    "x": 18.27,
+    "y": 27.12
+   },
+   {
+    "id": "f113",
+    "kind": "sprinkler",
+    "x": 22.2,
+    "y": 18.78
+   },
+   {
+    "id": "f114",
+    "kind": "sprinkler",
+    "x": 22.2,
+    "y": 22.95
+   },
+   {
+    "id": "f115",
+    "kind": "sprinkler",
+    "x": 22.2,
+    "y": 27.12
+   },
+   {
+    "id": "f116",
+    "kind": "sprinkler",
+    "x": 26.13,
+    "y": 18.78
+   },
+   {
+    "id": "f117",
+    "kind": "sprinkler",
+    "x": 26.13,
+    "y": 22.95
+   },
+   {
+    "id": "f118",
+    "kind": "sprinkler",
+    "x": 26.13,
+    "y": 27.12
+   },
+   {
+    "id": "f119",
+    "kind": "sounder",
+    "x": 22.9,
+    "y": 23.28
+   },
+   {
+    "id": "f120",
+    "kind": "sounder",
+    "x": 19.75,
+    "y": 20.32
+   },
+   {
+    "id": "f121",
+    "kind": "sounder",
+    "x": 19.75,
+    "y": 26.57
+   },
+   {
+    "id": "f122",
+    "kind": "smoke",
+    "x": 25,
+    "y": 30.7
+   },
+   {
+    "id": "f123",
+    "kind": "sprinkler",
+    "x": 25,
+    "y": 30.7
+   },
+   {
+    "id": "f124",
+    "kind": "smoke",
+    "x": 26.75,
+    "y": 31.05
+   },
+   {
+    "id": "f125",
+    "kind": "sprinkler",
+    "x": 26.75,
+    "y": 31.05
+   },
+   {
+    "id": "f126",
+    "kind": "smoke",
+    "x": 26.75,
+    "y": 34.1
+   },
+   {
+    "id": "f127",
+    "kind": "sprinkler",
+    "x": 26.75,
+    "y": 34.1
+   },
+   {
+    "id": "f128",
+    "kind": "sounder",
+    "x": 27.45,
+    "y": 34.5
+   },
+   {
+    "id": "f129",
+    "kind": "smoke",
+    "x": 25.65,
+    "y": 38.35
+   },
+   {
+    "id": "f130",
+    "kind": "sprinkler",
+    "x": 24.43,
+    "y": 38.35
+   },
+   {
+    "id": "f131",
+    "kind": "sprinkler",
+    "x": 26.88,
+    "y": 38.35
+   },
+   {
+    "id": "f132",
+    "kind": "sounder",
+    "x": 26.35,
+    "y": 38.75
+   },
+   {
+    "id": "f133",
+    "kind": "smoke",
+    "x": 32.25,
+    "y": 29.2
+   },
+   {
+    "id": "f134",
+    "kind": "sprinkler",
+    "x": 30.68,
+    "y": 27.9
+   },
+   {
+    "id": "f135",
+    "kind": "sprinkler",
+    "x": 30.68,
+    "y": 30.5
+   },
+   {
+    "id": "f136",
+    "kind": "sprinkler",
+    "x": 33.83,
+    "y": 27.9
+   },
+   {
+    "id": "f137",
+    "kind": "sprinkler",
+    "x": 33.83,
+    "y": 30.5
+   },
+   {
+    "id": "f138",
+    "kind": "sounder",
+    "x": 32.82,
+    "y": 29.59
+   },
+   {
+    "id": "f139",
+    "kind": "smoke",
+    "x": -27.58,
+    "y": -6.08
+   },
+   {
+    "id": "f140",
+    "kind": "smoke",
+    "x": -27.58,
+    "y": 0.95
+   },
+   {
+    "id": "f141",
+    "kind": "smoke",
+    "x": -27.58,
+    "y": 7.98
+   },
+   {
+    "id": "f142",
+    "kind": "smoke",
+    "x": -20.55,
+    "y": -6.08
+   },
+   {
+    "id": "f143",
+    "kind": "smoke",
+    "x": -20.55,
+    "y": 0.95
+   },
+   {
+    "id": "f144",
+    "kind": "smoke",
+    "x": -20.55,
+    "y": 7.98
+   },
+   {
+    "id": "f145",
+    "kind": "smoke",
+    "x": -13.52,
+    "y": -6.08
+   },
+   {
+    "id": "f146",
+    "kind": "smoke",
+    "x": -13.52,
+    "y": 0.95
+   },
+   {
+    "id": "f147",
+    "kind": "smoke",
+    "x": -13.52,
+    "y": 7.98
+   },
+   {
+    "id": "f148",
+    "kind": "sprinkler",
+    "x": -28.99,
+    "y": -7.49
+   },
+   {
+    "id": "f149",
+    "kind": "sprinkler",
+    "x": -28.99,
+    "y": -3.27
+   },
+   {
+    "id": "f150",
+    "kind": "sprinkler",
+    "x": -28.99,
+    "y": 0.95
+   },
+   {
+    "id": "f151",
+    "kind": "sprinkler",
+    "x": -28.99,
+    "y": 5.17
+   },
+   {
+    "id": "f152",
+    "kind": "sprinkler",
+    "x": -28.99,
+    "y": 9.39
+   },
+   {
+    "id": "f153",
+    "kind": "sprinkler",
+    "x": -24.77,
+    "y": -7.49
+   },
+   {
+    "id": "f154",
+    "kind": "sprinkler",
+    "x": -24.77,
+    "y": -3.27
+   },
+   {
+    "id": "f155",
+    "kind": "sprinkler",
+    "x": -24.77,
+    "y": 0.95
+   },
+   {
+    "id": "f156",
+    "kind": "sprinkler",
+    "x": -24.77,
+    "y": 5.17
+   },
+   {
+    "id": "f157",
+    "kind": "sprinkler",
+    "x": -24.77,
+    "y": 9.39
+   },
+   {
+    "id": "f158",
+    "kind": "sprinkler",
+    "x": -20.55,
+    "y": -7.49
+   },
+   {
+    "id": "f159",
+    "kind": "sprinkler",
+    "x": -20.55,
+    "y": -3.27
+   },
+   {
+    "id": "f160",
+    "kind": "sprinkler",
+    "x": -20.55,
+    "y": 0.95
+   },
+   {
+    "id": "f161",
+    "kind": "sprinkler",
+    "x": -20.55,
+    "y": 5.17
+   },
+   {
+    "id": "f162",
+    "kind": "sprinkler",
+    "x": -20.55,
+    "y": 9.39
+   },
+   {
+    "id": "f163",
+    "kind": "sprinkler",
+    "x": -16.33,
+    "y": -7.49
+   },
+   {
+    "id": "f164",
+    "kind": "sprinkler",
+    "x": -16.33,
+    "y": -3.27
+   },
+   {
+    "id": "f165",
+    "kind": "sprinkler",
+    "x": -16.33,
+    "y": 0.95
+   },
+   {
+    "id": "f166",
+    "kind": "sprinkler",
+    "x": -16.33,
+    "y": 5.17
+   },
+   {
+    "id": "f167",
+    "kind": "sprinkler",
+    "x": -16.33,
+    "y": 9.39
+   },
+   {
+    "id": "f168",
+    "kind": "sprinkler",
+    "x": -12.11,
+    "y": -7.49
+   },
+   {
+    "id": "f169",
+    "kind": "sprinkler",
+    "x": -12.11,
+    "y": -3.27
+   },
+   {
+    "id": "f170",
+    "kind": "sprinkler",
+    "x": -12.11,
+    "y": 0.95
+   },
+   {
+    "id": "f171",
+    "kind": "sprinkler",
+    "x": -12.11,
+    "y": 5.17
+   },
+   {
+    "id": "f172",
+    "kind": "sprinkler",
+    "x": -12.11,
+    "y": 9.39
+   },
+   {
+    "id": "f173",
+    "kind": "sounder",
+    "x": -19.85,
+    "y": 1.35
+   },
+   {
+    "id": "f174",
+    "kind": "sounder",
+    "x": -25.33,
+    "y": -3.82
+   },
+   {
+    "id": "f175",
+    "kind": "sounder",
+    "x": -25.33,
+    "y": 6.73
+   },
+   {
+    "id": "f176",
+    "kind": "smoke",
+    "x": 8.4,
+    "y": 19.6
+   },
+   {
+    "id": "f177",
+    "kind": "smoke",
+    "x": 8.4,
+    "y": 25.6
+   },
+   {
+    "id": "f178",
+    "kind": "sprinkler",
+    "x": 6.55,
+    "y": 18.6
+   },
+   {
+    "id": "f179",
+    "kind": "sprinkler",
+    "x": 6.55,
+    "y": 22.6
+   },
+   {
+    "id": "f180",
+    "kind": "sprinkler",
+    "x": 6.55,
+    "y": 26.6
+   },
+   {
+    "id": "f181",
+    "kind": "sprinkler",
+    "x": 10.25,
+    "y": 18.6
+   },
+   {
+    "id": "f182",
+    "kind": "sprinkler",
+    "x": 10.25,
+    "y": 22.6
+   },
+   {
+    "id": "f183",
+    "kind": "sprinkler",
+    "x": 10.25,
+    "y": 26.6
+   },
+   {
+    "id": "f184",
+    "kind": "sounder",
+    "x": 9.1,
+    "y": 23
+   },
+   {
+    "id": "f185",
+    "kind": "smoke",
+    "x": 15,
+    "y": 5.7
+   },
+   {
+    "id": "f186",
+    "kind": "smoke",
+    "x": 20.6,
+    "y": 5.5
+   },
+   {
+    "id": "f187",
+    "kind": "smoke",
+    "x": 28.2,
+    "y": 7.1
+   },
+   {
+    "id": "f188",
+    "kind": "smoke",
+    "x": 14.8,
+    "y": 8.9
+   },
+   {
+    "id": "f189",
+    "kind": "smoke",
+    "x": 26.6,
+    "y": 15.9
+   },
+   {
+    "id": "f190",
+    "kind": "smoke",
+    "x": 15.6,
+    "y": 16.3
+   },
+   {
+    "id": "f191",
+    "kind": "smoke",
+    "x": 29,
+    "y": 23.9
+   },
+   {
+    "id": "f192",
+    "kind": "smoke",
+    "x": 15.4,
+    "y": 22.7
+   },
+   {
+    "id": "f193",
+    "kind": "smoke",
+    "x": 15.4,
+    "y": 26.9
+   },
+   {
+    "id": "f194",
+    "kind": "smoke",
+    "x": 27.8,
+    "y": 29.5
+   },
+   {
+    "id": "f195",
+    "kind": "smoke",
+    "x": 23.8,
+    "y": 29.7
+   },
+   {
+    "id": "f196",
+    "kind": "smoke",
+    "x": 34.6,
+    "y": 31.9
+   },
+   {
+    "id": "f197",
+    "kind": "smoke",
+    "x": 28.4,
+    "y": 34.3
+   },
+   {
+    "id": "f198",
+    "kind": "smoke",
+    "x": 28.8,
+    "y": 42.1
+   },
+   {
+    "id": "f199",
+    "kind": "sprinkler",
+    "x": 15,
+    "y": 5.7
+   },
+   {
+    "id": "f200",
+    "kind": "sprinkler",
+    "x": 20.6,
+    "y": 5.5
+   },
+   {
+    "id": "f201",
+    "kind": "sprinkler",
+    "x": 28.2,
+    "y": 7.1
+   },
+   {
+    "id": "f202",
+    "kind": "sprinkler",
+    "x": 15.4,
+    "y": 7.7
+   },
+   {
+    "id": "f203",
+    "kind": "sprinkler",
+    "x": 28.4,
+    "y": 8.7
+   },
+   {
+    "id": "f204",
+    "kind": "sprinkler",
+    "x": 15,
+    "y": 9.3
+   },
+   {
+    "id": "f205",
+    "kind": "sprinkler",
+    "x": 28.6,
+    "y": 12.9
+   },
+   {
+    "id": "f206",
+    "kind": "sprinkler",
+    "x": 15,
+    "y": 10.9
+   },
+   {
+    "id": "f207",
+    "kind": "sprinkler",
+    "x": 15.2,
+    "y": 15.7
+   },
+   {
+    "id": "f208",
+    "kind": "sprinkler",
+    "x": 18.2,
+    "y": 15.9
+   },
+   {
+    "id": "f209",
+    "kind": "sprinkler",
+    "x": 23,
+    "y": 15.9
+   },
+   {
+    "id": "f210",
+    "kind": "sprinkler",
+    "x": 26.6,
+    "y": 15.9
+   },
+   {
+    "id": "f211",
+    "kind": "sprinkler",
+    "x": 28.8,
+    "y": 17.3
+   },
+   {
+    "id": "f212",
+    "kind": "sprinkler",
+    "x": 15.4,
+    "y": 17.3
+   },
+   {
+    "id": "f213",
+    "kind": "sprinkler",
+    "x": 15.4,
+    "y": 18.9
+   },
+   {
+    "id": "f214",
+    "kind": "sprinkler",
+    "x": 28.8,
+    "y": 20.7
+   },
+   {
+    "id": "f215",
+    "kind": "sprinkler",
+    "x": 15.4,
+    "y": 22.7
+   },
+   {
+    "id": "f216",
+    "kind": "sprinkler",
+    "x": 29,
+    "y": 23.9
+   },
+   {
+    "id": "f217",
+    "kind": "sprinkler",
+    "x": 34.6,
+    "y": 25.7
+   },
+   {
+    "id": "f218",
+    "kind": "sprinkler",
+    "x": 15.4,
+    "y": 26.9
+   },
+   {
+    "id": "f219",
+    "kind": "sprinkler",
+    "x": 28.4,
+    "y": 28.7
+   },
+   {
+    "id": "f220",
+    "kind": "sprinkler",
+    "x": 25,
+    "y": 29.1
+   },
+   {
+    "id": "f221",
+    "kind": "sprinkler",
+    "x": 18.6,
+    "y": 29.5
+   },
+   {
+    "id": "f222",
+    "kind": "sprinkler",
+    "x": 20.2,
+    "y": 29.5
+   },
+   {
+    "id": "f223",
+    "kind": "sprinkler",
+    "x": 15.4,
+    "y": 29.1
+   },
+   {
+    "id": "f224",
+    "kind": "sprinkler",
+    "x": 28.6,
+    "y": 30.3
+   },
+   {
+    "id": "f225",
+    "kind": "sprinkler",
+    "x": 34.6,
+    "y": 31.9
+   },
+   {
+    "id": "f226",
+    "kind": "sprinkler",
+    "x": 23.4,
+    "y": 30.7
+   },
+   {
+    "id": "f227",
+    "kind": "sprinkler",
+    "x": 28.4,
+    "y": 34.3
+   },
+   {
+    "id": "f228",
+    "kind": "sprinkler",
+    "x": 28.6,
+    "y": 35.9
+   },
+   {
+    "id": "f229",
+    "kind": "sprinkler",
+    "x": 28.4,
+    "y": 39.7
+   },
+   {
+    "id": "f230",
+    "kind": "sprinkler",
+    "x": 28.8,
+    "y": 42.1
+   },
+   {
+    "id": "f231",
+    "kind": "sprinkler",
+    "x": 28.4,
+    "y": 45.5
+   },
+   {
+    "id": "f232",
+    "kind": "sounder",
+    "x": 15.4,
+    "y": 7.7
+   },
+   {
+    "id": "f233",
+    "kind": "sounder",
+    "x": 28.2,
+    "y": 7.1
+   },
+   {
+    "id": "f234",
+    "kind": "sounder",
+    "x": 18.2,
+    "y": 15.9
+   },
+   {
+    "id": "f235",
+    "kind": "sounder",
+    "x": 26.6,
+    "y": 15.9
+   },
+   {
+    "id": "f236",
+    "kind": "sounder",
+    "x": 15.4,
+    "y": 22.7
+   },
+   {
+    "id": "f237",
+    "kind": "sounder",
+    "x": 29,
+    "y": 23.9
+   },
+   {
+    "id": "f238",
+    "kind": "sounder",
+    "x": 34.6,
+    "y": 31.9
+   },
+   {
+    "id": "f239",
+    "kind": "sounder",
+    "x": 25,
+    "y": 29.1
+   },
+   {
+    "id": "f240",
+    "kind": "sounder",
+    "x": 28.8,
+    "y": 42.1
+   },
+   {
+    "id": "f241",
+    "kind": "exitsign",
+    "x": -10.3,
+    "y": 3.7
+   },
+   {
+    "id": "f242",
+    "kind": "mcp",
+    "x": -10.7,
+    "y": 4.3
+   },
+   {
+    "id": "f243",
+    "kind": "ext",
+    "x": -11.1,
+    "y": 3.1
+   },
+   {
+    "id": "f244",
+    "kind": "exitsign",
+    "x": 14.66,
+    "y": 5.36
+   },
+   {
+    "id": "f245",
+    "kind": "mcp",
+    "x": 15.36,
+    "y": 5.22
+   },
+   {
+    "id": "f246",
+    "kind": "ext",
+    "x": 14.8,
+    "y": 6.35
+   },
+   {
+    "id": "f247",
+    "kind": "exitsign",
+    "x": 28.32,
+    "y": 5.8
+   },
+   {
+    "id": "f248",
+    "kind": "mcp",
+    "x": 28.97,
+    "y": 6.09
+   },
+   {
+    "id": "f249",
+    "kind": "ext",
+    "x": 27.86,
+    "y": 6.69
+   },
+   {
+    "id": "f250",
+    "kind": "exitsign",
+    "x": 4.9,
+    "y": 11.3
+   },
+   {
+    "id": "f251",
+    "kind": "mcp",
+    "x": 5.3,
+    "y": 10.7
+   },
+   {
+    "id": "f252",
+    "kind": "ext",
+    "x": 5.7,
+    "y": 11.9
+   },
+   {
+    "id": "f253",
+    "kind": "exitsign",
+    "x": 4.9,
+    "y": 22
+   },
+   {
+    "id": "f254",
+    "kind": "mcp",
+    "x": 5.3,
+    "y": 21.4
+   },
+   {
+    "id": "f255",
+    "kind": "ext",
+    "x": 5.7,
+    "y": 22.6
+   },
+   {
+    "id": "f256",
+    "kind": "exitsign",
+    "x": 34.5,
+    "y": 29.1
+   },
+   {
+    "id": "f257",
+    "kind": "mcp",
+    "x": 34.1,
+    "y": 29.7
+   },
+   {
+    "id": "f258",
+    "kind": "ext",
+    "x": 33.7,
+    "y": 28.5
+   },
+   {
+    "id": "f259",
+    "kind": "exitsign",
+    "x": 28.62,
+    "y": 47.44
+   },
+   {
+    "id": "f260",
+    "kind": "mcp",
+    "x": 28.11,
+    "y": 46.93
+   },
+   {
+    "id": "f261",
+    "kind": "ext",
+    "x": 29.36,
+    "y": 46.78
+   },
+   {
+    "id": "f262",
+    "kind": "facp",
+    "x": 29.66,
+    "y": 46.32
+   }
+  ],
+  "exitsOff": [
+   "13.5,29.4",
+   "-21.1,-9.5"
+  ],
+  "exitsAdd": []
+ },
+ "departments": {
+  "ME": {
+   "label": "ME",
+   "color": "#2f80ed",
+   "pattern": "desk",
+   "start": "07:00",
+   "end": "16:00",
+   "lunch": true
+  },
+  "MO": {
+   "label": "MO",
+   "color": "#9b51e0",
+   "pattern": "desk",
+   "start": "07:00",
+   "end": "16:00",
+   "lunch": true
+  },
+  "CEW": {
+   "label": "CEW",
+   "color": "#f2994a",
+   "pattern": "field",
+   "start": "07:00",
+   "end": "15:00",
+   "lunch": true
+  },
+  "WH": {
+   "label": "Warehouse",
+   "color": "#8d6e63",
+   "pattern": "delivery",
+   "start": "07:00",
+   "end": "15:00",
+   "lunch": true
+  },
+  "CLN": {
+   "label": "Cleaners",
+   "color": "#27ae60",
+   "pattern": "clean",
+   "start": "05:30",
+   "end": "14:00",
+   "lunch": false
+  },
+  "REC": {
+   "label": "Reception",
+   "color": "#eb5757",
+   "pattern": "fixed",
+   "start": "07:00",
+   "end": "17:00",
+   "lunch": false
+  },
+  "OPS": {
+   "label": "Operations 24/7",
+   "color": "#d9534f",
+   "pattern": "shift",
+   "start": "00:00",
+   "end": "23:59",
+   "lunch": false
+  },
+  "RD": {
+   "label": "RD",
+   "color": "#607d8b",
+   "pattern": "desk",
+   "start": "07:00",
+   "end": "16:00",
+   "lunch": true
+  },
+  "CYBERSECURITY": {
+   "label": "CYBERSECURITY",
+   "color": "#607d8b",
+   "pattern": "desk",
+   "start": "07:00",
+   "end": "16:00",
+   "lunch": true
+  },
+  "MEDDIRECTORATEOFFICE": {
+   "label": "MEDDIRECTORATEOFFICE",
+   "color": "#607d8b",
+   "pattern": "desk",
+   "start": "07:00",
+   "end": "16:00",
+   "lunch": true
+  }
+ }
+}
